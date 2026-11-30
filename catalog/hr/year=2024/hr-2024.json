@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          13.438328367540874,
-          42.38997322481944
+          13.493546155628747,
+          42.407673028354935
         ],
         [
-          19.515798199251762,
-          42.38997322481944
+          19.446370806119518,
+          42.407673028354935
         ],
         [
-          19.515798199251762,
-          46.49582712551485
+          19.446370806119518,
+          46.53550041100211
         ],
         [
-          13.438328367540874,
-          46.49582712551485
+          13.493546155628747,
+          46.53550041100211
         ],
         [
-          13.438328367540874,
-          42.38997322481944
+          13.493546155628747,
+          42.407673028354935
         ]
       ]
     ]
   },
   "bbox": [
-    13.438328367540874,
-    42.38997322481944,
-    19.515798199251762,
-    46.49582712551485
+    13.493546155628747,
+    42.407673028354935,
+    19.446370806119518,
+    46.53550041100211
   ],
   "properties": {
     "title": "Croatia — 2024",
-    "description": "Field boundaries of the 2024 edition of this dataset, one GeoParquet file (`hr-2024.parquet`, 1,284,769 fields) and its PMTiles. Partition `year=2024` of the collection's hive layout.",
+    "description": "Field boundaries of the 2024 edition of this dataset, one GeoParquet file (`hr-2024.parquet`, 1,342,528 fields) and its PMTiles. Partition `year=2024` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2024-01-01T00:00:00Z",
     "end_datetime": "2024-01-01T00:00:00Z",
@@ -51,99 +51,14 @@
     "proj:code": "EPSG:3765",
     "table:columns": [
       {
-        "name": "rp",
-        "type": "int32",
-        "description": "RP flag (per the fiboa data survey)"
-      },
-      {
-        "name": "ot_nat",
-        "type": "int32",
-        "description": "Other nature flag (per the fiboa data survey)"
-      },
-      {
-        "name": "irrigation_source",
-        "type": "int32",
-        "description": "Irrigation source code (per the fiboa data survey)"
-      },
-      {
-        "name": "slope",
-        "type": "double",
-        "description": "Average slope (per the fiboa data survey)"
-      },
-      {
-        "name": "natura2000_povs",
-        "type": "double",
-        "description": "Natura 2000 POVS overlap (per the fiboa data survey)"
-      },
-      {
-        "name": "hcat:name_en",
-        "type": "large_string",
-        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-      },
-      {
-        "name": "hcat:name",
-        "type": "large_string",
-        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-      },
-      {
-        "name": "geometry",
-        "type": "large_binary",
-        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "anc_area",
-        "type": "double",
-        "description": "ANC area (per the fiboa data survey)"
-      },
-      {
-        "name": "irrigation_type",
-        "type": "int32",
-        "description": "Irrigation type code (per the fiboa data survey)"
+        "name": "id",
+        "type": "string",
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "crop:code",
-        "type": "large_string",
+        "type": "string",
         "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-      },
-      {
-        "name": "mines_year_removed",
-        "type": "int32",
-        "description": "Year mines were removed (per the fiboa data survey)"
-      },
-      {
-        "name": "home_name",
-        "type": "large_string",
-        "description": "Locality / home name (per the fiboa data survey)"
-      },
-      {
-        "name": "mines_status",
-        "type": "large_string",
-        "description": "Mine contamination status (per the fiboa data survey)"
-      },
-      {
-        "name": "water_protect_zone",
-        "type": "large_string",
-        "description": "Water protection zone code (per the fiboa data survey)"
-      },
-      {
-        "name": "collection",
-        "type": "large_string",
-        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "anc",
-        "type": "int32",
-        "description": "Area with Natural Constraints flag (per the fiboa data survey)"
-      },
-      {
-        "name": "natura2000",
-        "type": "double",
-        "description": "Natura 2000 overlap area (per the fiboa data survey)"
-      },
-      {
-        "name": "ot_nat_area",
-        "type": "double",
-        "description": "Other nature area (per the fiboa data survey)"
       },
       {
         "name": "metrics:area",
@@ -151,19 +66,14 @@
         "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "natura2000_pop",
-        "type": "double",
-        "description": "Natura 2000 POP overlap (per the fiboa data survey)"
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "height",
-        "type": "double",
-        "description": "Average elevation (mapped to `height`) (source column `z_avg`, per the fiboa data survey)"
-      },
-      {
-        "name": "jpaid",
-        "type": "large_string",
-        "description": "Unique single application identifier (per the fiboa data survey)"
+        "name": "home_name",
+        "type": "string",
+        "description": "Locality / home name (per the fiboa data survey)"
       },
       {
         "name": "metrics:perimeter",
@@ -171,24 +81,14 @@
         "description": "Perimeter of the field, in meters (m). Must be > 0 and <= 125,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "id",
-        "type": "large_string",
-        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "name": "slope",
+        "type": "double",
+        "description": "Average slope (per the fiboa data survey)"
       },
       {
-        "name": "hcat:code",
-        "type": "uint32",
-        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-      },
-      {
-        "name": "irrigation",
-        "type": "int32",
-        "description": "Irrigation flag (per the fiboa data survey)"
-      },
-      {
-        "name": "tvpv",
-        "type": "int32",
-        "description": "TVPV flag (per the fiboa data survey)"
+        "name": "height",
+        "type": "double",
+        "description": "Average elevation (mapped to `height`) (source column `z_avg`, per the fiboa data survey)"
       },
       {
         "name": "eligibility_coef",
@@ -196,14 +96,104 @@
         "description": "Eligibility coefficient (per the fiboa data survey)"
       },
       {
+        "name": "mines_status",
+        "type": "string",
+        "description": "Mine contamination status (per the fiboa data survey)"
+      },
+      {
+        "name": "mines_year_removed",
+        "type": "int32",
+        "description": "Year mines were removed (per the fiboa data survey)"
+      },
+      {
+        "name": "water_protect_zone",
+        "type": "string",
+        "description": "Water protection zone code (per the fiboa data survey)"
+      },
+      {
+        "name": "natura2000",
+        "type": "double",
+        "description": "Natura 2000 overlap area (per the fiboa data survey)"
+      },
+      {
         "name": "natura2000_ok",
-        "type": "large_string",
+        "type": "string",
         "description": "Natura 2000 status (per the fiboa data survey)"
       },
       {
+        "name": "natura2000_pop",
+        "type": "double",
+        "description": "Natura 2000 POP overlap (per the fiboa data survey)"
+      },
+      {
+        "name": "natura2000_povs",
+        "type": "double",
+        "description": "Natura 2000 POVS overlap (per the fiboa data survey)"
+      },
+      {
+        "name": "anc",
+        "type": "int32",
+        "description": "Area with Natural Constraints flag (per the fiboa data survey)"
+      },
+      {
+        "name": "anc_area",
+        "type": "double",
+        "description": "ANC area (per the fiboa data survey)"
+      },
+      {
+        "name": "rp",
+        "type": "int32",
+        "description": "RP flag (per the fiboa data survey)"
+      },
+      {
         "name": "sanitary_protection_zone",
-        "type": "large_string",
+        "type": "string",
         "description": "Sanitary protection zone code (per the fiboa data survey)"
+      },
+      {
+        "name": "tvpv",
+        "type": "int32",
+        "description": "TVPV flag (per the fiboa data survey)"
+      },
+      {
+        "name": "ot_nat",
+        "type": "int32",
+        "description": "Other nature flag (per the fiboa data survey)"
+      },
+      {
+        "name": "ot_nat_area",
+        "type": "double",
+        "description": "Other nature area (per the fiboa data survey)"
+      },
+      {
+        "name": "irrigation",
+        "type": "int32",
+        "description": "Irrigation flag (per the fiboa data survey)"
+      },
+      {
+        "name": "irrigation_source",
+        "type": "int32",
+        "description": "Irrigation source code (per the fiboa data survey)"
+      },
+      {
+        "name": "irrigation_type",
+        "type": "int32",
+        "description": "Irrigation type code (per the fiboa data survey)"
+      },
+      {
+        "name": "hcat:name_en",
+        "type": "string",
+        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:name",
+        "type": "string",
+        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:code",
+        "type": "uint32",
+        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
         "name": "bbox",
@@ -212,10 +202,10 @@
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 1284769,
+    "table:row_count": 1342528,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.15"
+      "fiboa-cli": "0.30.0",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "hr",
@@ -228,8 +218,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 306693029,
-      "file:checksum": "12209392f2fe89e5fa8416eeb8e2f093754278f828f8f04263a3af16357ca15847f4",
+      "file:size": 238651704,
+      "file:checksum": "122028e8a8ae7552641e15ae6a2548115e4db6ef63a8ea8257d31eac11a0fee5f700",
       "proj:code": "EPSG:3765"
     },
     "visual": {
@@ -240,8 +230,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 172915826,
-      "file:checksum": "122062ea56f01c4c6af5fac8ee000ca00915de735bcb8a694dd1ebfa2fd515f54d0f"
+      "file:size": 175631465,
+      "file:checksum": "12202f7813da909e50f1aab4d007a0f5a8810e28a2f9658035ad6dc656ce907fe26d"
     }
   },
   "links": [

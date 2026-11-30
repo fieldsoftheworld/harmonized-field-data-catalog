@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Trazo with splits — 2022",
-    "description": "Field boundaries of the 2022 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2022.parquet`, 6,114 fields) and its PMTiles. Partition `year=2022` of the collection's hive layout.",
+    "description": "Field boundaries of the 2022 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2022.parquet`, 6,097 fields) and its PMTiles. Partition `year=2022` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2022-01-01T00:00:00Z",
     "end_datetime": "2022-01-01T00:00:00Z",
@@ -92,7 +92,7 @@
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 6114,
+    "table:row_count": 6097,
     "processing:software": {
       "fiboa-cli": "0.30.0",
       "vecorel-cli": "0.4.4"
@@ -104,13 +104,13 @@
       "href": "./wri_trazo_ml-2022.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Trazo with splits 2022 (GeoParquet)",
+      "description": "GeoParquet file for the 2022 edition of Trazo with splits, partition `year=2022` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 1526602,
-      "file:checksum": "1220a59ff626779b65e32306f8b88067e5a02e3629cd4c71a3b83732124d75627fc3",
-      "proj:code": "EPSG:4326",
-      "description": "GeoParquet file for the 2022 edition of Trazo with splits, partition `year=2022` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 1526172,
+      "file:checksum": "122039dd4014fb40ecf436395f9dfae2c17bab41c9fe4e71663777e5c8a11ff9633a",
+      "proj:code": "EPSG:4326"
     }
   },
   "links": [

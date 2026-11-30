@@ -13,7 +13,7 @@
   ],
   "id": "wri_trazo_ml",
   "title": "Trazo field boundary annotations for South America with splits",
-  "description": "Agricultural field boundaries drawn by hand by World Resources Institute (WRI) and Arizona State\nUniversity annotators (in Paraguay with Mundo Agropecuario) in 25 sampling regions across South\nAmerica, 2020-2024, to adapt the\nFields of The World (FTW) field boundary models to South American agriculture. The regions are\necoregions (Chaco, Chiquitania, Araucaria, Amazon, Cerrado, Caatinga, Pampas and others) where the\nbaseline model performed poorly, about 500 samples in Paraguay from Mundo Agropecuario's data,\nMato Grosso samples chosen by active learning, and three randomly sampled test regions.\n\nEach region was annotated for one year, which is each field's determination date (1 January of\nthat year). The three test regions (`testchiquitania`, `testmatogrosso`, `testsoy`) were sampled\nrandomly, the statistically rigorous choice for evaluation; the others were chosen for poor model\nperformance, a query strategy or partner data (WRI's own chip files split those about 90/10 into\ntrain and val). `wri_trazo_ml` adds a `split`: `test` for the three test regions, `train` for the\nothers. Some Mato Grosso regions\noverlap: a few `testmatogrosso` fields are also labelled in train regions, and many\n`matogrosso_brazil_lowconfidences` fields are also in `matogrosso_brazil_confidences`.\n`basemap` is the imagery the annotators drew on: monthly Planet basemaps or, in three regions,\nSentinel-2 alone. Polygons that a source file holds twice are kept once.\n\nEvery field inside the 256x256 Sentinel-2 chips of WRI's training data is annotated; annotations\nthat reach beyond a chip are kept, but land outside the chips is not completely labelled.\n\nGrupp et al. (2026): Field Boundaries of South America. World Resources Institute & Arizona State\nUniversity, https://www.wri.org/research/field-boundaries-south-america\n\nThis collection holds 5 editions (2020, 2021, 2022, 2023, 2024), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/wri_trazo_ml/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2024). Geometries are kept in the source CRS (EPSG:4326). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/wri_trazo_ml/AGENTS.md).\n\nBoundaries are mapped: an authority delineated them from imagery or survey, with no farmer's declaration behind them.",
+  "description": "Agricultural field boundaries drawn by hand by World Resources Institute (WRI) and Arizona State\nUniversity annotators (in Paraguay with Mundo Agropecuario) in 25 sampling regions across South\nAmerica, 2020-2024, to adapt the\nFields of The World (FTW) field boundary models to South American agriculture. The regions are\necoregions (Chaco, Chiquitania, Araucaria, Amazon, Cerrado, Caatinga, Pampas and others) where the\nbaseline model performed poorly, about 500 samples in Paraguay from Mundo Agropecuario's data,\nMato Grosso samples chosen by active learning, and three randomly sampled test regions.\n\nEach region was annotated for one year, which is each field's determination date (1 January of\nthat year). The three test regions (`testchiquitania`, `testmatogrosso`, `testsoy`) were sampled\nrandomly, the statistically rigorous choice for evaluation; the others were chosen for poor model\nperformance, a query strategy or partner data (WRI's own chip files split those about 90/10 into\ntrain and val). `wri_trazo_ml` adds a `split`: `test` for the three test regions, `train` for the\nothers. `basemap` is the imagery the annotators drew on: monthly Planet basemaps or, in three\nregions, Sentinel-2 alone.\n\nLand that the source annotates twice is kept once. Some Mato Grosso regions annotated the same\nchips: train fields that lie mostly under `testmatogrosso` fields and `matogrosso_brazil_lowconfidences` fields\nthat lie mostly under `matogrosso_brazil_confidences` fields are dropped. Within a region, of a field\ndrawn twice the later one is dropped. A parent outline is dropped where two or more smaller\nfields drawn inside it cover most of it. Otherwise, a field almost entirely inside another one is\ndropped: a copy of it, a copy clipped by a chip box (cut along the axes of the chip grid), or a\nsmaller field drawn inside it.\n\nEvery field inside the 256x256 Sentinel-2 chips of WRI's training data is annotated; annotations\nthat reach beyond a chip are kept, but land outside the chips is not completely labelled.\n\nGrupp et al. (2026): Field Boundaries of South America. World Resources Institute & Arizona State\nUniversity, https://www.wri.org/research/field-boundaries-south-america\n\nThis collection holds 5 editions (2020, 2021, 2022, 2023, 2024), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/wri_trazo_ml/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2024). Geometries are kept in the source CRS (EPSG:4326). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/wri_trazo_ml/AGENTS.md).\n\nBoundaries are mapped: an authority delineated them from imagery or survey, with no farmer's declaration behind them.",
   "boundaries": "mapped",
   "keywords": [
     "Arizona State University",
@@ -52,9 +52,9 @@
       "bbox": [
         [
           -76.7601038,
-          -38.9176182,
+          -38.917577900000005,
           -39.0051103230735,
-          1.7415096590154422
+          1.7415096590154417
         ]
       ]
     },
@@ -115,7 +115,7 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 6092,
+  "table:row_count": 6077,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -127,6 +127,14 @@
   ],
   "partition:file_count": 5,
   "partition:glob": "s3://ftw/harmonized-field-data/wri_trazo_ml/year=*/*.parquet",
+  "storage:schemes": {
+    "source-coop": {
+      "type": "custom-s3",
+      "platform": "https://data.source.coop",
+      "region": "us-west-2",
+      "bucket": "ftw"
+    }
+  },
   "assets": {
     "data": {
       "href": "./latest/wri_trazo_ml.parquet",
@@ -136,8 +144,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 2608430,
-      "file:checksum": "12201c29ea3a29dc9d9b106601af1c7c60b35a40f34967936c219d4035e56af68fe2",
+      "file:size": 2606128,
+      "file:checksum": "12202e29bd3563dca70ce19fff1ac7fd8997ff00d0543ffaf3c5252d02f8a9bd1f2f",
       "proj:code": "EPSG:4326",
       "processing:software": {
         "fiboa-cli": "0.30.0",
@@ -171,23 +179,23 @@
       "href": "./year=2024/wri_trazo_ml-2024.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Trazo with splits — latest edition (2024) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2024 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 1589371,
-      "file:checksum": "122016d074f2c2e7829f68d551fb56b0a71461dc2586fd5af8e52075517ec96617f0",
-      "description": "PMTiles vector tiles of the 2024 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`."
+      "file:size": 1588311,
+      "file:checksum": "1220f821ad509ab23d3ce82af2011719652877f5075e4d54f33e4b3024a19aabd9d2"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
       "type": "image/jpeg",
       "title": "Preview of the default style over a light basemap. © OpenStreetMap contributors © CARTO.",
+      "description": "Static JPEG image rendered from the collection's default style over a light OpenStreetMap/CARTO basemap.",
       "roles": [
         "thumbnail"
       ],
       "file:size": 39420,
-      "file:checksum": "12202eb21d36779448bb11671659bbee2778744ca82ed8f4421b187b10330b66bd61",
-      "description": "Static JPEG image rendered from the collection's default style over a light OpenStreetMap/CARTO basemap."
+      "file:checksum": "12202eb21d36779448bb11671659bbee2778744ca82ed8f4421b187b10330b66bd61"
     }
   },
   "links": [
@@ -271,7 +279,7 @@
       "title": "Trazo with splits — 2024"
     }
   ],
-  "updated": "2026-11-13T03:28:58Z",
+  "updated": "2026-11-30T16:42:08Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
@@ -280,13 +288,5 @@
       "https://fiboa.org/specification/v0.3.0/schema.yaml"
     ]
   },
-  "attribution": "Grupp et al. (2026), Field Boundaries of South America, World Resources Institute & Arizona State University",
-  "storage:schemes": {
-    "source-coop": {
-      "type": "custom-s3",
-      "platform": "https://data.source.coop",
-      "region": "us-west-2",
-      "bucket": "ftw"
-    }
-  }
+  "attribution": "Grupp et al. (2026), Field Boundaries of South America, World Resources Institute & Arizona State University"
 }
