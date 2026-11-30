@@ -98,19 +98,19 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/hr/latest/
 
 This catalog is a mirror: the data is produced and licensed by [Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju](https://www.apprrr.hr/prostorni-podaci-servisi/) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
 
-- 2011: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2011.gpkg>
-- 2012: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2012.gpkg>
-- 2013: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2013.gpkg>
-- 2014: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2014.gpkg>
-- 2015: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2015.gpkg>
-- 2016: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2016.gpkg>
-- 2017: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2017.gpkg>
-- 2018: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2018.gpkg>
-- 2019: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2019.gpkg>
-- 2020: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2020.gpkg>
-- 2021: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2021.gpkg>
-- 2022: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2022.gpkg>
-- 2023: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2023.gpkg>
+- 2011: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2011.gpkg>
+- 2012: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2012.gpkg>
+- 2013: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2013.gpkg>
+- 2014: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2014.gpkg>
+- 2015: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2015.gpkg>
+- 2016: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2016.gpkg>
+- 2017: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2017.gpkg>
+- 2018: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2018.gpkg>
+- 2019: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2019.gpkg>
+- 2020: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2020.gpkg>
+- 2021: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2021.gpkg>
+- 2022: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2022.gpkg>
+- 2023: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2023.gpkg>
 - 2024: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2024.gpkg>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
