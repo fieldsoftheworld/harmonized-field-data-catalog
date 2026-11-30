@@ -129,24 +129,24 @@
       "href": "./es-2025.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Spain 2025 (GeoParquet)",
+      "description": "GeoParquet file for the 2025 edition of Spain, partition `year=2025` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 10468973297,
-      "file:checksum": "12209cfd0c6427ce115a31ebd356df919d6f5bbde8898fddcf7c39acad7997205418",
-      "proj:code": "EPSG:4258",
-      "description": "GeoParquet file for the 2025 edition of Spain, partition `year=2025` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 10468973115,
+      "file:checksum": "122030fdfd6e80ae51755a24aa669a3a9714b312158f47340c13852614847791e9ff",
+      "proj:code": "EPSG:4258"
     },
     "visual": {
       "href": "./es-2025.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Spain 2025 (PMTiles)",
+      "description": "PMTiles vector tiles of the 2025 edition of Spain, generated from this item's `data` asset.",
       "roles": [
         "visual"
       ],
-      "file:size": 4239735537,
-      "file:checksum": "1220338aacd45046c97402d6b290c0b9e31a969a677fca1a9175212e31833371acf2",
-      "description": "PMTiles vector tiles of the 2025 edition of Spain, generated from this item's `data` asset."
+      "file:size": 4239767110,
+      "file:checksum": "1220a463c0e83d84c2c9e6d9629f9c07e75a48e6b4d1aeb1abea2beae7e730b8f989"
     }
   },
   "links": [

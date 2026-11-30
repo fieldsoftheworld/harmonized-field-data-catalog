@@ -14,14 +14,14 @@
       [
         [
           -15.42079159787916,
-          27.882118346780178
+          27.882118346780175
         ],
         [
-          4.308757944368305,
-          27.882118346780178
+          4.308757944368304,
+          27.882118346780175
         ],
         [
-          4.308757944368305,
+          4.308757944368304,
           43.78663431447429
         ],
         [
@@ -30,15 +30,15 @@
         ],
         [
           -15.42079159787916,
-          27.882118346780178
+          27.882118346780175
         ]
       ]
     ]
   },
   "bbox": [
     -15.42079159787916,
-    27.882118346780178,
-    4.308757944368305,
+    27.882118346780175,
+    4.308757944368304,
     43.78663431447429
   ],
   "properties": {
@@ -116,13 +116,13 @@
       "href": "./es-2021.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Spain 2021 (GeoParquet)",
+      "description": "GeoParquet file for the 2021 edition of Spain, partition `year=2021` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 8816856699,
-      "file:checksum": "1220875826eff4a2fc33c75d9ef030cee0fb75ad6361f53d203d05ba9c3eedcf0644",
-      "proj:code": "EPSG:3035",
-      "description": "GeoParquet file for the 2021 edition of Spain, partition `year=2021` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 8816855737,
+      "file:checksum": "1220e6f79567122f028bc4ebbbc07cc0951d763542b68700e52de38e1e1663f58e2d",
+      "proj:code": "EPSG:3035"
     }
   },
   "links": [
