@@ -29,27 +29,23 @@ SELECT year, count(*) AS fields, round(sum("metrics:area") / 1e4) AS hectares
 FROM read_parquet('s3://ftw/harmonized-field-data/wri_trazo_ml/year=*/*.parquet', hive_partitioning = true)
 GROUP BY year ORDER BY year;
 -- year | fields | hectares
--- 2020 | 37048 | 499883.0
--- 2021 | 4945 | 51562.0
--- 2022 | 6114 | 76450.0
--- 2023 | 4921 | 75999.0
--- 2024 | 6092 | 267027.0
+-- 2020 | 36800 | 485221.0
+-- 2021 | 4942 | 51550.0
+-- 2022 | 6097 | 76433.0
+-- 2023 | 4916 | 75589.0
+-- 2024 | 6077 | 266899.0
 ```
 
-Fields around a point, transforming the point into the data's CRS instead of the data into WGS84:
+Fields within about 500 m (0.005°; the CRS is in degrees) of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 SELECT id, round("metrics:area") AS m2
 FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/wri_trazo_ml/latest/wri_trazo_ml.parquet')
-WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(-15.0156, -53.4589), 'EPSG:4326', 'EPSG:4326'), 500))
+WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(-55.8840, -22.3885), 'EPSG:4326', 'EPSG:4326', always_xy := true), 0.005))
 LIMIT 5;
 -- id | m2
--- maparaguay-176 | 343025.0
--- maparaguay-336 | 1688747.0
--- maparaguay-1730 | 715044.0
--- maparaguay-1731 | 1248711.0
--- maparaguay-173 | 2601037.0
+-- maparaguay-168 | 2488423.0
 ```
 
 ## Related collections
