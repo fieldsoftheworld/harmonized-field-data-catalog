@@ -35,7 +35,8 @@ that has it installed through $FIBOA_PYTHON (default ``python``). Set both to
 e.g. ``pixi run -e dev --manifest-path ../cli/pyproject.toml fiboa`` to use a
 checkout of fiboa-cli; the build then records the checkout's commit after the
 version in ``processing:software`` (``0.30.0+g13b563f0a1b2``, ``.dirty`` with
-uncommitted changes), so it is not mistaken for the release. Steps are idempotent: existing staging files are reused,
+uncommitted changes; ``+local`` for a copy installed from a directory), so it
+is not mistaken for the release. Steps are idempotent: existing staging files are reused,
 delete them to reconvert.
 """
 from __future__ import annotations
@@ -365,10 +366,15 @@ def software_version(version: str, source: dict) -> str:
     ``0.30.0+g13b563f0a1b2`` (a PEP 440 local version, as setuptools-scm writes
     them), ``.dirty`` added when the checkout has uncommitted changes. A clean
     checkout of the release's tag, and a version that already names its commit,
-    stay as they are.
+    stay as they are. A copy installed from a local directory, whose commit is
+    not known, becomes ``0.30.0+local``.
     """
+    if "+" in version:
+        return version
+    if source.get("local"):
+        return f"{version}+local"
     commit = source.get("commit")
-    if not commit or "+" in version:
+    if not commit:
         return version
     if not source.get("dirty") and {version, f"v{version}"} & set(source.get("tags", [])):
         return version

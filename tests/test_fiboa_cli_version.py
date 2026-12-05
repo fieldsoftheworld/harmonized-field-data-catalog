@@ -4,7 +4,9 @@
 Checks, on fake fiboa-cli installs in a temp tree (no fiboa-cli needed):
 
 - tools/fiboa_cli_source.py finds the commit of a git checkout, says when it
-  has uncommitted changes and which tags it carries; finds the commit pip
+  has uncommitted changes or untracked files in the package and which tags it
+  carries, and warns when git fails there; marks a copy installed from a
+  directory as local; finds the commit pip
   recorded for an install from a git URL; and reports nothing for a release,
   nor for a package that sits, ignored, inside another repository (a .pixi
   environment in this one);
@@ -44,11 +46,13 @@ def git(cwd: Path, *args: str) -> str:
     ).stdout.strip()
 
 
+def run_source(pythonpath: Path, **env) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, "-s", str(SOURCE)], capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(pythonpath), **env}, check=True)
+
+
 def source(pythonpath: Path) -> dict:
     """What fiboa_cli_source.py prints for an interpreter that imports fiboa_cli from ``pythonpath``."""
-    env = {**os.environ, "PYTHONPATH": str(pythonpath)}
-    out = subprocess.run([sys.executable, "-s", str(SOURCE)], capture_output=True, text=True, env=env, check=True).stdout
-    return json.loads(out)
+    return json.loads(run_source(pythonpath).stdout)
 
 
 def package(parent: Path) -> Path:
@@ -74,6 +78,7 @@ check(v("0.30.0", {"commit": SHA, "dirty": True, "tags": []}) == "0.30.0+g13b563
 check(v("0.30.0", {"commit": SHA, "dirty": False, "tags": ["v0.30.0"]}) == "0.30.0", "a clean checkout of the release tag")
 check(v("0.30.0", {"commit": SHA, "dirty": True, "tags": ["v0.30.0"]}) == "0.30.0+g13b563fbabdd.dirty", "a changed checkout of the release tag")
 check(v("0.30.0", {"commit": SHA, "dirty": False, "tags": ["v0.29.0"]}) == "0.30.0+g13b563fbabdd", "another tag counts as the release")
+check(v("0.30.0", {"local": True}) == "0.30.0+local", "a copy installed from a directory")
 check(v("0.30.1.dev3+g13b563f", {"commit": SHA, "dirty": False, "tags": []}) == "0.30.1.dev3+g13b563f", "a version that names its commit")
 
 tmp = Path(tempfile.mkdtemp())
@@ -94,7 +99,17 @@ try:
     (pkg / "__init__.py").write_text("raise ImportError\n")
     git(checkout, "checkout", "-q", "--", ".")
     (checkout / "untracked.txt").write_text("x")
-    check(source(checkout).get("dirty") is False, "an untracked file makes the checkout dirty")
+    check(source(checkout).get("dirty") is False, "an untracked file outside the package makes the checkout dirty")
+    (pkg / "new_converter.py").write_text("x")
+    check(source(checkout).get("dirty") is True, "an untracked file in the package (a new converter) is not seen")
+    (pkg / "new_converter.py").unlink()
+
+    # git that cannot be run is reported, not taken for a release
+    no_git = tmp / "no-git"
+    no_git.mkdir()
+    result = run_source(checkout, PATH=str(no_git))
+    check(json.loads(result.stdout) == {} and "warning:" in result.stderr and "git failed" in result.stderr, f"git missing: {result.stdout!r} {result.stderr!r}")
+    check(run_source(checkout).stderr == "", "a warning for a working checkout")
 
     # -- a release installed into an environment that lives, ignored, inside another repository
     repo = tmp / "catalog"
@@ -114,6 +129,7 @@ try:
         ("release", None, {}),
         ("git-url", {"url": "https://github.com/fiboa/cli", "vcs_info": {"vcs": "git", "commit_id": SHA}}, {"commit": SHA, "dirty": False, "tags": []}),
         ("archive", {"url": "https://example.org/cli.zip", "archive_info": {}}, {}),
+        ("directory", {"url": "file:///src/cli", "dir_info": {}}, {"local": True}),
     ):
         site = tmp / name
         package(site)
