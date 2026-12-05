@@ -52,20 +52,16 @@ GROUP BY 1 ORDER BY hectares DESC LIMIT 5;
 -- 330106 | sunflower | 471437 | 881650.0
 ```
 
-Fields around a point, transforming the point into the data's CRS instead of the data into WGS84:
+Fields within about 500 m (0.005°; the CRS is in degrees) of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 SELECT id, round("metrics:area") AS m2
 FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/es/latest/es.parquet')
-WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(35.7233, -6.9192), 'EPSG:4326', 'EPSG:4258'), 500))
+WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(-6.1584, 36.3319), 'EPSG:4326', 'EPSG:4258', always_xy := true), 0.005))
 LIMIT 5;
 -- id | m2
--- 38-13-0-0-30-504-5-0 | 4123491.0
--- 38-13-0-0-30-504-5-44 | 4123491.0
--- 38-13-0-0-30-496-125-12 | 131078.0
--- 38-13-0-0-30-499-1-0 | 109316.0
--- 38-13-0-0-30-501-1-4 | 37428.0
+-- 11-14-0-0-1-1-3--171679 | 44632.0
 ```
 
 ## Related collections
