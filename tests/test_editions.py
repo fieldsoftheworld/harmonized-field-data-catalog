@@ -25,6 +25,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 if not all(importlib.util.find_spec(m) for m in ("duckdb", "requests")):
     print("SKIP: duckdb/requests not installed; run in the pixi environment")
@@ -104,11 +105,12 @@ try:
 
     check(coll["updated"] == "2030-01-01T00:00:00Z", f"updated is not the newest change to any edition: {coll['updated']}")
 
-    per_edition = "EPSG:4326 (2021, 2022); EPSG:3763 (2023)"
-    check(f"Geometries are kept in the source CRS ({per_edition})." in coll["description"], "the collection description does not name every edition's CRS")
+    per_edition = "EPSG:4326 in 2021 and 2022, EPSG:3763 in 2023"
+    check(f"Geometries are kept in the source CRS: {per_edition}." in coll["description"], "the collection description does not name every edition's CRS")
     check(f"- **Coordinate reference system:** {per_edition} (as published" in readme, "the README does not name every edition's CRS")
     check(f"- **The CRS differs between editions:** {per_edition}." in agents, "AGENTS.md does not name every edition's CRS")
     check("CRS is EPSG:3763" not in agents, "AGENTS.md still states one CRS")
+    check("always_xy := true" in agents.split("## Quirks")[1].split("\n- **`metrics:area`")[0], "the CRS quirk does not say to pass always_xy to ST_Transform")
     check(f"- CRS {per_edition};" in llms, "llms.txt does not name every edition's CRS")
     check(coll.get("summaries", {}).get("proj:code") == ["EPSG:3763", "EPSG:4326"], f"summaries: {coll.get('summaries')}")
 
@@ -127,6 +129,7 @@ try:
     coll, items, readme, agents, llms = run(tmp, manifest)
     check("Geometries are kept in the source CRS (EPSG:3763)." in coll["description"], "one CRS is not named as one")
     check("- **CRS is EPSG:3763, not WGS84.**" in agents, "AGENTS.md does not state the single CRS")
+    check("ST_Transform(geometry, <source CRS>, <target CRS>, always_xy := true)" in agents, "the single-CRS quirk does not say to pass always_xy")
     check("- CRS EPSG:3763;" in llms, "llms.txt does not state the single CRS")
     check("- **Converted with:** fiboa-cli 0.30.0, vecorel-cli 0.4.1 (" in readme, "one software version is not named as one")
     edition_lines = [line for line in readme.splitlines() if line.startswith(tuple(f"- {y}: converted" for y in YEARS))]
@@ -136,9 +139,20 @@ try:
     stage(tmp, {y: "EPSG:4326" for y in YEARS}, {y: new for y in YEARS})
     _, _, _, agents, _ = run(tmp, manifest)
     check("- **CRS is EPSG:4326 (lon/lat in degrees).**" in agents and "not WGS84" not in agents, "AGENTS.md calls EPSG:4326 not WGS84")
+    check("always_xy := true" in agents.split("(lon/lat in degrees).**")[1].split("\n")[0], "the EPSG:4326 quirk does not say to pass always_xy")
     stage(tmp, {y: None for y in YEARS}, {y: new for y in YEARS})
     _, _, _, agents, _ = run(tmp, manifest)
-    check("CRS is None" not in agents and "- **The files name no CRS**" in agents, "AGENTS.md writes a missing CRS as None")
+    # parquet_crs gives None for a custom CRS too, so the text may not claim there is none
+    check("CRS is None" not in agents and "- **The CRS has no EPSG or other authority code.**" in agents and "a custom CRS, or none at all" in agents, "AGENTS.md writes a CRS without a code as None, or as missing")
+
+    # a parts collection names each part's editions, also those without a code
+    def edition(part_id, year, crs):
+        return SimpleNamespace(part_id=part_id, year=year, crs=crs)
+
+    parts = [edition("ch_aa", "2026", "EPSG:2056"), edition("ch_bb", "2024", "EPSG:4326"), edition("ch_bb", "2025", None)]
+    quirk = catalogize.crs_quirk(parts)
+    check(quirk.startswith("- **The CRS differs between editions:** EPSG:2056 in ch_aa 2026, EPSG:4326 in ch_bb 2024, a CRS without an authority code in ch_bb 2025."), f"parts CRS quirk: {quirk}")
+    check(catalogize.crs_quirk(parts[:1]).startswith("- **CRS is EPSG:2056, not WGS84.**"), "one part's CRS")
 finally:
     if not os.environ.get("KEEP_TMP"):
         shutil.rmtree(tmp, ignore_errors=True)

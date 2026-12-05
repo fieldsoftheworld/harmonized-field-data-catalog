@@ -205,6 +205,7 @@ try:
     for doc in ("README.md", "AGENTS.md", "llms.txt"):
         check((cdir / doc).is_file(), f"missing {doc}")
     agents = (cdir / "AGENTS.md").read_text()
+    check("- **CRS is EPSG:4326 (lon/lat in degrees).**" in agents and "not WGS84" not in agents and "CRS is ," not in agents, "the parts CRS quirk does not use the shared wording")
     check("-- 2026 | ch_aa | 6" in agents, "the per-edition query did not run over the local files")
 
     # the data upload picks up every part edition, latest per part and the tiles, not the records

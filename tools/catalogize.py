@@ -283,38 +283,61 @@ def newest_mtime(years: list[YearInput]) -> str:
     return max(iso_mtime(y.parquet) for y in years)
 
 
+NO_CRS_CODE = "a CRS without an authority code"
+TRANSFORM = "`ST_Transform(geometry, <source CRS>, <target CRS>, always_xy := true)` (without `always_xy`, DuckDB reads EPSG:4326 as lat/lon)"
+
+
+def edition_label(y: YearInput) -> str:
+    """How the CRS text names an edition: its year, and in a parts collection its converter."""
+    return f"{y.part_id} {y.year}" if y.part_id else y.year
+
+
 def crs_groups(years: list[YearInput]) -> dict[str | None, list[str]]:
     """{CRS: the editions in it}, in the order the CRSs first appear."""
     groups: dict[str | None, list[str]] = {}
     for y in years:
-        groups.setdefault(y.crs, []).append(y.year)
+        groups.setdefault(y.crs, []).append(edition_label(y))
     return groups
 
 
+def and_list(values: list[str]) -> str:
+    return values[0] if len(values) == 1 else ", ".join(values[:-1]) + " and " + values[-1]
+
+
 def crs_text(years: list[YearInput]) -> str:
-    """The CRS of the editions: one code when they share it, else each code with its editions."""
+    """The CRS of the editions: one code when they share it, else each code with its editions.
+
+    None is what parquet_crs reports for a CRS the GeoParquet metadata gives
+    without an authority code (a custom PROJJSON) or not at all."""
     groups = crs_groups(years)
     if len(groups) == 1:
-        return next(iter(groups)) or "not recorded"
-    return "; ".join(f"{crs or 'not recorded'} ({', '.join(ys)})" for crs, ys in groups.items())
+        return next(iter(groups)) or NO_CRS_CODE
+    return ", ".join(f"{crs or NO_CRS_CODE} in {and_list(ys)}" for crs, ys in groups.items())
+
+
+def crs_in_parentheses(years: list[YearInput]) -> str:
+    """' (EPSG:3035)' for one CRS, ': EPSG:4326 in 2021, EPSG:3763 in 2023' for several."""
+    return f" ({crs_text(years)})" if len(crs_groups(years)) == 1 else f": {crs_text(years)}"
 
 
 def crs_quirk(years: list[YearInput]) -> str:
     """The AGENTS.md warning about the CRS, naming every edition's."""
     groups = crs_groups(years)
-    use = "`ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`."
     if len(groups) > 1:
         wgs84 = "" if "EPSG:4326" in groups else ", none of them WGS84"
         return (
             f"- **The CRS differs between editions{wgs84}:** {crs_text(years)}. `ST_Area`/`ST_Distance` return units of "
-            "each edition's CRS; transform with `ST_Transform` before combining editions in one geometry operation, or use `metrics:area`."
+            f"each edition's CRS; transform each to one CRS with {TRANSFORM} before combining editions in one geometry operation, or use `metrics:area`."
         )
     crs = next(iter(groups))
     if crs is None:
-        return "- **The files name no CRS** in their GeoParquet metadata. Check the coordinates before assuming units, or use `metrics:area`."
+        return (
+            "- **The CRS has no EPSG or other authority code.** The GeoParquet `geo` metadata gives none (a custom CRS, or none at all); "
+            "read the CRS there before assuming units, or use `metrics:area`."
+        )
     if crs == "EPSG:4326":
-        return "- **CRS is EPSG:4326 (lon/lat in degrees).** `ST_Area`/`ST_Distance` return square degrees and degrees; transform to a metric CRS with `ST_Transform`, or use `metrics:area`."
-    return f"- **CRS is {crs}, not WGS84.** {use}"
+        return f"- **CRS is EPSG:4326 (lon/lat in degrees).** `ST_Area`/`ST_Distance` return square degrees and degrees; transform to a metric CRS with {TRANSFORM}, or use `metrics:area`."
+    return f"- **CRS is {crs}, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with {TRANSFORM} if you need lon/lat, or use `metrics:area`."
 
 
 def software_text(years: list[YearInput]) -> str:
@@ -578,7 +601,7 @@ def build_collection(
         f"({year_list}), one GeoParquet file per year under `{PARTITION_KEY}=<year>/` (hive layout). "
         f"Read them all at once with the partition glob `{glob}` (S3 through the Source Cooperative proxy, "
         f"endpoint `{config.get('endpoint_url')}`; plain https cannot expand `*`); the `data` asset is a copy of the "
-        f"latest edition ({latest.year}). Geometries are kept in the source CRS ({crs_text(years)}). "
+        f"latest edition ({latest.year}). Geometries are kept in the source CRS{crs_in_parentheses(years)}. "
         f"Converted with [fiboa-cli]({FIBOA_CLI_REPO}) into the [fiboa]({FIBOA_SPEC}) schema; "
         f"tested queries are in the collection's [AGENTS.md]({collection_url}/AGENTS.md)."
     )
