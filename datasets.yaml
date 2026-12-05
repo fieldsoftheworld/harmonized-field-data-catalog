@@ -210,7 +210,7 @@ datasets:
     year_source: EuroCrops release year in the source file name (SI_2021).
     keywords: [Slovenia, EuroCrops, crop fields]
   de_nds:
-    years: ['2025']
+    years: ['2025', '2026']
     boundaries: declared
     thumbnail: {center: [7.80803, 53.34097], basemap: none}  # East Frisian marsh grassland; the densest cluster
     keywords: [Germany, Lower Saxony, Bremen, Hamburg, Schläge, crop fields]
@@ -253,7 +253,7 @@ datasets:
     keywords: [Germany, Mecklenburg-Western Pomerania, Feldblöcke, field blocks]
     holds: blocks
   ee:
-    years: ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"]
+    years: ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"]
     backfill:
       ec_ee:
         years: ['2015']
@@ -283,25 +283,24 @@ datasets:
     notes: "`id` differs by edition: the dated editions (2011-2023) carry ARKOD's own parcel identifier, unique within the edition; the 2024 edition comes from the rolling `land_parcels.gpkg`, which ships no identifier, so there it is a row number. The editions also carry different attributes — 2011 has 17 of them, 2023 has 25, and `jpaid` exists only in 2024."
 
   ie:
-    years: ['2022', '2023', '2024']
+    years: ['2022', '2023', '2024', '2025']
     boundaries: declared
     keywords: [Ireland, GSAA, crop fields, INSPIRE]
-    notes: "The department's INSPIRE bucket serves GSAA_2022, GSAA_2023 and GSAA_2024; GSAA_2017 through GSAA_2021 answer 403, so the earlier campaigns EuroCrops lists are no longer downloadable there."
+    notes: "The department's INSPIRE bucket serves GSAA_2022 through GSAA_2025; GSAA_2017 through GSAA_2021 answer 403, so the earlier campaigns EuroCrops lists are no longer downloadable there."
   es_an:
-    years: ['2025']
+    years: ['2025', '2026']
     boundaries: declared
     keywords: [Spain, Andalusia, SIGPAC, crop fields]
   at:
-    years: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025']
+    years: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026']
     backfill:
       ec_at:
         years: ['2015', '2016', '2017']
     boundaries: declared
     keywords: [Austria, Schläge, crop fields, INSPIRE]
   at_block:
-    year: 2021
+    years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026']
     boundaries: declared
-    year_source: Year in the source download name (2021).
     keywords: [Austria, Referenzen, field blocks, INSPIRE]
     holds: blocks
   es_ar:
@@ -351,11 +350,11 @@ datasets:
     boundaries: declared
     keywords: [Spain, Basque Country, crop fields]
   es_vc:
-    years: ['2024']
+    years: ['2024', '2025']
     boundaries: declared
     keywords: [Spain, Valencia, crop fields]
   fr:
-    years: ['2017', '2019', '2020', '2021', '2022', '2023', '2024']
+    years: ['2017', '2019', '2020', '2021', '2022', '2023', '2024', '2025']
     backfill:
       ec_fr:
         years: ['2015', '2016', '2018']
@@ -363,9 +362,8 @@ datasets:
     boundaries: declared
     keywords: [France, RPG, Registre Parcellaire Graphique, crop fields]
   es_cl:
-    year: 2025
+    years: ['2025', '2026']
     boundaries: declared
-    year_source: Year in the source download name (2025).
     keywords: [Spain, Castilla y León, SIGPAC, crop fields]
   nl_block:
     year: 2026
