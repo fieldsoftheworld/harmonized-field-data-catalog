@@ -278,6 +278,55 @@ def iso_mtime(path: Path) -> str:
     )
 
 
+def newest_mtime(years: list[YearInput]) -> str:
+    """When any edition's file last changed: rebuilding an older edition updates the collection too."""
+    return max(iso_mtime(y.parquet) for y in years)
+
+
+def crs_groups(years: list[YearInput]) -> dict[str | None, list[str]]:
+    """{CRS: the editions in it}, in the order the CRSs first appear."""
+    groups: dict[str | None, list[str]] = {}
+    for y in years:
+        groups.setdefault(y.crs, []).append(y.year)
+    return groups
+
+
+def crs_text(years: list[YearInput]) -> str:
+    """The CRS of the editions: one code when they share it, else each code with its editions."""
+    groups = crs_groups(years)
+    if len(groups) == 1:
+        return next(iter(groups)) or "not recorded"
+    return "; ".join(f"{crs or 'not recorded'} ({', '.join(ys)})" for crs, ys in groups.items())
+
+
+def crs_quirk(years: list[YearInput]) -> str:
+    """The AGENTS.md warning about the CRS, naming every edition's."""
+    groups = crs_groups(years)
+    use = "`ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`."
+    if len(groups) > 1:
+        wgs84 = "" if "EPSG:4326" in groups else ", none of them WGS84"
+        return (
+            f"- **The CRS differs between editions{wgs84}:** {crs_text(years)}. `ST_Area`/`ST_Distance` return units of "
+            "each edition's CRS; transform with `ST_Transform` before combining editions in one geometry operation, or use `metrics:area`."
+        )
+    crs = next(iter(groups))
+    if crs is None:
+        return "- **The files name no CRS** in their GeoParquet metadata. Check the coordinates before assuming units, or use `metrics:area`."
+    if crs == "EPSG:4326":
+        return "- **CRS is EPSG:4326 (lon/lat in degrees).** `ST_Area`/`ST_Distance` return square degrees and degrees; transform to a metric CRS with `ST_Transform`, or use `metrics:area`."
+    return f"- **CRS is {crs}, not WGS84.** {use}"
+
+
+def software_text(years: list[YearInput]) -> str:
+    """The tools and versions that converted the editions, every version a tool had."""
+    versions: dict[str, list[str]] = {}
+    for y in years:
+        for tool, version in y.data_asset.get("processing:software", {}).items():
+            if version not in versions.setdefault(tool, []):
+                versions[tool].append(version)
+    return ", ".join(f"{tool} {' and '.join(vs)}" for tool, vs in versions.items()) or "fiboa-cli"
+
+
 def link_data_file(src: Path, dst: Path) -> None:
     """Symlink a staged data file into catalog/ so local gates can resolve it.
 
@@ -317,9 +366,10 @@ def union_columns(items: list[dict]) -> list[dict]:
 def build_items(ds: Dataset, meta: dict, years: list[YearInput], public_base: str, survey_props: dict[str, str], backfill: dict[str, dict] | None = None) -> list[dict]:
     items = []
     for y in years:
+        tiles = " and its PMTiles" if y.visual_asset else ""
         description = (
             f"Field boundaries of the {y.year} edition of this dataset, one GeoParquet file "
-            f"(`{y.parquet.name}`, {fmt_int(y.row_count)} fields) and its PMTiles. "
+            f"(`{y.parquet.name}`, {fmt_int(y.row_count)} fields){tiles}. "
             f"Partition `{PARTITION_KEY}={y.year}` of the collection's hive layout."
         )
         converter_id = ds.converter(y.year)
@@ -528,7 +578,7 @@ def build_collection(
         f"({year_list}), one GeoParquet file per year under `{PARTITION_KEY}=<year>/` (hive layout). "
         f"Read them all at once with the partition glob `{glob}` (S3 through the Source Cooperative proxy, "
         f"endpoint `{config.get('endpoint_url')}`; plain https cannot expand `*`); the `data` asset is a copy of the "
-        f"latest edition ({latest.year}). Geometries are kept in the source CRS ({latest.crs}). "
+        f"latest edition ({latest.year}). Geometries are kept in the source CRS ({crs_text(years)}). "
         f"Converted with [fiboa-cli]({FIBOA_CLI_REPO}) into the [fiboa]({FIBOA_SPEC}) schema; "
         f"tested queries are in the collection's [AGENTS.md]({collection_url}/AGENTS.md)."
     )
@@ -620,7 +670,7 @@ def build_collection(
             {"rel": "describedby", "href": "./README.md", "type": "text/markdown", "title": "Human-readable documentation"},
             {"rel": "llms", "href": "./llms.txt", "type": "text/markdown", "title": "Agent/LLM usage guide"},
         ],
-        "updated": iso_mtime(latest.parquet),
+        "updated": newest_mtime(years),
     }
     for key in ("fiboa_version", "vecorel_version", "vecorel_extensions"):
         if key in base:
@@ -868,8 +918,9 @@ def collection_docs(
     latest_columns = {c["name"] for c in latest.data_asset.get("table:columns", [])}
     has_area = "metrics:area" in latest_columns
     hcat_cols = "hcat:code" in latest_columns
-    software = latest.data_asset.get("processing:software", {})
-    software_md = ", ".join(f"{k} {v}" for k, v in software.items()) or "fiboa-cli"
+    software_md = software_text(years)
+    # the provenance names each edition's software only when the editions differ
+    per_edition = len({tuple(y.data_asset.get("processing:software", {}).items()) for y in years}) > 1
 
     # -- README.md
     lines = [f"# {meta['title']}", "", meta["description"], ""]
@@ -878,7 +929,7 @@ def collection_docs(
         f"- **License:** {lic_md}",
         f"- **Editions:** {', '.join(y.year for y in years)} (one GeoParquet per year)",
         f"- **Fields in the latest edition ({latest.year}):** {fmt_int(latest.row_count)}",
-        f"- **Coordinate reference system:** {latest.crs} (as published by the source; not reprojected)",
+        f"- **Coordinate reference system:** {crs_text(years)} (as published by the source; not reprojected)",
         f"- **Converted with:** {software_md} ([converter]({FIBOA_CLI_REPO}/blob/main/fiboa_cli/datasets/{meta['cli_id']}.py))",
     ]
     if survey_url:
@@ -908,12 +959,13 @@ def collection_docs(
     q1 = f"INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\nSELECT count(*) AS fields, round(sum(\"metrics:area\") / 1e4) AS hectares\nFROM read_parquet('{latest_url}');" if has_area else f"INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\nSELECT count(*) AS fields FROM read_parquet('{latest_url}');"
     lines += [md_query(q1, public_base), ""]
     lines += ["## Provenance", ""]
-    lines.append(f"This catalog is a mirror: the data is produced and licensed by {prov_md} and republished here as cloud-native GeoParquet and PMTiles by {manifest.host['name']}. Each edition was downloaded from the source and converted with {software_md}:")
+    lines.append(f"This catalog is a mirror: the data is produced and licensed by {prov_md} and republished here as cloud-native GeoParquet and PMTiles by {manifest.host['name']}. Each edition was downloaded from the source and converted with {'the software named below' if per_edition else software_md}:")
     lines.append("")
     for y in years:
         year_meta = meta if ds.converter(y.year) == ds.id else (backfill or {})[ds.converter(y.year)]
         urls = year_meta.get("sources", {}).get(y.year) or year_meta.get("sources", {}).get("") or []
-        lines.append(f"- {y.year}: converted {iso_mtime(y.parquet)[:10]} from " + (", ".join(f"<{u}>" for u in urls) if urls else "a manually obtained file"))
+        with_software = f" with {software_text([y])}" if per_edition else ""
+        lines.append(f"- {y.year}: converted {iso_mtime(y.parquet)[:10]}{with_software} from " + (", ".join(f"<{u}>" for u in urls) if urls else "a manually obtained file"))
     lines += ["", "The conversion is deterministic and lives in [fiboa-cli]({0}); changes to how a column is mapped are made there, not in this catalog.".format(FIBOA_CLI_REPO), "", "## License", "", f"{lic_md}. " + (f"Attribution: {meta['attribution']}" if meta.get("attribution") else f"Attribute the data to {provider_name or 'the source data provider'}.") + (f" {filled}" if filled else "")]
     write_text(cdir / "README.md", "\n".join(lines))
 
@@ -927,7 +979,7 @@ def collection_docs(
     if latest.pmtiles:
         a.append(f"- PMTiles for maps: `{public_base}/{ds.id}/{partition_dir(latest.year)}/{latest.pmtiles.name}`, layer `{ds.id}`; MapLibre styles in `styles/`.")
     a += ["", "## Quirks that produce silently wrong answers", ""]
-    a.append(f"- **CRS is {latest.crs}, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`.")
+    a.append(crs_quirk(years))
     area_src = reverse_columns(meta).get("metrics:area")
     if area_src and meta.get("area_calculate_missing"):
         a.append(f"- **`metrics:area` is in square metres** (source column `{area_src}`{', hectares × 10 000' if meta.get('area_is_in_ha') else ''}; where the source value is missing or 0 the converter computed it from the geometry, in EPSG:6933 when the CRS is not metric). Divide by 10 000 for hectares.")
@@ -979,7 +1031,7 @@ def collection_docs(
     l = [f"# {meta['title']}", "", f"{meta['short_name']} field boundaries ({', '.join(y.year for y in years)}) as fiboa GeoParquet + PMTiles, mirrored by {manifest.host['name']} from {provider_name or 'the source'}. License: {lic}.", ""]
     l.append(f"- Latest: {latest_url}")
     l.append(f"- All editions: {glob} (S3 via endpoint {config.get('endpoint_url')}, path style, anonymous; hive_partitioning=true adds `{PARTITION_KEY}`)")
-    l.append(f"- CRS {latest.crs}; `metrics:area` in m²; `{PARTITION_KEY}` = edition, `id` unique per edition only.")
+    l.append(f"- CRS {crs_text(years)}; `metrics:area` in m²; `{PARTITION_KEY}` = edition, `id` unique per edition only.")
     l.append(f"- Columns: {', '.join(c['name'] for c in columns)}")
     l.append(f"- Docs: {human_base}/{ds.id}/README.md, agent guide {human_base}/{ds.id}/AGENTS.md, STAC {public_base}/{ds.id}/collection.json")
     write_text(cdir / "llms.txt", "\n".join(l))

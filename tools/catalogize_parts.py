@@ -317,7 +317,7 @@ def parts_collection(
             {"rel": "llms", "href": "./llms.txt", "type": "text/markdown", "title": "Agent/LLM usage guide"},
             {"rel": "pmtiles", "href": f"./latest/{pmtiles.name}", "type": PMTILES_TYPE, "title": "Web map tiles", "pmtiles:layers": [ds.id]},
         ],
-        "updated": max(cz.iso_mtime(y.parquet) for y in latest.values()),
+        "updated": cz.newest_mtime(inputs),
     }
     for key in ("fiboa_version", "vecorel_version"):
         if key in base:
@@ -371,7 +371,7 @@ def parts_docs(
     somewhere = set.union(*latest_columns)
     has_area = "metrics:area" in everywhere
     hcat_cols = "hcat:code" in somewhere
-    software = sorted({f"{k} {v}" for y in latest.values() for k, v in y.data_asset.get("processing:software", {}).items()})
+    software = sorted({f"{k} {v}" for y in inputs for k, v in y.data_asset.get("processing:software", {}).items()})
     software_md = ", ".join(software) or "fiboa-cli"
     crs = ", ".join(collection.get("summaries", {}).get("proj:code", []))
     total = collection["table:row_count"]
