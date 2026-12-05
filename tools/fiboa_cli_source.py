@@ -28,6 +28,7 @@ from __future__ import annotations
 import importlib.metadata
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -39,7 +40,9 @@ class GitError(Exception):
 
 def git(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     try:
-        return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True)
+        # English messages, since "did not match" below is matched as text.
+        env = {**os.environ, "LC_ALL": "C"}
+        return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, env=env)
     except OSError as exc:
         raise GitError(f"cannot run git: {exc}") from exc
 
