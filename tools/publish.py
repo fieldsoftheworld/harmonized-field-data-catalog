@@ -236,12 +236,7 @@ def multipart_etag(path: Path, part_size: int, content: bytes | None = None) -> 
 
 
 def _part_sizes(size: int, parts: int) -> list[int]:
-    """The ``PART_SIZES`` that split ``size`` bytes into ``parts`` parts.
-
-    One part fits any part size, so the object's own size stands in for it.
-    """
-    if parts == 1:
-        return [max(size, 1)]
+    """The ``PART_SIZES`` that split ``size`` bytes into ``parts`` (two or more) parts."""
     return [chunk for chunk in PART_SIZES if -(-size // chunk) == parts]
 
 
@@ -264,12 +259,15 @@ def is_unchanged(upload: Upload, index: dict[str, tuple[int, str]]) -> bool:
     if not S3_ETAG.fullmatch(etag):
         return False
     digest, _, count = etag.partition("-")
-    if count:
+    if count and count != "1":
         return any(
             multipart_etag(upload.local, chunk, upload.content) == etag
             for chunk in _part_sizes(size, int(count))
         )
     local_md5 = hashlib.md5(upload.content).hexdigest() if upload.content is not None else md5(upload.local)  # noqa: S324
+    if count == "1":
+        # One part of any size: the ETag is the MD5 of the file's MD5, so the file is streamed once.
+        return digest == hashlib.md5(bytes.fromhex(local_md5)).hexdigest()  # noqa: S324
     return digest == local_md5
 
 
