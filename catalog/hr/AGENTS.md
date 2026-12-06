@@ -11,13 +11,13 @@ Croatia field boundaries in the [fiboa](https://github.com/fiboa/specification) 
 
 ## Quirks that produce silently wrong answers
 
-- **CRS is EPSG:3765, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`.
+- **CRS is EPSG:3765, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform(geometry, <source CRS>, <target CRS>, always_xy := true)` (without `always_xy`, DuckDB reads EPSG:4326 as lat/lon) if you need lon/lat, or use `metrics:area`.
 - **`metrics:area` is in square metres** (source column `area`; where the source value is missing or 0 the converter computed it from the geometry, in EPSG:6933 when the CRS is not metric). Divide by 10 000 for hectares.
 - **`year` is the year the boundaries represent**: the declaration year or season of a register, the year a snapshot was taken, or (for a source covering several years) the year of each field's own `determination:datetime`. `determination:datetime`, where present, is the source's own date for a field.
 - **`id` is only guaranteed unique within one edition** (fiboa requires uniqueness per file; it is the source column `id`). Whether an id persists across editions is not verified here; do not join editions on it without checking.
-- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`hr_2020.csv`) have `NULL`. 18 of the 1,284,769 rows of the 2024 edition (0.00%) have none, so a query that filters or groups on crop silently leaves them out.
+- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`None`) have `NULL`. All 1,342,528 rows of the 2024 edition carry one.
 - **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `HR`, `determination:datetime` = `2024-01-01T00:00:00Z`, `crop:code_list` = `https://raw.githubusercontent.com/maja601/EuroCrops/refs/heads/main/csvs/country_mappings/hr_2020.csv` (2024 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
-- `id` differs by edition: the dated editions (2011-2023) carry ARKOD's own parcel identifier, unique within the edition; the 2024 edition comes from the rolling `land_parcels.gpkg`, which ships no identifier, so there it is a row number. The editions also carry different attributes — 2011 has 17 of them, 2023 has 25, and `jpaid` exists only in 2024.
+- Every edition is the year-end ARKOD archive (`arkod_31_12_<year>.gpkg`), and `id` is ARKOD's own parcel identifier, unique within the edition. Later editions add attributes: 2023 and 2024 have 11 that 2011 lacks, such as `eligibility_coef`, `anc` and `rp`.
 
 ## Tested queries
 
@@ -50,11 +50,11 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/hr/latest/
 WHERE "hcat:code" IS NOT NULL
 GROUP BY 1 ORDER BY hectares DESC LIMIT 5;
 -- hcat_group | most_common_name | fields | hectares
--- 330100 | arable_crops | 715275 | 830414.0
--- 330200 | pasture_meadow_grassland_grass | 325553 | 228791.0
--- 330301 | orchards_fruits | 85273 | 38259.0
--- 330305 | olive_plantations | 65674 | 16770.0
--- 330306 | vineyards_wine_vine_rebland_grapes | 55767 | 16704.0
+-- 330100 | arable_crops | 759123 | 843525.0
+-- 330200 | pasture_meadow_grassland_grass | 332291 | 231441.0
+-- 330301 | orchards_fruits | 89702 | 39578.0
+-- 330306 | vineyards_wine_vine_rebland_grapes | 60690 | 17297.0
+-- 330305 | olive_plantations | 68243 | 17190.0
 ```
 
 Fields within 500 m of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:
@@ -66,10 +66,10 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/hr/latest/
 WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(16.2130, 44.3477), 'EPSG:4326', 'EPSG:3765', always_xy := true), 500))
 LIMIT 5;
 -- id | m2
--- 1102804 | 453.0
--- 1102794 | 9714.0
--- 1102801 | 4982.0
--- 1102805 | 3820.0
+-- 3888746 | 453.0
+-- 3888732 | 9714.0
+-- 3888739 | 4982.0
+-- 3888749 | 3961.0
 ```
 
 ## Related collections
