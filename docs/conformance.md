@@ -85,3 +85,24 @@ metadata but not the bytes. With `CI_LIGHT=1` (set in `.github/workflows/ci.yml`
 the gate skips hrefs with those two suffixes, counts them, and prints the count.
 Everything else is still checked. Run the gates locally without `CI_LIGHT`, with
 `staging/` populated, before publishing.
+
+### Five collections have an invalid provider URL
+
+`tests/test_stac_valid.py` exempts one stac-check error, for `ec_lt`, `ec_lv`,
+`ec_ro`, `ec_si` and `lt` only:
+
+```
+Field '$.providers[0].url': must be iri
+```
+
+Unlike the other workarounds, this one is a real defect in the catalog. The
+converters of these five name two providers in one string, so the second
+provider ends up inside the URL of the first. Current stac-check validates the
+field as an IRI; older releases let it pass.
+
+Fixed in the converters by <https://github.com/fiboa/cli/pull/363>; the five
+collections have to be regenerated after it is released.
+
+The exemption expires on its own: the gate fails as soon as one of the five is
+valid again, and tells you to remove it from the list. Every other error on
+these collections, and this error on any other collection, still fails.
