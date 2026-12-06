@@ -9,7 +9,7 @@ Europe-LAND HE Project: https://doi.org/10.5281/zenodo.14230620
 - **Editions:** 2024, 2025 (one GeoParquet per year)
 - **Fields in the latest edition (2025):** 1,156,767
 - **Coordinate reference system:** EPSG:3035 (as published by the source; not reprojected)
-- **Converted with:** fiboa-cli 0.30.0, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/lt.py))
+- **Converted with:** fiboa-cli 0.30.0+ga117c1ccfff8, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/lt.py))
 - **Data survey:** [LT.md](https://github.com/fiboa/data-survey/blob/main/data/LT.md)
 
 Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/harmonized-field-data/lt/collection.json), or start from the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/lt/AGENTS.md) for tested queries.
@@ -58,7 +58,7 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/lt/latest/
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos](https://www.nma.lt) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
+This catalog is a mirror: the data is produced and licensed by [Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos](https://www.nma.lt) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0+ga117c1ccfff8, vecorel-cli 0.4.4:
 
 - 2024: converted 2026-12-06 from <https://zenodo.org/records/18670815/files/LT_years_2024-2025.zip>
 - 2025: converted 2026-12-06 from <https://zenodo.org/records/18670815/files/LT_years_2024-2025.zip>

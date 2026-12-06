@@ -148,7 +148,7 @@
       "file:checksum": "122087930a6ff6ad20d18d94ecc5afa0fdc303b4d57326004ff8ebdc223f1a27d890",
       "proj:code": "EPSG:3035",
       "processing:software": {
-        "fiboa-cli": "0.30.0",
+        "fiboa-cli": "0.30.0+ga117c1ccfff8",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -283,9 +283,9 @@
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "lt": [
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml"
     ]
   },

@@ -9,7 +9,7 @@ EuroCrops: https://github.com/maja601/EuroCrops
 - **Editions:** 2021 (one GeoParquet per year)
 - **Fields in the latest edition (2021):** 828,157
 - **Coordinate reference system:** EPSG:3794 (as published by the source; not reprojected)
-- **Converted with:** fiboa-cli 0.30.0, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/ec_si.py))
+- **Converted with:** fiboa-cli 0.30.0+ga117c1ccfff8, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/ec_si.py))
 
 Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/harmonized-field-data/ec_si/collection.json), or start from the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ec_si/AGENTS.md) for tested queries.
 
@@ -59,7 +59,7 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/ec_si/late
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Ministrstvo za kmetijstvo, gozdarstvo in prehrano](https://rkg.gov.si/vstop/) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
+This catalog is a mirror: the data is produced and licensed by [Ministrstvo za kmetijstvo, gozdarstvo in prehrano](https://rkg.gov.si/vstop/) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0+ga117c1ccfff8, vecorel-cli 0.4.4:
 
 - 2021: converted 2026-12-06 from <https://zenodo.org/records/10118572/files/SI_2021.zip?download=1>
 

@@ -13,7 +13,7 @@ EuroCrops: https://github.com/maja601/EuroCrops
 - **Editions:** 2026 (one GeoParquet per year)
 - **Fields in the latest edition (2026):** 259,852
 - **Coordinate reference system:** EPSG:32635 (as published by the source; not reprojected)
-- **Converted with:** fiboa-cli 0.30.0, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/ec_ro.py))
+- **Converted with:** fiboa-cli 0.30.0+ga117c1ccfff8, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/ec_ro.py))
 
 Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/harmonized-field-data/ec_ro/collection.json), or start from the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ec_ro/AGENTS.md) for tested queries.
 
@@ -59,7 +59,7 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/ec_ro/late
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Ministry of Regional Development and Public Administration](http://spatial.mdrap.ro) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
+This catalog is a mirror: the data is produced and licensed by [Ministry of Regional Development and Public Administration](http://spatial.mdrap.ro) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0+ga117c1ccfff8, vecorel-cli 0.4.4:
 
 - 2026: converted 2026-12-06 from <https://zenodo.org/records/14094196/files/RO_ny.zip?download=1>
 

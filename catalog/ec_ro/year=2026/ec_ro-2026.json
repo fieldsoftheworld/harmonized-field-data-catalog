@@ -104,7 +104,7 @@
     "table:primary_geometry": "geometry",
     "table:row_count": 259852,
     "processing:software": {
-      "fiboa-cli": "0.30.0",
+      "fiboa-cli": "0.30.0+ga117c1ccfff8",
       "vecorel-cli": "0.4.4"
     }
   },

@@ -153,7 +153,7 @@
       "file:checksum": "12207952fbd7639a643fbfab8ff20bce6a9ef486de2501caf7b49f4327e547f6e08a",
       "proj:code": "EPSG:32635",
       "processing:software": {
-        "fiboa-cli": "0.30.0",
+        "fiboa-cli": "0.30.0+ga117c1ccfff8",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -277,9 +277,9 @@
   "vecorel_extensions": {
     "ec_ro": [
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml"
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
     ]
   },
   "attribution": "Ministry of Regional Development and Public Administration; EuroCrops"

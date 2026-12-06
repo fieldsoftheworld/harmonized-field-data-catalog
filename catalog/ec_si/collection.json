@@ -178,7 +178,7 @@
       "file:checksum": "1220d6986ba5bf985bd3194b5c7e755cfb1cdd81371f9198f001065dd7b7b59e79ca",
       "proj:code": "EPSG:3794",
       "processing:software": {
-        "fiboa-cli": "0.30.0",
+        "fiboa-cli": "0.30.0+ga117c1ccfff8",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -301,10 +301,10 @@
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "ec_si": [
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
+      "https://fiboa.org/specification/v0.3.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml"
     ]
   },
   "attribution": "Ministrstvo za kmetijstvo, gozdarstvo in prehrano; EuroCrops"
