@@ -2,7 +2,9 @@
 
 This dataset contains the field boundaries for all of Slovenia in 2021. The data was collected by the Slovenian government.
 
-- **Source data provider:** [Ministrstvo za kmetijstvo, gozdarstvo in prehrano <https://rkg.gov.si/vstop/>, EuroCrops](https://github.com/maja601/EuroCrops)
+EuroCrops: https://github.com/maja601/EuroCrops
+
+- **Source data provider:** [Ministrstvo za kmetijstvo, gozdarstvo in prehrano](https://rkg.gov.si/vstop/)
 - **License:** CC-BY-SA-4.0
 - **Editions:** 2021 (one GeoParquet per year)
 - **Fields in the latest edition (2021):** 828,157
@@ -57,12 +59,12 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/ec_si/late
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Ministrstvo za kmetijstvo, gozdarstvo in prehrano <https://rkg.gov.si/vstop/>, EuroCrops](https://github.com/maja601/EuroCrops) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
+This catalog is a mirror: the data is produced and licensed by [Ministrstvo za kmetijstvo, gozdarstvo in prehrano](https://rkg.gov.si/vstop/) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
 
-- 2021: converted 2026-11-18 from <https://zenodo.org/records/10118572/files/SI_2021.zip?download=1>
+- 2021: converted 2026-12-06 from <https://zenodo.org/records/10118572/files/SI_2021.zip?download=1>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
 
 ## License
 
-CC-BY-SA-4.0. Attribution: Ministrstvo za kmetijstvo, gozdarstvo in prehrano
+CC-BY-SA-4.0. Attribution: Ministrstvo za kmetijstvo, gozdarstvo in prehrano; EuroCrops

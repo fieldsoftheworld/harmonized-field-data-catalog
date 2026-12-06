@@ -2,7 +2,9 @@
 
 This dataset contains the field boundaries for all of Latvia in 2021. The data was collected by the Latvian government.
 
-- **Source data provider:** [Lauku atbalsta dienests <https://www.lad.gov.lv/lv/lauku-registra-dati>, EuroCrops](https://github.com/maja601/EuroCrops)
+EuroCrops: https://github.com/maja601/EuroCrops
+
+- **Source data provider:** [Lauku atbalsta dienests](https://www.lad.gov.lv/lv/lauku-registra-dati)
 - **License:** CC-BY-SA-4.0
 - **Editions:** 2021 (one GeoParquet per year)
 - **Fields in the latest edition (2021):** 432,188
@@ -56,12 +58,12 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/ec_lv/late
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Lauku atbalsta dienests <https://www.lad.gov.lv/lv/lauku-registra-dati>, EuroCrops](https://github.com/maja601/EuroCrops) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
+This catalog is a mirror: the data is produced and licensed by [Lauku atbalsta dienests](https://www.lad.gov.lv/lv/lauku-registra-dati) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
 
-- 2021: converted 2026-11-18 from <https://zenodo.org/records/8229128/files/LV_2021.zip>
+- 2021: converted 2026-12-06 from <https://zenodo.org/records/8229128/files/LV_2021.zip>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
 
 ## License
 
-CC-BY-SA-4.0. Attribution: Lauku atbalsta dienests
+CC-BY-SA-4.0. Attribution: Lauku atbalsta dienests; EuroCrops

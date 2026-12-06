@@ -13,7 +13,7 @@
   ],
   "id": "ec_lv",
   "title": "Field boundaries for Latvia - Eurocrops 2021",
-  "description": "This dataset contains the field boundaries for all of Latvia in 2021. The data was collected by the Latvian government.\n\nThis collection holds 1 edition (2021), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/ec_lv/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2021). Geometries are kept in the source CRS (EPSG:3059). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ec_lv/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "This dataset contains the field boundaries for all of Latvia in 2021. The data was collected by the Latvian government.\n\nEuroCrops: https://github.com/maja601/EuroCrops\n\nThis collection holds 1 edition (2021), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/ec_lv/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2021). Geometries are kept in the source CRS (EPSG:3059). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ec_lv/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "EuroCrops",
@@ -31,7 +31,7 @@
         "producer",
         "licensor"
       ],
-      "url": "https://www.lad.gov.lv/lv/lauku-registra-dati>, EuroCrops <https://github.com/maja601/EuroCrops"
+      "url": "https://www.lad.gov.lv/lv/lauku-registra-dati"
     },
     {
       "name": "Fields of the World",
@@ -147,6 +147,14 @@
   ],
   "partition:file_count": 1,
   "partition:glob": "s3://ftw/harmonized-field-data/ec_lv/year=*/*.parquet",
+  "storage:schemes": {
+    "source-coop": {
+      "type": "custom-s3",
+      "platform": "https://data.source.coop",
+      "region": "us-west-2",
+      "bucket": "ftw"
+    }
+  },
   "assets": {
     "data": {
       "href": "./latest/ec_lv.parquet",
@@ -156,8 +164,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 454818405,
-      "file:checksum": "12205e7c27cdadbc0ec98e6ad5ff37a77a1be08672db3954c0bc8b210691fab5670e",
+      "file:size": 454818425,
+      "file:checksum": "12201cdd6ba288391fc20f4ad31152da408a70da0103d2459af630441bbba9840043",
       "proj:code": "EPSG:3059",
       "processing:software": {
         "fiboa-cli": "0.30.0",
@@ -202,23 +210,23 @@
       "href": "./year=2021/ec_lv-2021.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Latvia - Eurocrops 2021 — latest edition (2021) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2021 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 189537725,
-      "file:checksum": "1220fee8c0433e5c202b86e36f63fee2fb85c27de63a13ef08da39d40b01a411afbc",
-      "description": "PMTiles vector tiles of the 2021 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`."
+      "file:size": 189537676,
+      "file:checksum": "122036c509573c9313e30918161bcc92d55fc04104a90a7056dbd2b8007022659419"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
       "type": "image/jpeg",
       "title": "Preview of the collection's default style.",
+      "description": "Static JPEG image rendered from the collection's default style, with no basemap.",
       "roles": [
         "thumbnail"
       ],
       "file:size": 263561,
-      "file:checksum": "12201de5b6dda0f249a89c66bd1d23fb0b7fd75802db05d753ef92500ed33a0cd205",
-      "description": "Static JPEG image rendered from the collection's default style, with no basemap."
+      "file:checksum": "12201de5b6dda0f249a89c66bd1d23fb0b7fd75802db05d753ef92500ed33a0cd205"
     }
   },
   "links": [
@@ -278,24 +286,16 @@
       "title": "Latvia - Eurocrops 2021 — 2021"
     }
   ],
-  "updated": "2026-11-18T04:49:09Z",
+  "updated": "2026-12-06T17:23:19Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "ec_lv": [
       "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml"
+      "https://fiboa.org/specification/v0.3.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml"
     ]
   },
-  "attribution": "Lauku atbalsta dienests",
-  "storage:schemes": {
-    "source-coop": {
-      "type": "custom-s3",
-      "platform": "https://data.source.coop",
-      "region": "us-west-2",
-      "bucket": "ftw"
-    }
-  }
+  "attribution": "Lauku atbalsta dienests; EuroCrops"
 }

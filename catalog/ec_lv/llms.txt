@@ -1,6 +1,6 @@
 # Field boundaries for Latvia - Eurocrops 2021
 
-Latvia - Eurocrops 2021 field boundaries (2021) as fiboa GeoParquet + PMTiles, mirrored by Fields of the World from Lauku atbalsta dienests <https://www.lad.gov.lv/lv/lauku-registra-dati>, EuroCrops. License: CC-BY-SA-4.0.
+Latvia - Eurocrops 2021 field boundaries (2021) as fiboa GeoParquet + PMTiles, mirrored by Fields of the World from Lauku atbalsta dienests. License: CC-BY-SA-4.0.
 
 - Latest: https://data.source.coop/ftw/harmonized-field-data/ec_lv/latest/ec_lv.parquet
 - All editions: s3://ftw/harmonized-field-data/ec_lv/year=*/*.parquet (S3 via endpoint https://data.source.coop, path style, anonymous; hive_partitioning=true adds `year`)

@@ -113,8 +113,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 629187216,
-      "file:checksum": "12206534a8585d81bbb81c83a2f1c62569e22885e9879a0f2a21cdeb0abf13ba86d0",
+      "file:size": 629187273,
+      "file:checksum": "122087930a6ff6ad20d18d94ecc5afa0fdc303b4d57326004ff8ebdc223f1a27d890",
       "proj:code": "EPSG:3035"
     },
     "visual": {
@@ -125,8 +125,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 249884448,
-      "file:checksum": "12203bebe779a197734f6b1001262b0191b750b05c67f9af25636f1ae71c9df36b8e"
+      "file:size": 249884443,
+      "file:checksum": "12205749974ab56afb728d54b0cd48d0a929421c278a96c3f53206f225ca235a70c7"
     }
   },
   "links": [

@@ -13,7 +13,7 @@
   ],
   "id": "ec_si",
   "title": "Field boundaries for Slovenia - Eurocrops 2021",
-  "description": "This dataset contains the field boundaries for all of Slovenia in 2021. The data was collected by the Slovenian government.\n\nThis collection holds 1 edition (2021), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/ec_si/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2021). Geometries are kept in the source CRS (EPSG:3794). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ec_si/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "This dataset contains the field boundaries for all of Slovenia in 2021. The data was collected by the Slovenian government.\n\nEuroCrops: https://github.com/maja601/EuroCrops\n\nThis collection holds 1 edition (2021), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/ec_si/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2021). Geometries are kept in the source CRS (EPSG:3794). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ec_si/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "EuroCrops",
@@ -31,7 +31,7 @@
         "producer",
         "licensor"
       ],
-      "url": "https://rkg.gov.si/vstop/>, EuroCrops <https://github.com/maja601/EuroCrops"
+      "url": "https://rkg.gov.si/vstop/"
     },
     {
       "name": "Fields of the World",
@@ -157,6 +157,14 @@
   ],
   "partition:file_count": 1,
   "partition:glob": "s3://ftw/harmonized-field-data/ec_si/year=*/*.parquet",
+  "storage:schemes": {
+    "source-coop": {
+      "type": "custom-s3",
+      "platform": "https://data.source.coop",
+      "region": "us-west-2",
+      "bucket": "ftw"
+    }
+  },
   "assets": {
     "data": {
       "href": "./latest/ec_si.parquet",
@@ -166,8 +174,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 174929653,
-      "file:checksum": "122073868f915385ff7f528f8a57a1473ea70874de02feeea123b3a0e9c09948e143",
+      "file:size": 174929677,
+      "file:checksum": "1220d6986ba5bf985bd3194b5c7e755cfb1cdd81371f9198f001065dd7b7b59e79ca",
       "proj:code": "EPSG:3794",
       "processing:software": {
         "fiboa-cli": "0.30.0",
@@ -212,23 +220,23 @@
       "href": "./year=2021/ec_si-2021.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Slovenia - Eurocrops 2021 — latest edition (2021) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2021 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 144677146,
-      "file:checksum": "1220955aab53619aa2391600d1ffd452d4fc0767077e126de0bd8a9a42846eaaca33",
-      "description": "PMTiles vector tiles of the 2021 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`."
+      "file:size": 144677099,
+      "file:checksum": "122059a7408a28a9219ba0fc80bb24fc2bb2b19db6661cefcaeac77b53d43d8ddd6b"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
       "type": "image/jpeg",
       "title": "Preview of the collection's default style.",
+      "description": "Static JPEG image rendered from the collection's default style, with no basemap.",
       "roles": [
         "thumbnail"
       ],
       "file:size": 321305,
-      "file:checksum": "1220f5bd3eeadc5bc2e325d40bf38a021c83baded99a0f15af8e75a79439a4216bf1",
-      "description": "Static JPEG image rendered from the collection's default style, with no basemap."
+      "file:checksum": "1220f5bd3eeadc5bc2e325d40bf38a021c83baded99a0f15af8e75a79439a4216bf1"
     }
   },
   "links": [
@@ -288,24 +296,16 @@
       "title": "Slovenia - Eurocrops 2021 — 2021"
     }
   ],
-  "updated": "2026-11-18T05:00:28Z",
+  "updated": "2026-12-06T17:18:09Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "ec_si": [
-      "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://fiboa.org/specification/v0.3.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
     ]
   },
-  "attribution": "Ministrstvo za kmetijstvo, gozdarstvo in prehrano",
-  "storage:schemes": {
-    "source-coop": {
-      "type": "custom-s3",
-      "platform": "https://data.source.coop",
-      "region": "us-west-2",
-      "bucket": "ftw"
-    }
-  }
+  "attribution": "Ministrstvo za kmetijstvo, gozdarstvo in prehrano; EuroCrops"
 }

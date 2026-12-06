@@ -6,12 +6,14 @@ The dataset is published in the WGS 84 / UTM zone 35N coordinate system (to be c
 
 The dataset is in line with the conceptual framework described in the Land Cover Data Specifications for the Implementation of the INSPIRE Directive (version 3.0). The information layer was developed based on a methodology developed within the project, which was carried out as follows: - analysis and harmonisation of the land cover classification system; - acquisition and processing of the reference data, listed below; - verification and validation of the quality of the spatial data produced;
 
-- **Source data provider:** [Ministry of Regional Development and Public Administration <http://spatial.mdrap.ro>, EuroCrops](https://github.com/maja601/EuroCrops)
+EuroCrops: https://github.com/maja601/EuroCrops
+
+- **Source data provider:** [Ministry of Regional Development and Public Administration](http://spatial.mdrap.ro)
 - **License:** CC-BY-SA-4.0
 - **Editions:** 2026 (one GeoParquet per year)
 - **Fields in the latest edition (2026):** 259,852
 - **Coordinate reference system:** EPSG:32635 (as published by the source; not reprojected)
-- **Converted with:** fiboa-cli 0.21.0, vecorel-cli 0.4.1 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/ec_ro.py))
+- **Converted with:** fiboa-cli 0.30.0, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/ec_ro.py))
 
 Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/harmonized-field-data/ec_ro/collection.json), or start from the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ec_ro/AGENTS.md) for tested queries.
 
@@ -27,15 +29,15 @@ The latest edition is also available at a stable path: [ec_ro/latest/ec_ro.parqu
 
 | Column | Type | Description |
 |---|---|---|
-| `hcat:name` | string | The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md)) |
-| `id` | string | An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md)) |
-| `hcat:code` | uint32 | The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md)) |
-| `hcat:name_en` | string | The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md)) |
 | `geometry` | binary | A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md)) |
 | `metrics:area` | float | Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md)) |
-| `crop:code` | string | The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md)) |
 | `source` | string | Carried over from the source column `SOURCE`; the publisher documents no meaning for it. |
+| `crop:code` | string | The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md)) |
 | `crop:name` | string | Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md)) |
+| `hcat:name_en` | string | The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md)) |
+| `hcat:name` | string | The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md)) |
+| `hcat:code` | uint32 | The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md)) |
+| `id` | string | An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md)) |
 | `bbox` | struct<xmin: double, ymin: double, xmax: double, ymax: double> | The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md)) |
 
 Properties that are the same for every field are stored once, in the GeoParquet file's `collection` metadata rather than as columns (latest edition shown; a client reading only the table will not see them):
@@ -57,12 +59,12 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/ec_ro/late
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Ministry of Regional Development and Public Administration <http://spatial.mdrap.ro>, EuroCrops](https://github.com/maja601/EuroCrops) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.21.0, vecorel-cli 0.4.1:
+This catalog is a mirror: the data is produced and licensed by [Ministry of Regional Development and Public Administration](http://spatial.mdrap.ro) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
 
-- 2026: converted 2026-10-27 from <https://zenodo.org/records/14094196/files/RO_ny.zip?download=1>
+- 2026: converted 2026-12-06 from <https://zenodo.org/records/14094196/files/RO_ny.zip?download=1>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
 
 ## License
 
-CC-BY-SA-4.0. Attribute the data to Ministry of Regional Development and Public Administration <http://spatial.mdrap.ro>, EuroCrops.
+CC-BY-SA-4.0. Attribution: Ministry of Regional Development and Public Administration; EuroCrops

@@ -2,7 +2,9 @@
 
 Collection of data on agricultural land and crop areas, cultivated crops in the territory of the Republic of Lithuania
 
-- **Source data provider:** [Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos <https://www.nma.lt>, Europe-LAND HE Project](https://doi.org/10.5281/zenodo.14230620)
+Europe-LAND HE Project: https://doi.org/10.5281/zenodo.14230620
+
+- **Source data provider:** [Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos](https://www.nma.lt)
 - **License:** CC-BY-4.0
 - **Editions:** 2024, 2025 (one GeoParquet per year)
 - **Fields in the latest edition (2025):** 1,156,767
@@ -56,13 +58,13 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/lt/latest/
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos <https://www.nma.lt>, Europe-LAND HE Project](https://doi.org/10.5281/zenodo.14230620) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
+This catalog is a mirror: the data is produced and licensed by [Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos](https://www.nma.lt) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
 
-- 2024: converted 2026-11-20 from <https://zenodo.org/records/18670815/files/LT_years_2024-2025.zip>
-- 2025: converted 2026-11-20 from <https://zenodo.org/records/18670815/files/LT_years_2024-2025.zip>
+- 2024: converted 2026-12-06 from <https://zenodo.org/records/18670815/files/LT_years_2024-2025.zip>
+- 2025: converted 2026-12-06 from <https://zenodo.org/records/18670815/files/LT_years_2024-2025.zip>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
 
 ## License
 
-CC-BY-4.0. Attribution: Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos
+CC-BY-4.0. Attribution: Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos; Europe-LAND HE Project

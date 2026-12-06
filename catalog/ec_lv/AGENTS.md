@@ -48,15 +48,20 @@ GROUP BY 1 ORDER BY hectares DESC LIMIT 5;
 -- 330102 | beans | 6614 | 49471.0
 ```
 
-Fields around a point, transforming the point into the data's CRS instead of the data into WGS84:
+Fields within 500 m of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 SELECT id, round("metrics:area") AS m2
 FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/ec_lv/latest/ec_lv.parquet')
-WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(56.8759, 24.6021), 'EPSG:4326', 'EPSG:3059'), 500))
+WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(24.6063, 56.8755), 'EPSG:4326', 'EPSG:3059', always_xy := true), 500))
 LIMIT 5;
 -- id | m2
+-- 2030153 | 12400.0
+-- 1878473 | 37000.0
+-- 1972830 | 36900.0
+-- 1958450 | 24400.0
+-- 1722190 | 3000.0
 ```
 
 ## Related collections
