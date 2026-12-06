@@ -16,14 +16,17 @@ TESTS = [
     "test_manifest.py",
     "test_links.py",
     "test_publish.py",
+    "test_upload_data.py",
     "test_columns.py",
     "test_stac_valid.py",
     "test_conformance.py",
     "test_parts.py",
     "test_backfill.py",
+    "test_editions.py",
     "test_root_tiles.py",
     "test_pmtiles_read.py",
     "test_split_years.py",
+    "test_fiboa_cli_version.py",
     "test_queries.py",
 ]
 

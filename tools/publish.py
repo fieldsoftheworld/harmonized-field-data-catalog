@@ -19,7 +19,9 @@ inherited from what a bucket listing can tell you:
   whose content-type mapping changed is skipped. Run ``--force`` after editing
   CONTENT_TYPES.
 - Multipart-uploaded objects have a compound ETag that is not an MD5. Those are
-  compared on size alone.
+  compared by recomputing that ETag from the local bytes in each part size this
+  repository uploads with (``PART_SIZES``). One that none of them reproduces
+  counts as changed and is uploaded again.
 - ``--force`` skips the listing entirely.
 
 **It never deletes.** Removing a file from the published directory does not
@@ -33,6 +35,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -205,10 +208,45 @@ def md5(path: Path) -> str:
     return digest.hexdigest()
 
 
+# The part sizes objects in this bucket were uploaded with: upload_data.py's
+# UPLOAD_PART_BYTES, and 8 MiB, the default of boto3 (publish.py) and the aws CLI.
+UPLOAD_PART_BYTES = 64 * 1024 * 1024
+PART_SIZES = (UPLOAD_PART_BYTES, 8 * 1024 * 1024)
+
+# An S3 ETag of plain MD5s: one hex digest, and the part count of a multipart upload.
+S3_ETAG = re.compile(r"[0-9a-f]{32}(-[1-9][0-9]*)?")
+
+
+def multipart_etag(path: Path, part_size: int, content: bytes | None = None) -> str:
+    """The ETag S3 gives these bytes uploaded in ``part_size`` parts: md5 of the parts' md5s.
+
+    Reads ``path`` one part at a time, so memory stays at one part however large the file.
+    ``content``, when given, stands in for the file's bytes.
+    """
+    digests = []
+    if content is not None:
+        blocks = (content[i:i + part_size] for i in range(0, len(content), part_size))
+        digests = [hashlib.md5(block).digest() for block in blocks]  # noqa: S324 - S3's ETag
+    else:
+        with path.open("rb") as handle:
+            for block in iter(lambda: handle.read(part_size), b""):
+                digests.append(hashlib.md5(block).digest())  # noqa: S324 - S3's ETag
+    joined = hashlib.md5(b"".join(digests)).hexdigest()  # noqa: S324
+    return f"{joined}-{len(digests)}"
+
+
+def _part_sizes(size: int, parts: int) -> list[int]:
+    """The ``PART_SIZES`` that split ``size`` bytes into ``parts`` (two or more) parts."""
+    return [chunk for chunk in PART_SIZES if -(-size // chunk) == parts]
+
+
 def is_unchanged(upload: Upload, index: dict[str, tuple[int, str]]) -> bool:
     """True when the object already matches the bytes that would be uploaded.
 
-    A compound (multipart) ETag is not an MD5, so those compare on size alone.
+    A compound (multipart) ETag is recomputed from the local bytes in each of
+    ``PART_SIZES`` that gives its part count. An ETag of another form, or one no
+    known part size reproduces, counts as changed, so the file uploads again
+    rather than being skipped on its size.
     """
     entry = index.get(upload.key)
     if entry is None:
@@ -218,10 +256,19 @@ def is_unchanged(upload: Upload, index: dict[str, tuple[int, str]]) -> bool:
     if size != local_size:
         return False
     etag = etag.strip('"')
-    if "-" in etag:
-        return True
+    if not S3_ETAG.fullmatch(etag):
+        return False
+    digest, _, count = etag.partition("-")
+    if count and count != "1":
+        return any(
+            multipart_etag(upload.local, chunk, upload.content) == etag
+            for chunk in _part_sizes(size, int(count))
+        )
     local_md5 = hashlib.md5(upload.content).hexdigest() if upload.content is not None else md5(upload.local)  # noqa: S324
-    return etag == local_md5
+    if count == "1":
+        # One part of any size: the ETag is the MD5 of the file's MD5, so the file is streamed once.
+        return digest == hashlib.md5(bytes.fromhex(local_md5)).hexdigest()  # noqa: S324
+    return digest == local_md5
 
 
 def s3_client(config: dict[str, str]):
