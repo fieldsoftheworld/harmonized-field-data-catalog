@@ -61,6 +61,7 @@ def main() -> int:
         "sources": sources,
         "columns": getattr(converter, "columns", {}),
         "extensions": sorted(getattr(converter, "extensions", set()) or []),
+        "hcat_mapping_csv": getattr(converter, "hcat_mapping_csv", None),
         "ec_mapping_csv": getattr(converter, "ec_mapping_csv", None),
         "area_is_in_ha": getattr(converter, "area_is_in_ha", None),
         "area_calculate_missing": getattr(converter, "area_calculate_missing", None),
