@@ -13,7 +13,7 @@
   ],
   "id": "lt",
   "title": "Lithuania crop fields",
-  "description": "Collection of data on agricultural land and crop areas, cultivated crops in the territory of the Republic of Lithuania\n\nThis collection holds 2 editions (2024, 2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/lt/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS (EPSG:3035). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/lt/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "Collection of data on agricultural land and crop areas, cultivated crops in the territory of the Republic of Lithuania\n\nEurope-LAND HE Project: https://doi.org/10.5281/zenodo.14230620\n\nThis collection holds 2 editions (2024, 2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/lt/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS (EPSG:3035). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/lt/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "IACS",
@@ -31,7 +31,7 @@
         "producer",
         "licensor"
       ],
-      "url": "https://www.nma.lt>, Europe-LAND HE Project <https://doi.org/10.5281/zenodo.14230620"
+      "url": "https://www.nma.lt"
     },
     {
       "name": "Fields of the World",
@@ -144,11 +144,11 @@
       "roles": [
         "data"
       ],
-      "file:size": 629187216,
-      "file:checksum": "12206534a8585d81bbb81c83a2f1c62569e22885e9879a0f2a21cdeb0abf13ba86d0",
+      "file:size": 629187273,
+      "file:checksum": "122087930a6ff6ad20d18d94ecc5afa0fdc303b4d57326004ff8ebdc223f1a27d890",
       "proj:code": "EPSG:3035",
       "processing:software": {
-        "fiboa-cli": "0.30.0",
+        "fiboa-cli": "0.30.0+ga117c1ccfff8",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -194,8 +194,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 249884448,
-      "file:checksum": "12203bebe779a197734f6b1001262b0191b750b05c67f9af25636f1ae71c9df36b8e"
+      "file:size": 249884443,
+      "file:checksum": "12205749974ab56afb728d54b0cd48d0a929421c278a96c3f53206f225ca235a70c7"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -278,16 +278,16 @@
       "title": "Lithuania — 2025"
     }
   ],
-  "updated": "2026-11-20T00:39:54Z",
+  "updated": "2026-12-06T17:34:07Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "lt": [
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
       "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml"
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
+      "https://fiboa.org/specification/v0.3.0/schema.yaml"
     ]
   },
-  "attribution": "Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos"
+  "attribution": "Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos; Europe-LAND HE Project"
 }
