@@ -58,7 +58,7 @@
         [
           -18.145464483191937,
           27.659948095899708,
-          4.308757944368305,
+          4.308757944368304,
           43.78663774518745
         ]
       ]
@@ -158,6 +158,14 @@
   ],
   "partition:file_count": 4,
   "partition:glob": "s3://ftw/harmonized-field-data/es/year=*/*.parquet",
+  "storage:schemes": {
+    "source-coop": {
+      "type": "custom-s3",
+      "platform": "https://data.source.coop",
+      "region": "us-west-2",
+      "bucket": "ftw"
+    }
+  },
   "assets": {
     "data": {
       "href": "./latest/es.parquet",
@@ -167,8 +175,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 10468973297,
-      "file:checksum": "12209cfd0c6427ce115a31ebd356df919d6f5bbde8898fddcf7c39acad7997205418",
+      "file:size": 10468973115,
+      "file:checksum": "122030fdfd6e80ae51755a24aa669a3a9714b312158f47340c13852614847791e9ff",
       "proj:code": "EPSG:4258",
       "processing:software": {
         "fiboa-cli": "0.30.0",
@@ -213,23 +221,23 @@
       "href": "./year=2025/es-2025.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Spain — latest edition (2025) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 4239735537,
-      "file:checksum": "1220338aacd45046c97402d6b290c0b9e31a969a677fca1a9175212e31833371acf2",
-      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`."
+      "file:size": 4239767110,
+      "file:checksum": "1220a463c0e83d84c2c9e6d9629f9c07e75a48e6b4d1aeb1abea2beae7e730b8f989"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
       "type": "image/jpeg",
       "title": "Preview of the default style over a light basemap. © OpenStreetMap contributors © CARTO.",
+      "description": "Static JPEG image rendered from the collection's default style over a light OpenStreetMap/CARTO basemap.",
       "roles": [
         "thumbnail"
       ],
       "file:size": 177629,
-      "file:checksum": "1220d7b49bef31e3872c57c80a0fa58a6c563b3dfc1712f8bc7ef0ecbe104c939ef3",
-      "description": "Static JPEG image rendered from the collection's default style over a light OpenStreetMap/CARTO basemap."
+      "file:checksum": "1220d7b49bef31e3872c57c80a0fa58a6c563b3dfc1712f8bc7ef0ecbe104c939ef3"
     }
   },
   "links": [
@@ -313,25 +321,17 @@
       "title": "Spain — 2025"
     }
   ],
-  "updated": "2026-11-18T10:36:51Z",
+  "updated": "2026-11-29T20:12:57Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "es": [
-      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml"
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
     ]
   },
-  "attribution": "©FEGA / Ministerio de Agricultura, Pesca y Alimentación",
-  "storage:schemes": {
-    "source-coop": {
-      "type": "custom-s3",
-      "platform": "https://data.source.coop",
-      "region": "us-west-2",
-      "bucket": "ftw"
-    }
-  }
+  "attribution": "©FEGA / Ministerio de Agricultura, Pesca y Alimentación"
 }

@@ -11,6 +11,7 @@ the plan promises:
 - latest/<part>.parquet is the newest edition of each part;
 - the collection is `other` with one license link per distinct license, lists
   every source as a provider and the host last, and shows one PMTiles;
+- `updated` is the newest change to any edition, not only the newest ones;
 - output left from an earlier layout (the national ch-2025 item) is removed;
 - upload_data.py picks up the new files and none of the staged records;
 - rashid finds nothing blocking in the result, when it is installed.
@@ -155,6 +156,9 @@ try:
     (tmp / "catalog" / "ch" / "thumbnail.jpg").write_bytes(b"\xff\xd8\xff\xd9")  # thumbnail.py renders the real one
     survey_url = "https://github.com/fiboa/data-survey/blob/main/data/CH.md"
     catalogize.survey_text = lambda dataset_id: (survey_url, SURVEY)
+    # an older edition rebuilt after the newest: the collection is updated all the same
+    rebuilt = 1893456000  # 2030-01-01
+    os.utime(staging / "year=2024" / "ch_bb-2024.parquet", (rebuilt, rebuilt))
     catalogize.catalogize("ch", manifest)
     catalogize.build_root(manifest, publish_config()["public_base"].rstrip("/"), manifest.catalog["human_base"].rstrip("/"))
 
@@ -194,12 +198,14 @@ try:
     check(not any("data" in a.get("roles", []) for a in coll["assets"].values()), "the collection carries no data asset; its items do")
     extensions = coll.get("vecorel_extensions")
     check(extensions == {"ch": sorted([CROP, FIBOA, HCAT])}, f"the extensions of every part, under the collection id: {extensions}")
+    check(coll["updated"] == "2030-01-01T00:00:00Z", f"updated is not the newest change to any edition: {coll['updated']}")
     check(coll["table:row_count"] == 6 + 5, f"row count of the newest editions: {coll['table:row_count']}")
     check(len([link for link in coll["links"] if link["rel"] == "item"]) == 3, "item links")
     check(coll.get("via") is None and {"rel": "via", "href": "https://example.org/geodienste", "type": "text/html", "title": "Original source (publisher page)"} in coll["links"], "collection via")
     for doc in ("README.md", "AGENTS.md", "llms.txt"):
         check((cdir / doc).is_file(), f"missing {doc}")
     agents = (cdir / "AGENTS.md").read_text()
+    check("- **CRS is EPSG:4326 (lon/lat in degrees).**" in agents and "not WGS84" not in agents and "CRS is ," not in agents, "the parts CRS quirk does not use the shared wording")
     check("-- 2026 | ch_aa | 6" in agents, "the per-edition query did not run over the local files")
 
     # the data upload picks up every part edition, latest per part and the tiles, not the records
