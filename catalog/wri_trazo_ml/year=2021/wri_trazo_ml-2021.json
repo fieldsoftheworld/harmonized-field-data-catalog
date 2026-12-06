@@ -22,11 +22,11 @@
         ],
         [
           -39.0051103230735,
-          -8.184979463435164
+          -8.184979463435166
         ],
         [
           -58.11671979450807,
-          -8.184979463435164
+          -8.184979463435166
         ],
         [
           -58.11671979450807,
@@ -39,11 +39,11 @@
     -58.11671979450807,
     -36.2106904186701,
     -39.0051103230735,
-    -8.184979463435164
+    -8.184979463435166
   ],
   "properties": {
     "title": "Trazo with splits — 2021",
-    "description": "Field boundaries of the 2021 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2021.parquet`, 4,945 fields) and its PMTiles. Partition `year=2021` of the collection's hive layout.",
+    "description": "Field boundaries of the 2021 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2021.parquet`, 4,942 fields). Partition `year=2021` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2021-01-01T00:00:00Z",
     "end_datetime": "2021-01-01T00:00:00Z",
@@ -92,9 +92,9 @@
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 4945,
+    "table:row_count": 4942,
     "processing:software": {
-      "fiboa-cli": "0.30.0",
+      "fiboa-cli": "0.30.0+ga117c1ccfff8",
       "vecorel-cli": "0.4.4"
     }
   },
@@ -104,13 +104,13 @@
       "href": "./wri_trazo_ml-2021.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Trazo with splits 2021 (GeoParquet)",
+      "description": "GeoParquet file for the 2021 edition of Trazo with splits, partition `year=2021` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 1535828,
-      "file:checksum": "1220234fbb52da32e59591e06a2fe32318f34311474a3779550df7beca0fd6b5e36e",
-      "proj:code": "EPSG:4326",
-      "description": "GeoParquet file for the 2021 edition of Trazo with splits, partition `year=2021` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 1538374,
+      "file:checksum": "1220447c4fd21235a2323a3cbdfdca35707c5b1c594517955d1e09f1d515e30dc4a7",
+      "proj:code": "EPSG:4326"
     }
   },
   "links": [

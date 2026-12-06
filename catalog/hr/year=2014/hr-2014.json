@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          13.438253601488308,
-          42.38992884670269
+          13.493475225421221,
+          42.40786714644255
         ],
         [
-          19.516555369437096,
-          42.38992884670269
+          19.44705596841346,
+          42.40786714644255
         ],
         [
-          19.516555369437096,
-          46.495896765113635
+          19.44705596841346,
+          46.53559336488114
         ],
         [
-          13.438253601488308,
-          46.495896765113635
+          13.493475225421221,
+          46.53559336488114
         ],
         [
-          13.438253601488308,
-          42.38992884670269
+          13.493475225421221,
+          42.40786714644255
         ]
       ]
     ]
   },
   "bbox": [
-    13.438253601488308,
-    42.38992884670269,
-    19.516555369437096,
-    46.495896765113635
+    13.493475225421221,
+    42.40786714644255,
+    19.44705596841346,
+    46.53559336488114
   ],
   "properties": {
     "title": "Croatia — 2014",
-    "description": "Field boundaries of the 2014 edition of this dataset, one GeoParquet file (`hr-2014.parquet`, 1,319,621 fields) and its PMTiles. Partition `year=2014` of the collection's hive layout.",
+    "description": "Field boundaries of the 2014 edition of this dataset, one GeoParquet file (`hr-2014.parquet`, 1,319,621 fields). Partition `year=2014` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2014-01-01T00:00:00Z",
     "end_datetime": "2014-01-01T00:00:00Z",
