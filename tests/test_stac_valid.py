@@ -14,9 +14,9 @@ Three notes on how this is wired:
   contradict Portolan on purpose: stac-check recommends a rel:'self' link,
   which Portolan forbids, because a static catalog that hardcodes its own
   location cannot be mirrored or moved. rashid is the gate; this is advisory.
-- One failure is exempted for five named collections, and the exemption
-  expires by itself: the gate fails once one of them is valid again. See
-  PROVIDER_URL below and docs/conformance.md.
+- One failure is exempted for ec_lt, and the exemption expires by itself: the
+  gate fails once it is valid again. See PROVIDER_URL below and
+  docs/conformance.md.
 
 SKIPs when stac-check is not installed, so a clean checkout needs no setup.
 
@@ -43,10 +43,11 @@ BASE = ROOT / config["publish_dir"]
 
 STAC_TYPES = {"Catalog", "Collection", "Feature"}
 
-# Their converters name two providers in one string, which lands in one url.
-# Fixed by https://github.com/fiboa/cli/pull/363; regenerate them after it.
+# Its converter named two providers in one string, which landed in one url.
+# Fixed by https://github.com/fiboa/cli/pull/363, but fiboa-cli main reads
+# ec_lt's crop names wrongly and drops most rows, so it can't be rebuilt yet.
 PROVIDER_URL = "Field '$.providers[0].url': must be iri"
-PROVIDER_URL_EXEMPT = {"ec_lt", "ec_lv", "ec_ro", "ec_si", "lt"}
+PROVIDER_URL_EXEMPT = {"ec_lt"}
 
 errors: list[str] = []
 exempted: list[str] = []
