@@ -317,7 +317,7 @@ def parts_collection(
             {"rel": "llms", "href": "./llms.txt", "type": "text/markdown", "title": "Agent/LLM usage guide"},
             {"rel": "pmtiles", "href": f"./latest/{pmtiles.name}", "type": PMTILES_TYPE, "title": "Web map tiles", "pmtiles:layers": [ds.id]},
         ],
-        "updated": max(cz.iso_mtime(y.parquet) for y in latest.values()),
+        "updated": cz.newest_mtime(inputs),
     }
     for key in ("fiboa_version", "vecorel_version"):
         if key in base:
@@ -371,7 +371,7 @@ def parts_docs(
     somewhere = set.union(*latest_columns)
     has_area = "metrics:area" in everywhere
     hcat_cols = "hcat:code" in somewhere
-    software = sorted({f"{k} {v}" for y in latest.values() for k, v in y.data_asset.get("processing:software", {}).items()})
+    software = sorted({f"{k} {v}" for y in inputs for k, v in y.data_asset.get("processing:software", {}).items()})
     software_md = ", ".join(software) or "fiboa-cli"
     crs = ", ".join(collection.get("summaries", {}).get("proj:code", []))
     total = collection["table:row_count"]
@@ -444,7 +444,7 @@ def parts_docs(
     a += ["", "## Quirks that produce silently wrong answers", ""]
     a.append("- **The terms differ per source.** The collection's `license` is `other`; the terms of a row are those of its file's STAC item (`license`, `attribution`, `providers`): " + "; ".join(f"`{p}` {lic_md(y)}" for p, y in latest.items()) + ".")
     a.append("- **The files do not have the same columns.** A value that is the same for every field of a file is stored once in its GeoParquet `collection` metadata instead of as a column (read it with `parquet_kv_metadata()`), so read the files with `union_by_name = true` and take the source from the file name (`filename = true`)." + (" Not a column in every newest edition: " + ", ".join(f"`{c}`" for c in sorted(somewhere - everywhere)) + "." if somewhere - everywhere else ""))
-    a.append(f"- **CRS is {crs}, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`.")
+    a.append(cz.crs_quirk(inputs))
     if has_area:
         a.append("- **`metrics:area` is in square metres.** Divide by 10 000 for hectares.")
     a.append(f"- **`{PARTITION_KEY}` is the edition, not the observation date.** For a converter with variants it is the variant; a source without variants is converted once and filed under the most frequent year of its `determination:datetime`, and its item says when the file holds other years too.")
