@@ -46,10 +46,10 @@
     "spatial": {
       "bbox": [
         [
-          13.438026338124326,
-          42.38953034296822,
-          19.5167792909209,
-          46.53550041100211
+          13.493475225421221,
+          42.407452229960995,
+          19.44705596841346,
+          46.53967161613224
         ]
       ]
     },
@@ -254,11 +254,11 @@
       "roles": [
         "data"
       ],
-      "file:size": 238651704,
-      "file:checksum": "122028e8a8ae7552641e15ae6a2548115e4db6ef63a8ea8257d31eac11a0fee5f700",
+      "file:size": 238651311,
+      "file:checksum": "1220ef55ab0a209999c9f30546b48b89e2d86f1346ff28592f030f90afb52bf8213b",
       "proj:code": "EPSG:3765",
       "processing:software": {
-        "fiboa-cli": "0.30.0",
+        "fiboa-cli": "0.30.0+ga117c1ccfff8",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -304,8 +304,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 175631465,
-      "file:checksum": "12202f7813da909e50f1aab4d007a0f5a8810e28a2f9658035ad6dc656ce907fe26d"
+      "file:size": 175631468,
+      "file:checksum": "1220cd36e0f1a21deed591fb65957e6f5bab46ee98c713ae8f46d08f2591eefb8e44"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -332,7 +332,7 @@
     },
     {
       "href": "http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply",
-      "title": "No conditions apply to access and use, as in the NIPP records of the 2020–2025 archives (e.g. 2024: http://registri.nipp.hr/izvori/1874); the register has no record for 2011–2019",
+      "title": "No conditions apply",
       "rel": "license",
       "type": "text/html"
     },
@@ -466,16 +466,16 @@
       "title": "Croatia — 2024"
     }
   ],
-  "updated": "2026-11-30T21:38:22Z",
+  "updated": "2026-12-06T18:30:38Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "hr": [
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml"
+      "https://fiboa.org/specification/v0.3.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml"
     ]
   },
   "attribution": "copyright © 2024. Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju"

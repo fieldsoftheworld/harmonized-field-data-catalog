@@ -204,7 +204,7 @@
     "table:primary_geometry": "geometry",
     "table:row_count": 1342528,
     "processing:software": {
-      "fiboa-cli": "0.30.0",
+      "fiboa-cli": "0.30.0+ga117c1ccfff8",
       "vecorel-cli": "0.4.4"
     }
   },
@@ -218,8 +218,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 238651704,
-      "file:checksum": "122028e8a8ae7552641e15ae6a2548115e4db6ef63a8ea8257d31eac11a0fee5f700",
+      "file:size": 238651311,
+      "file:checksum": "1220ef55ab0a209999c9f30546b48b89e2d86f1346ff28592f030f90afb52bf8213b",
       "proj:code": "EPSG:3765"
     },
     "visual": {
@@ -230,8 +230,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 175631465,
-      "file:checksum": "12202f7813da909e50f1aab4d007a0f5a8810e28a2f9658035ad6dc656ce907fe26d"
+      "file:size": 175631468,
+      "file:checksum": "1220cd36e0f1a21deed591fb65957e6f5bab46ee98c713ae8f46d08f2591eefb8e44"
     }
   },
   "links": [

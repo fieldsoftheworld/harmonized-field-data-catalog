@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          13.438026338124326,
-          42.38992884670269
+          13.493475225421221,
+          42.40786714644255
         ],
         [
-          19.5167792909209,
-          42.38992884670269
+          19.44705596841346,
+          42.40786714644255
         ],
         [
-          19.5167792909209,
-          46.49994209491861
+          19.44705596841346,
+          46.53967161613224
         ],
         [
-          13.438026338124326,
-          46.49994209491861
+          13.493475225421221,
+          46.53967161613224
         ],
         [
-          13.438026338124326,
-          42.38992884670269
+          13.493475225421221,
+          42.40786714644255
         ]
       ]
     ]
   },
   "bbox": [
-    13.438026338124326,
-    42.38992884670269,
-    19.5167792909209,
-    46.49994209491861
+    13.493475225421221,
+    42.40786714644255,
+    19.44705596841346,
+    46.53967161613224
   ],
   "properties": {
     "title": "Croatia — 2012",
-    "description": "Field boundaries of the 2012 edition of this dataset, one GeoParquet file (`hr-2012.parquet`, 1,303,512 fields) and its PMTiles. Partition `year=2012` of the collection's hive layout.",
+    "description": "Field boundaries of the 2012 edition of this dataset, one GeoParquet file (`hr-2012.parquet`, 1,303,512 fields). Partition `year=2012` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2012-01-01T00:00:00Z",
     "end_datetime": "2012-01-01T00:00:00Z",

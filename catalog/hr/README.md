@@ -8,11 +8,11 @@ classifications. The data is crucial for managing agricultural activities, ensur
 and supporting sustainable land use practices.
 
 - **Source data provider:** [Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju](https://www.apprrr.hr/prostorni-podaci-servisi/)
-- **License:** other — [No conditions apply to access and use, as in the NIPP records of the 2020–2025 archives (e.g. 2024: http://registri.nipp.hr/izvori/1874); the register has no record for 2011–2019](http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply) (converter: `No conditions apply to access and use, as in the NIPP records of the 2020–2025 archives (e.g. 2024: http://registri.nipp.hr/izvori/1874); the register has no record for 2011–2019 <http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply>`)
+- **License:** other — [No conditions apply](http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply) (converter: `No conditions apply <http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply>`)
 - **Editions:** 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024 (one GeoParquet per year)
 - **Fields in the latest edition (2024):** 1,342,528
 - **Coordinate reference system:** EPSG:3765 (as published by the source; not reprojected)
-- **Converted with:** fiboa-cli 0.30.0, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/hr.py))
+- **Converted with:** fiboa-cli 0.21.0 and 0.30.0+ga117c1ccfff8, vecorel-cli 0.2.16 and 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/hr.py))
 - **Data survey:** [HR.md](https://github.com/fiboa/data-survey/blob/main/data/HR.md)
 
 Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/harmonized-field-data/hr/collection.json), or start from the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/hr/AGENTS.md) for tested queries.
@@ -96,25 +96,25 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/hr/latest/
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju](https://www.apprrr.hr/prostorni-podaci-servisi/) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0, vecorel-cli 0.4.4:
+This catalog is a mirror: the data is produced and licensed by [Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju](https://www.apprrr.hr/prostorni-podaci-servisi/) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with the software named below:
 
-- 2011: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2011.gpkg>
-- 2012: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2012.gpkg>
-- 2013: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2013.gpkg>
-- 2014: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2014.gpkg>
-- 2015: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2015.gpkg>
-- 2016: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2016.gpkg>
-- 2017: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2017.gpkg>
-- 2018: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2018.gpkg>
-- 2019: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2019.gpkg>
-- 2020: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2020.gpkg>
-- 2021: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2021.gpkg>
-- 2022: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2022.gpkg>
-- 2023: converted 2026-09-07 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2023.gpkg>
-- 2024: converted 2026-11-30 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2024.gpkg>
+- 2011: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2011.gpkg>
+- 2012: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2012.gpkg>
+- 2013: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2013.gpkg>
+- 2014: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2014.gpkg>
+- 2015: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2015.gpkg>
+- 2016: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2016.gpkg>
+- 2017: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2017.gpkg>
+- 2018: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2018.gpkg>
+- 2019: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2019.gpkg>
+- 2020: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2020.gpkg>
+- 2021: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2021.gpkg>
+- 2022: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2022.gpkg>
+- 2023: converted 2026-09-07 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2023.gpkg>
+- 2024: converted 2026-12-06 with fiboa-cli 0.30.0+ga117c1ccfff8, vecorel-cli 0.4.4 from <https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2024.gpkg>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
 
 ## License
 
-other — [No conditions apply to access and use, as in the NIPP records of the 2020–2025 archives (e.g. 2024: http://registri.nipp.hr/izvori/1874); the register has no record for 2011–2019](http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply) (converter: `No conditions apply to access and use, as in the NIPP records of the 2020–2025 archives (e.g. 2024: http://registri.nipp.hr/izvori/1874); the register has no record for 2011–2019 <http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply>`). Attribution: copyright © 2024. Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju
+other — [No conditions apply](http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply) (converter: `No conditions apply <http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply>`). Attribution: copyright © 2024. Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju

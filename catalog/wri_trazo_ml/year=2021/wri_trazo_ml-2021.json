@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Trazo with splits — 2021",
-    "description": "Field boundaries of the 2021 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2021.parquet`, 4,942 fields) and its PMTiles. Partition `year=2021` of the collection's hive layout.",
+    "description": "Field boundaries of the 2021 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2021.parquet`, 4,942 fields). Partition `year=2021` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2021-01-01T00:00:00Z",
     "end_datetime": "2021-01-01T00:00:00Z",
@@ -94,7 +94,7 @@
     "table:primary_geometry": "geometry",
     "table:row_count": 4942,
     "processing:software": {
-      "fiboa-cli": "0.30.0",
+      "fiboa-cli": "0.30.0+ga117c1ccfff8",
       "vecorel-cli": "0.4.4"
     }
   },
@@ -108,8 +108,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 1537216,
-      "file:checksum": "12203d3317cb218970d06eff967377d9923c9629147cc3f1e00e2d4cebdefc72de24",
+      "file:size": 1538374,
+      "file:checksum": "1220447c4fd21235a2323a3cbdfdca35707c5b1c594517955d1e09f1d515e30dc4a7",
       "proj:code": "EPSG:4326"
     }
   },

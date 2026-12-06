@@ -13,7 +13,7 @@
   ],
   "id": "wri_trazo_ml",
   "title": "Trazo field boundary annotations for South America with splits",
-  "description": "Agricultural field boundaries drawn by hand by World Resources Institute (WRI) and Arizona State\nUniversity annotators (in Paraguay with Mundo Agropecuario) in 25 sampling regions across South\nAmerica, 2020-2024, to adapt the\nFields of The World (FTW) field boundary models to South American agriculture. The regions are\necoregions (Chaco, Chiquitania, Araucaria, Amazon, Cerrado, Caatinga, Pampas and others) where the\nbaseline model performed poorly, about 500 samples in Paraguay from Mundo Agropecuario's data,\nMato Grosso samples chosen by active learning, and three randomly sampled test regions.\n\nEach region was annotated for one year, which is each field's determination date (1 January of\nthat year). The three test regions (`testchiquitania`, `testmatogrosso`, `testsoy`) were sampled\nrandomly, the statistically rigorous choice for evaluation; the others were chosen for poor model\nperformance, a query strategy or partner data (WRI's own chip files split those about 90/10 into\ntrain and val). `wri_trazo_ml` adds a `split`: `test` for the three test regions, `train` for the\nothers. `basemap` is the imagery the annotators drew on: monthly Planet basemaps or, in three\nregions, Sentinel-2 alone.\n\nLand that the source annotates twice is kept once. Some Mato Grosso regions annotated the same\nchips: train fields that lie mostly under `testmatogrosso` fields and `matogrosso_brazil_lowconfidences` fields\nthat lie mostly under `matogrosso_brazil_confidences` fields are dropped. Within a region, of a field\ndrawn twice the later one is dropped. A parent outline is dropped where two or more smaller\nfields drawn inside it cover most of it. Otherwise, a field almost entirely inside another one is\ndropped: a copy of it, a copy clipped by a chip box (cut along the axes of the chip grid), or a\nsmaller field drawn inside it.\n\nEvery field inside the 256x256 Sentinel-2 chips of WRI's training data is annotated; annotations\nthat reach beyond a chip are kept, but land outside the chips is not completely labelled.\n\nGrupp et al. (2026): Field Boundaries of South America. World Resources Institute & Arizona State\nUniversity, https://www.wri.org/research/field-boundaries-south-america\n\nThis collection holds 5 editions (2020, 2021, 2022, 2023, 2024), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/wri_trazo_ml/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2024). Geometries are kept in the source CRS (EPSG:4326). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/wri_trazo_ml/AGENTS.md).\n\nBoundaries are mapped: an authority delineated them from imagery or survey, with no farmer's declaration behind them.",
+  "description": "The machine learning variant of `wri_trazo`: it adds a `split` and keeps land that the source\nannotates twice once, so that a model sees each piece of land labelled once. Some Mato Grosso\nregions annotated the same chips: train fields that lie mostly under `testmatogrosso` fields and\n`matogrosso_brazil_lowconfidences` fields that lie mostly under `matogrosso_brazil_confidences` fields are dropped. Within a region,\nof a field drawn twice the later one is dropped. A parent outline is dropped where two or more\nsmaller fields drawn inside it cover most of it. Otherwise, a field almost entirely inside another\none is dropped: a copy of it, a copy clipped by a chip box (cut along the axes of the chip grid),\nor a smaller field drawn inside it. Holes stay, and the ids of kept fields are those of\n`wri_trazo`.\n\nAgricultural field boundaries drawn by hand by World Resources Institute (WRI) and Arizona State\nUniversity annotators (in Paraguay with Mundo Agropecuario) in 25 sampling regions across South\nAmerica, 2020-2024, to adapt the\nFields of The World (FTW) field boundary models to South American agriculture. The regions are\necoregions (Chaco, Chiquitania, Araucaria, Amazon, Cerrado, Caatinga, Pampas and others) where the\nbaseline model performed poorly, about 500 samples in Paraguay from Mundo Agropecuario's data,\nMato Grosso samples chosen by active learning, and three randomly sampled test regions.\n\nEach region was annotated for one year, which is each field's determination date (1 January of\nthat year). The three test regions (`testchiquitania`, `testmatogrosso`, `testsoy`) were sampled\nrandomly, the statistically rigorous choice for evaluation; the others were chosen for poor model\nperformance, a query strategy or partner data (WRI's own chip files split those about 90/10 into\ntrain and val). `wri_trazo_ml` adds a `split`: `test` for the three test regions, `train` for the\nothers, and keeps land that the source annotates twice once. Some Mato Grosso regions\noverlap: a few `testmatogrosso` fields are also labelled in train regions, and many\n`matogrosso_brazil_lowconfidences` fields are also in `matogrosso_brazil_confidences`.\n`basemap` is the imagery the annotators drew on: monthly Planet basemaps or, in three regions,\nSentinel-2 alone. Polygons that a source file holds twice are kept once.\n\nEvery field inside the 256x256 Sentinel-2 chips of WRI's training data is annotated; annotations\nthat reach beyond a chip are kept, but land outside the chips is not completely labelled.\n\nGrupp et al. (2026): Field Boundaries of South America. World Resources Institute & Arizona State\nUniversity, https://www.wri.org/research/field-boundaries-south-america\n\nThis collection holds 5 editions (2020, 2021, 2022, 2023, 2024), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/wri_trazo_ml/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2024). Geometries are kept in the source CRS (EPSG:4326). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/wri_trazo_ml/AGENTS.md).\n\nBoundaries are mapped: an authority delineated them from imagery or survey, with no farmer's declaration behind them.",
   "boundaries": "mapped",
   "keywords": [
     "Arizona State University",
@@ -144,11 +144,11 @@
       "roles": [
         "data"
       ],
-      "file:size": 2606128,
-      "file:checksum": "12202e29bd3563dca70ce19fff1ac7fd8997ff00d0543ffaf3c5252d02f8a9bd1f2f",
+      "file:size": 2607274,
+      "file:checksum": "1220cda89ac6b9ca79703bf9b0a3dc3cc44facca59cbda52d975b9a994537c243bf1",
       "proj:code": "EPSG:4326",
       "processing:software": {
-        "fiboa-cli": "0.30.0",
+        "fiboa-cli": "0.30.0+ga117c1ccfff8",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -183,8 +183,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 1588311,
-      "file:checksum": "1220f821ad509ab23d3ce82af2011719652877f5075e4d54f33e4b3024a19aabd9d2"
+      "file:size": 1588312,
+      "file:checksum": "1220ccf1160393e915294848c52796d1ee763eebe5f482121c18e29b71da8207e4ef"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -279,7 +279,7 @@
       "title": "Trazo with splits — 2024"
     }
   ],
-  "updated": "2026-11-30T16:42:08Z",
+  "updated": "2026-12-06T18:04:46Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
