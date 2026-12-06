@@ -64,7 +64,7 @@ pixi run python tools/publish.py --confirm
 
 `build.py` is idempotent: existing files in `staging/` are reused, delete them to reconvert. A new edition is a new `year=<Y>` partition; `latest/` follows automatically. Publishing never deletes objects in the bucket.
 
-If a conversion is wrong, fix the converter in fiboa-cli, release it, bump the pin, and rebuild — the collection records the fiboa-cli version that produced it (`processing:software`).
+If a conversion is wrong, fix the converter in fiboa-cli, release it, bump the pin, and rebuild — the collection records the fiboa-cli version that produced it (`processing:software`). A build from a git checkout or a git URL past the release records its commit after the version (`0.30.0+g13b563f0a1b2`, `.dirty` with uncommitted changes); one from a copy installed from a local directory, whose commit is not known, records `0.30.0+local`.
 
 ## Uploading to Source Cooperative
 

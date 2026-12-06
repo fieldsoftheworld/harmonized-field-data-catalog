@@ -33,12 +33,16 @@ that converter's metadata goes to ``converters/<converter>.json``.
 fiboa-cli is found through $FIBOA_CMD (default ``fiboa``) and the interpreter
 that has it installed through $FIBOA_PYTHON (default ``python``). Set both to
 e.g. ``pixi run -e dev --manifest-path ../cli/pyproject.toml fiboa`` to use a
-checkout of fiboa-cli. Steps are idempotent: existing staging files are reused,
+checkout of fiboa-cli; the build then records the checkout's commit after the
+version in ``processing:software`` (``0.30.0+g13b563f0a1b2``, ``.dirty`` with
+uncommitted changes; ``+local`` for a copy installed from a directory), so it
+is not mistaken for the release. Steps are idempotent: existing staging files are reused,
 delete them to reconvert.
 """
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import shlex
@@ -298,6 +302,9 @@ def describe(dataset_id: str, parquet: Path, pmtiles: Path | None, stac_file: Pa
     extensions += [e for e in (FILE_EXTENSION, WEB_MAP_LINKS_EXTENSION if pmtiles else None) if e and e not in extensions]
     title = data.get("title") or dataset_id
     asset = data["assets"]["data"]
+    software = asset.get("processing:software") or {}
+    if "fiboa-cli" in software:
+        software["fiboa-cli"] = software_version(software["fiboa-cli"], fiboa_cli_source())
     asset.update({"href": f"./{parquet.name}", "title": f"{title} (GeoParquet)", **file_facts(parquet)})
     data["links"] = [link for link in data.get("links", []) if link.get("rel") != "pmtiles"]
     if pmtiles:
@@ -343,6 +350,35 @@ def check_row_counts(dataset_id: str, years: list[str], tolerance: float, part_i
                 f"({change:+.0%}, tolerance +/-{tolerance:.0%})"
             )
     return warnings
+
+
+@functools.cache
+def fiboa_cli_source() -> dict:
+    """The git commit of the fiboa-cli in use ({} for a release); see tools/fiboa_cli_source.py."""
+    cmd = [*FIBOA_PYTHON, str(ROOT / "tools" / "fiboa_cli_source.py")]
+    print("$ " + shlex.join(cmd), flush=True)
+    return json.loads(subprocess.run(cmd, check=True, cwd=ROOT, capture_output=True, text=True).stdout)
+
+
+def software_version(version: str, source: dict) -> str:
+    """fiboa-cli's version, with the commit after it when the build is not a release.
+
+    ``0.30.0+g13b563f0a1b2`` (a PEP 440 local version, as setuptools-scm writes
+    them), ``.dirty`` added when the checkout has uncommitted changes. A clean
+    checkout of the release's tag, and a version that already names its commit,
+    stay as they are. A copy installed from a local directory, whose commit is
+    not known, becomes ``0.30.0+local``.
+    """
+    if "+" in version:
+        return version
+    if source.get("local"):
+        return f"{version}+local"
+    commit = source.get("commit")
+    if not commit:
+        return version
+    if not source.get("dirty") and {version, f"v{version}"} & set(source.get("tags", [])):
+        return version
+    return f"{version}+g{commit[:12]}" + (".dirty" if source.get("dirty") else "")
 
 
 def converter_meta(converter_id: str, out: Path) -> None:

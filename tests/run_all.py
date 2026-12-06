@@ -25,6 +25,7 @@ TESTS = [
     "test_root_tiles.py",
     "test_pmtiles_read.py",
     "test_split_years.py",
+    "test_fiboa_cli_version.py",
     "test_queries.py",
 ]
 
