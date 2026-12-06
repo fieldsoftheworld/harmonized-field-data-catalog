@@ -23,6 +23,7 @@ from publish import (  # noqa: E402
     collect_uploads,
     content_type_for,
     is_unchanged,
+    multipart_etag,
     split_s3_uri,
     unedited_sentinels,
 )
@@ -141,7 +142,41 @@ with tempfile.TemporaryDirectory() as tmp:
     check(not is_unchanged(upload, {"other": (5, digest)}), "key mismatch")
     check(not is_unchanged(upload, {"k": (5, "0" * 32)}), "etag differs")
     check(not is_unchanged(upload, {"k": (9, digest)}), "size differs")
-    check(is_unchanged(upload, {"k": (5, "abc-2")}), "multipart: size only")
+    check(not is_unchanged(upload, {"k": (5, "abc-2")}), "an ETag of another form uploads")
+    one_part = multipart_etag(local, 8 << 20)
+    check(one_part.endswith("-1") and is_unchanged(upload, {"k": (5, one_part)}),
+          "a one-part multipart ETag matches whatever its part size was")
+    check(not is_unchanged(upload, {"k": (5, "0" * 32 + "-1")}), "a one-part ETag of other bytes")
+
+    # In-memory content (the root catalog.json with its self link) is compared, not the file.
+    upload = Upload(local, "k", "application/json", content=b"world")
+    check(is_unchanged(upload, {"k": (5, hashlib.md5(b"world").hexdigest())}),  # noqa: S324
+          "content: single-part MD5 of the bytes uploaded")
+    check(is_unchanged(upload, {"k": (5, multipart_etag(local, 8 << 20, b"world"))}),
+          "content: multipart ETag of the bytes uploaded")
+    check(not is_unchanged(upload, {"k": (5, multipart_etag(local, 8 << 20))}),
+          "content: the file's own bytes are not what is uploaded")
+
+# A multipart object of the same size is compared by its recomputed ETag, not its
+# size: a rebuilt edition of the same length (be_vlg-2013 after the country-code
+# fix) was skipped on size alone, issue 47.
+with tempfile.TemporaryDirectory() as tmp:
+    big = Path(tmp) / "big.parquet"
+    big.write_bytes(bytes(range(256)) * (65 * 4096))  # 65 MiB
+    size = big.stat().st_size
+    upload = Upload(big, "k", "application/vnd.apache.parquet")
+    etag64 = multipart_etag(big, 64 << 20)  # upload_data.py
+    etag8 = multipart_etag(big, 8 << 20)  # boto3 and aws CLI default
+    check(etag64.endswith("-2") and etag8.endswith("-9"), f"part counts: {etag64} {etag8}")
+    check(is_unchanged(upload, {"k": (size, f'"{etag64}"')}), "same bytes in 64 MiB parts: skipped")
+    check(is_unchanged(upload, {"k": (size, etag8)}), "same bytes in 8 MiB parts: skipped")
+    check(not is_unchanged(upload, {"k": (size, "0" * 32 + "-5")}),
+          "a part count no known part size gives: uploaded")
+
+    big.write_bytes(b"\xff" + big.read_bytes()[1:])
+    check(big.stat().st_size == size, "the edit keeps the size")
+    check(not is_unchanged(upload, {"k": (size, etag64)}), "same size, other bytes (64 MiB): uploaded")
+    check(not is_unchanged(upload, {"k": (size, etag8)}), "same size, other bytes (8 MiB): uploaded")
 
 # --- the sentinel guard ------------------------------------------------
 check(
