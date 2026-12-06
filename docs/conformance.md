@@ -86,31 +86,23 @@ the gate skips hrefs with those two suffixes, counts them, and prints the count.
 Everything else is still checked. Run the gates locally without `CI_LIGHT`, with
 `staging/` populated, before publishing.
 
+### Five collections have an invalid provider URL
 
-### stac-check reports a dialect crash on every collection
-
-`tests/test_stac_valid.py` exempts one stac-check failure:
+`tests/test_stac_valid.py` exempts one stac-check error, for `ec_lt`, `ec_lv`,
+`ec_ro`, `ec_si` and `lt` only:
 
 ```
-'list' object has no attribute 'get'
-[Schema: https://schemas.portolan-sdi.org/portolan/vX.Y.Z/schema.json]. Error in Extensions.
+Field '$.providers[0].url': must be iri
 ```
 
-The Portolan schema is valid draft-07, and rashid validates catalogs against it
-cleanly. `stac-validator`, which stac-check uses, hardcodes the JSON Schema
-2020-12 dialect and ignores the `$schema` a schema declares. The profile schema
-uses the draft-07 tuple form of `items` in `valid_bbox`, which means something
-different under 2020-12, so the library raises instead of validating.
+Unlike the other workarounds, this one is a real defect in the catalog. The
+converters of these five name two providers in one string, so the second
+provider ends up inside the URL of the first. Current stac-check validates the
+field as an IRI; older releases let it pass.
 
-Tracked upstream at <https://github.com/stac-utils/stac-check/issues/159>,
-and on the Portolan side at
-<https://github.com/portolan-sdi/portolan-spec/issues/157>.
+Fixed in the converters by <https://github.com/fiboa/cli/pull/363>; the five
+collections have to be regenerated after it is released.
 
-The exemption matches that exact message, and only when the failing schema is a
-Portolan profile schema. Every other stac-check error still fails the build,
-and the gate prints how many objects took the exemption.
-
-The exemption expires on its own. The gate fails once stac-check stops emitting
-the crash on a collection or item that declares the profile schema, and tells
-you to delete both the exemption and this section. CI installs stac-check
-unpinned, so the next release triggers that without anyone watching for it.
+The exemption expires on its own: the gate fails as soon as one of the five is
+valid again, and tells you to remove it from the list. Every other error on
+these collections, and this error on any other collection, still fails.

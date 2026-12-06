@@ -22,11 +22,11 @@
         ],
         [
           4.308757943924037,
-          43.78663431422229
+          43.7866343142223
         ],
         [
           -18.123553720727543,
-          43.78663431422229
+          43.7866343142223
         ],
         [
           -18.123553720727543,
@@ -39,7 +39,7 @@
     -18.123553720727543,
     27.659948096027883,
     4.308757943924037,
-    43.78663431422229
+    43.7866343142223
   ],
   "properties": {
     "title": "Spain — 2022",
@@ -116,13 +116,13 @@
       "href": "./es-2022.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Spain 2022 (GeoParquet)",
+      "description": "GeoParquet file for the 2022 edition of Spain, partition `year=2022` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 9269290015,
-      "file:checksum": "1220ea3c8c141f6d3a3bfd3386d95b3ab5e5a544f1f67b08dc1160258f9df55e0af2",
-      "proj:code": "EPSG:3035",
-      "description": "GeoParquet file for the 2022 edition of Spain, partition `year=2022` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 9269291632,
+      "file:checksum": "12200ea2307c0bae3808fb5403b580a4ba5484b4a7b699cce732f2a3154d45ac609e",
+      "proj:code": "EPSG:3035"
     }
   },
   "links": [
