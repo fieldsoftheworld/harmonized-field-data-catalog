@@ -204,6 +204,16 @@ def survey_properties(text: str) -> dict[str, str]:
     return props
 
 
+def hcat_table(meta: dict) -> str:
+    """` (`<csv>`)` naming the converter's HCAT mapping table, or "" when it doesn't name one.
+
+    fiboa-cli calls it ``hcat_mapping_csv``; converter metadata written before it was recorded
+    has only the older ``ec_mapping_csv``.
+    """
+    csv = meta.get("hcat_mapping_csv") or meta.get("ec_mapping_csv")
+    return f" (`{csv}`)" if csv else ""
+
+
 def reverse_columns(meta: dict) -> dict[str, str]:
     """fiboa column -> source column, from the converter's ``columns`` (whose
     values may be a list when one source column feeds several properties)."""
@@ -1022,7 +1032,7 @@ def collection_docs(
             f"({unmapped / latest.row_count * 100:.2f}%) have none, so a query that filters or groups on "
             f"crop silently leaves them out."
         )
-        a.append(f"- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`{meta.get('ec_mapping_csv')}`) have `NULL`. {share}")
+        a.append(f"- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table{hcat_table(meta)} have `NULL`. {share}")
     if latest.collection_props:
         a.append("- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: " + ", ".join(f"`{k}` = `{v}`" for k, v in latest.collection_props.items()) + f" ({latest.year} edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.")
     if ds.notes:
