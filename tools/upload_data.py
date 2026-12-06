@@ -32,6 +32,10 @@ upload from here; the STAC comes from ``catalog/`` through publish.py.
 
 Change detection, content types, the sentinel guard and the S3 client are
 imported from publish.py so the two uploaders cannot drift.
+
+A staged file of the same size as the published object but other bytes is
+uploaded: ``is_unchanged`` recomputes the object's multipart ETag from the
+file, which reads every same-size file once. ``--force`` skips the listing.
 """
 from __future__ import annotations
 
@@ -43,6 +47,7 @@ from collections import Counter
 
 from common import ROOT_TILES, STAGING_DIR, Manifest
 from publish import (
+    UPLOAD_PART_BYTES,
     Upload,
     content_type_for,
     is_unchanged,
@@ -141,7 +146,8 @@ def main() -> int:
     from boto3.s3.transfer import TransferConfig
 
     client = s3_client(config)
-    transfer = TransferConfig(multipart_threshold=64 * 1024 * 1024, multipart_chunksize=64 * 1024 * 1024, max_concurrency=8)
+    # The part size is one of publish.PART_SIZES, so is_unchanged can reproduce the ETag.
+    transfer = TransferConfig(multipart_threshold=UPLOAD_PART_BYTES, multipart_chunksize=UPLOAD_PART_BYTES, max_concurrency=8)
     failed = []
     for u in changed:
         print(f"  uploading  {u.key}  ({u.local.stat().st_size / 1e6:.1f} MB)", flush=True)
