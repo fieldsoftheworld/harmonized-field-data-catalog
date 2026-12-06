@@ -14,36 +14,36 @@
       [
         [
           -65.30473511709647,
-          -38.9176182
+          -38.917577900000005
         ],
         [
           -49.90513519008898,
-          -38.9176182
+          -38.917577900000005
         ],
         [
           -49.90513519008898,
-          -18.12130108935452
+          -18.121301089354517
         ],
         [
           -65.30473511709647,
-          -18.12130108935452
+          -18.121301089354517
         ],
         [
           -65.30473511709647,
-          -38.9176182
+          -38.917577900000005
         ]
       ]
     ]
   },
   "bbox": [
     -65.30473511709647,
-    -38.9176182,
+    -38.917577900000005,
     -49.90513519008898,
-    -18.12130108935452
+    -18.121301089354517
   ],
   "properties": {
     "title": "Trazo with splits — 2023",
-    "description": "Field boundaries of the 2023 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2023.parquet`, 4,921 fields) and its PMTiles. Partition `year=2023` of the collection's hive layout.",
+    "description": "Field boundaries of the 2023 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2023.parquet`, 4,916 fields). Partition `year=2023` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2023-01-01T00:00:00Z",
     "end_datetime": "2023-01-01T00:00:00Z",
@@ -92,9 +92,9 @@
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 4921,
+    "table:row_count": 4916,
     "processing:software": {
-      "fiboa-cli": "0.30.0",
+      "fiboa-cli": "0.30.0+ga117c1ccfff8",
       "vecorel-cli": "0.4.4"
     }
   },
@@ -104,13 +104,13 @@
       "href": "./wri_trazo_ml-2023.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Trazo with splits 2023 (GeoParquet)",
+      "description": "GeoParquet file for the 2023 edition of Trazo with splits, partition `year=2023` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 2960061,
-      "file:checksum": "122069507575c993550c670899e011e382e37d51521bc3998122c29c208fda34b72a",
-      "proj:code": "EPSG:4326",
-      "description": "GeoParquet file for the 2023 edition of Trazo with splits, partition `year=2023` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 2959797,
+      "file:checksum": "1220f28530221cf85f2ab7b52a189c227c2e62d847a94f487926d462c3f010334850",
+      "proj:code": "EPSG:4326"
     }
   },
   "links": [

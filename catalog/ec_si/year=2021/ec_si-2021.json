@@ -129,7 +129,7 @@
     "table:primary_geometry": "geometry",
     "table:row_count": 828157,
     "processing:software": {
-      "fiboa-cli": "0.30.0",
+      "fiboa-cli": "0.30.0+ga117c1ccfff8",
       "vecorel-cli": "0.4.4"
     }
   },
@@ -139,24 +139,24 @@
       "href": "./ec_si-2021.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Slovenia - Eurocrops 2021 2021 (GeoParquet)",
+      "description": "GeoParquet file for the 2021 edition of Slovenia - Eurocrops 2021, partition `year=2021` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 174929653,
-      "file:checksum": "122073868f915385ff7f528f8a57a1473ea70874de02feeea123b3a0e9c09948e143",
-      "proj:code": "EPSG:3794",
-      "description": "GeoParquet file for the 2021 edition of Slovenia - Eurocrops 2021, partition `year=2021` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 174929677,
+      "file:checksum": "1220d6986ba5bf985bd3194b5c7e755cfb1cdd81371f9198f001065dd7b7b59e79ca",
+      "proj:code": "EPSG:3794"
     },
     "visual": {
       "href": "./ec_si-2021.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Slovenia - Eurocrops 2021 2021 (PMTiles)",
+      "description": "PMTiles vector tiles of the 2021 edition of Slovenia - Eurocrops 2021, generated from this item's `data` asset.",
       "roles": [
         "visual"
       ],
-      "file:size": 144677146,
-      "file:checksum": "1220955aab53619aa2391600d1ffd452d4fc0767077e126de0bd8a9a42846eaaca33",
-      "description": "PMTiles vector tiles of the 2021 edition of Slovenia - Eurocrops 2021, generated from this item's `data` asset."
+      "file:size": 144677099,
+      "file:checksum": "122059a7408a28a9219ba0fc80bb24fc2bb2b19db6661cefcaeac77b53d43d8ddd6b"
     }
   },
   "links": [

@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          13.43834934632788,
-          42.389530731659654
+          13.493562099890358,
+          42.407452229960995
         ],
         [
-          19.51580282026339,
-          42.389530731659654
+          19.446363337414585,
+          42.407452229960995
         ],
         [
-          19.51580282026339,
-          46.49575123560877
+          19.446363337414585,
+          46.535424653594326
         ],
         [
-          13.43834934632788,
-          46.49575123560877
+          13.493562099890358,
+          46.535424653594326
         ],
         [
-          13.43834934632788,
-          42.389530731659654
+          13.493562099890358,
+          42.407452229960995
         ]
       ]
     ]
   },
   "bbox": [
-    13.43834934632788,
-    42.389530731659654,
-    19.51580282026339,
-    46.49575123560877
+    13.493562099890358,
+    42.407452229960995,
+    19.446363337414585,
+    46.535424653594326
   ],
   "properties": {
     "title": "Croatia — 2019",
-    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`hr-2019.parquet`, 1,379,445 fields) and its PMTiles. Partition `year=2019` of the collection's hive layout.",
+    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`hr-2019.parquet`, 1,379,445 fields). Partition `year=2019` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2019-01-01T00:00:00Z",
     "end_datetime": "2019-01-01T00:00:00Z",

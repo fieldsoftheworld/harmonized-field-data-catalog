@@ -184,11 +184,13 @@ datasets:
   lt:
     years: ['2024', '2025']
     boundaries: declared
+    via: https://doi.org/10.5281/zenodo.14230620  # the Europe-LAND inventory the files come from
     keywords: [Lithuania, crop fields, IACS]
     notes: "The source is the Harmonized IACS inventory of Europe-LAND (Jänicke et al. 2025), which republishes the Lithuanian GSA data; the national agency NMA is the producer. Version 1.3 of the inventory is the first to carry 2025."
   ec_ro:
     year: 2026
     boundaries: declared
+    via: https://github.com/maja601/EuroCrops  # where the files come from; the provider is the national source
     year_source: Rolling download without a vintage in its URL; the edition year is the year the snapshot was downloaded and converted.
     keywords: [Romania, EuroCrops, crop fields]
   ec_lt:
@@ -200,12 +202,14 @@ datasets:
   ec_lv:
     year: 2021
     boundaries: declared
+    via: https://github.com/maja601/EuroCrops  # where the files come from; the provider is the national source
     thumbnail: {center: [26.26158, 56.01426], basemap: none}  # Latgale near Daugavpils; the densest cluster
     year_source: EuroCrops release year in the source file name (LV_2021).
     keywords: [Latvia, EuroCrops, crop fields]
   ec_si:
     year: 2021
     boundaries: declared
+    via: https://github.com/maja601/EuroCrops  # where the files come from; the provider is the national source
     thumbnail: {center: [16.27707, 46.59319], basemap: none}  # Prekmurje strip fields on the Hungarian border; the densest cluster
     year_source: EuroCrops release year in the source file name (SI_2021).
     keywords: [Slovenia, EuroCrops, crop fields]
@@ -280,7 +284,7 @@ datasets:
     years: ['2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024']
     boundaries: declared
     keywords: [Croatia, ARKOD, crop fields]
-    notes: "`id` differs by edition: the dated editions (2011-2023) carry ARKOD's own parcel identifier, unique within the edition; the 2024 edition comes from the rolling `land_parcels.gpkg`, which ships no identifier, so there it is a row number. The editions also carry different attributes — 2011 has 17 of them, 2023 has 25, and `jpaid` exists only in 2024."
+    notes: "Every edition is the year-end ARKOD archive (`arkod_31_12_<year>.gpkg`), and `id` is ARKOD's own parcel identifier, unique within the edition. Later editions add attributes: 2023 and 2024 have 11 that 2011 lacks, such as `eligibility_coef`, `anc` and `rp`."
 
   ie:
     years: ['2022', '2023', '2024', '2025']

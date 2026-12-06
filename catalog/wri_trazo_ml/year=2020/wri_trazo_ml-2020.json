@@ -14,36 +14,36 @@
       [
         [
           -73.19211236090491,
-          -38.3242027651972
+          -38.32420276519721
         ],
         [
           -44.087118183229684,
-          -38.3242027651972
+          -38.32420276519721
         ],
         [
           -44.087118183229684,
-          1.7415096590154422
+          1.7415096590154417
         ],
         [
           -73.19211236090491,
-          1.7415096590154422
+          1.7415096590154417
         ],
         [
           -73.19211236090491,
-          -38.3242027651972
+          -38.32420276519721
         ]
       ]
     ]
   },
   "bbox": [
     -73.19211236090491,
-    -38.3242027651972,
+    -38.32420276519721,
     -44.087118183229684,
-    1.7415096590154422
+    1.7415096590154417
   ],
   "properties": {
     "title": "Trazo with splits — 2020",
-    "description": "Field boundaries of the 2020 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2020.parquet`, 37,048 fields) and its PMTiles. Partition `year=2020` of the collection's hive layout.",
+    "description": "Field boundaries of the 2020 edition of this dataset, one GeoParquet file (`wri_trazo_ml-2020.parquet`, 36,800 fields). Partition `year=2020` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2020-01-01T00:00:00Z",
     "end_datetime": "2020-01-01T00:00:00Z",
@@ -92,9 +92,9 @@
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 37048,
+    "table:row_count": 36800,
     "processing:software": {
-      "fiboa-cli": "0.30.0",
+      "fiboa-cli": "0.30.0+ga117c1ccfff8",
       "vecorel-cli": "0.4.4"
     }
   },
@@ -104,13 +104,13 @@
       "href": "./wri_trazo_ml-2020.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Trazo with splits 2020 (GeoParquet)",
+      "description": "GeoParquet file for the 2020 edition of Trazo with splits, partition `year=2020` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 13899583,
-      "file:checksum": "1220c9ef163d79ec04b5271598430948dc578321c54bd8bb9bc84e3fef104042a7a3",
-      "proj:code": "EPSG:4326",
-      "description": "GeoParquet file for the 2020 edition of Trazo with splits, partition `year=2020` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 13761089,
+      "file:checksum": "12204cc3249a3ce3ff6bbaea51969c8ebb3033a5cdd179f90310f798ec3f27007d21",
+      "proj:code": "EPSG:4326"
     }
   },
   "links": [
