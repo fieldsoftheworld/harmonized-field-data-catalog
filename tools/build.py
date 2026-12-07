@@ -153,6 +153,8 @@ def write_year_split(full: Path, year: str, years: list[str], target: Path) -> N
 # hive glob over year=*) find them in every file; see keep_collection_columns().
 COLLECTION_KEY = "collection"
 DETERMINATION_KEY = "determination:datetime"
+# the level vecorel-cli writes zstd at (vecorel_cli/encoding/geoparquet.py)
+VECOREL_ZSTD_LEVEL = 15
 
 
 def collection_metadata(schema) -> dict:
@@ -220,7 +222,7 @@ def append_constant_columns(parquet: Path, columns: dict, meta: dict) -> None:
     compression = source.metadata.row_group(0).column(0).compression.lower() if groups else "zstd"
     partial = parquet.with_name(parquet.name + ".partial")
     try:
-        with pq.ParquetWriter(partial, schema, compression=compression) as writer:
+        with pq.ParquetWriter(partial, schema, compression=compression, compression_level=compression_level(compression)) as writer:
             for i in range(groups):
                 group = source.read_row_group(i)
                 for field, value in zip(fields, columns.values()):
@@ -229,6 +231,11 @@ def append_constant_columns(parquet: Path, columns: dict, meta: dict) -> None:
         os.replace(partial, parquet)
     finally:
         partial.unlink(missing_ok=True)
+
+
+def compression_level(compression: str) -> int | None:
+    """vecorel-cli's zstd level; a Parquet file does not record it, and pyarrow's default is ~20% larger."""
+    return VECOREL_ZSTD_LEVEL if compression == "zstd" else None
 
 
 def keep_collection_columns(parquet: Path) -> bool:
@@ -290,7 +297,8 @@ def stage(
 
     # only the newest edition is rendered in the browser; tiles for older
     # editions would double the storage without ever being seen
-    if latest and not pmtiles.exists():
+    # tiled again when the edition changed since, e.g. by keep_collection_columns()
+    if latest and (not pmtiles.exists() or pmtiles.stat().st_mtime < parquet.stat().st_mtime):
         make_pmtiles(parquet, pmtiles, dataset_id)
     describe(converter_id, parquet, pmtiles if pmtiles.exists() else None, out / "collection.json", layer=dataset_id)
 

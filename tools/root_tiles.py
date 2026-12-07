@@ -12,7 +12,8 @@ Inputs are the ``latest/`` files catalogize put in place, one per collection
 
 tylertoo reads lon/lat or Web Mercator only, and needs one schema across all
 inputs, so each file is reprojected and narrowed to COLUMNS first: a column a
-collection lacks is NULL, a missing ``collection`` is the collection id. This
+collection lacks is NULL, and ``collection`` is the catalog's collection id
+(the files have the converter's, which differs for parts and backfills). This
 does not change the data; it selects and reprojects what the collections hold.
 
     python tools/root_tiles.py               # prepare what changed, then tile
@@ -107,7 +108,8 @@ def prepare(cid: str, src: Path) -> Path:
     for name, typ in COLUMNS:
         expr = f'CAST("{name}" AS {typ})' if name in present else f"CAST(NULL AS {typ})"
         if name == "collection":
-            expr = f"COALESCE({expr}, {quote(cid)})"
+            # the catalog id: a part's or a backfill's file has its converter id in the column
+            expr = f"CAST({quote(cid)} AS {typ})"
         cols.append(f'{expr} AS "{name}"')
     geom = "geometry" if crs in LONLAT else f"ST_Transform(geometry, {quote(crs)}, 'EPSG:4326', always_xy := true)"
     tmp = dst.with_suffix(".part")

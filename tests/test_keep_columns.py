@@ -8,7 +8,8 @@ Checks build.keep_collection_columns() on tiny files (no fiboa-cli):
   fiboa-cli's type and leaves the metadata;
 - a file that has both columns is not rewritten;
 - other single values stay in the collection metadata;
-- the geo metadata, compression and row groups are kept;
+- the geo metadata, compression (at vecorel-cli's zstd level) and row groups are kept;
+- dates in the metadata in other ISO spellings are read, and a non-string fails;
 - metadata without a collection id fails instead of guessing.
 
 Run: python tests/test_keep_columns.py
@@ -97,6 +98,18 @@ with tempfile.TemporaryDirectory() as tmp:
     keyed = write(tmp / "keyed.parquet", {"schemas": {"part_a": SCHEMAS["x"]}})
     build.keep_collection_columns(keyed)
     check(set(pq.read_table(keyed)["collection"].to_pylist()) == {"part_a"}, "collection id from the only schemas key")
+
+    # the date as vecorel-cli or another writer may spell it
+    for value in ("2025-01-01T00:00:00Z", "2025-01-01T00:00:00+00:00", "2025-01-01T01:00:00+01:00", "2025-01-01"):
+        got = build.parse_determination(value).as_py()
+        check(got == datetime(2025, 1, 1, tzinfo=timezone.utc), f"{value!r} read as {got}")
+    for bad in (2025, ["2025-01-01"]):
+        try:
+            build.parse_determination(bad)
+            errors.append(f"a determination date that is not a string must fail: {bad!r}")
+        except SystemExit:
+            pass
+    check(build.compression_level("zstd") == 15 and build.compression_level("snappy") is None, "zstd at vecorel-cli's level")
 
     for bad in ({"schemas": {"a": [], "b": []}}, {}):
         path = write(tmp / "bad.parquet", bad)
