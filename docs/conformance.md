@@ -110,6 +110,13 @@ the bucket that have them (measured from the partition footers on
 a backfill causes, and to the second only for one the build tools cause, with
 the years.
 
+`tools/publish.py --confirm` runs `tools/live_gate.py`, which refuses to
+publish on a `PTL-DAT-014` error unless every column it names is listed in
+either table for that collection. The gate reads these tables; they are the
+only list. It waives a listed column in every edition of the collection (the
+years are not checked), and rashid reports no type change in a file whose
+columns already differ.
+
 <!-- partition-schemas:begin -->
 | Collection | Columns | Editions with them | Cause |
 |---|---|---|---|

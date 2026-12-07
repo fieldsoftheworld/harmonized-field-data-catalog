@@ -11,6 +11,12 @@ argument, or config key that widens the walk. Config lives in
     python3 tools/publish.py --confirm  # upload; needs AWS credentials
     python3 tools/publish.py --confirm --force   # re-upload everything
 
+Before it uploads, ``--confirm`` runs the live gate (``tools/live_gate.py``) on
+the collections whose files it uploads: the metadata about to be published,
+checked against the data already in the bucket. Upload the data first
+(``tools/upload_data.py``). ``--no-live-gate`` skips it, for a publish that
+must go out although the gate fails; say why in the PR.
+
 Change detection compares local size and MD5 against the object's size and
 ETag, so a normal publish uploads only what changed. Three caveats, all
 inherited from what a bucket listing can tell you:
@@ -39,6 +45,8 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+import live_gate
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "catalog.publish.yaml"
@@ -325,6 +333,11 @@ def main() -> int:
         action="store_true",
         help="re-upload everything; skip the remote listing",
     )
+    parser.add_argument(
+        "--no-live-gate",
+        action="store_true",
+        help="upload without checking the metadata against the bucket first",
+    )
     args = parser.parse_args()
 
     config = load_config()
@@ -352,17 +365,33 @@ def main() -> int:
     print(f"{len(uploads)} file(s) published, {len(changed)} to upload")
     print("this never deletes; removing a file here does not unpublish it")
 
+    gated = live_gate.touched_collections(
+        [u.key for u in changed], prefix, ROOT / config["publish_dir"]
+    )
     if not args.confirm:
         for upload in changed[:20]:
             print(f"  would upload  {upload.key}")
         if len(changed) > 20:
             print(f"  ... and {len(changed) - 20} more")
+        if gated and not args.no_live_gate:
+            print(f"--confirm runs the live gate first on: {' '.join(gated)}")
         print("\ndry run. re-run with --confirm to upload.")
         return 0
 
     if not changed:
         print("nothing to upload")
         return 0
+
+    if args.no_live_gate:
+        print("live gate skipped (--no-live-gate)")
+    elif gated:
+        try:
+            if live_gate.check(gated, config["public_base"], ROOT / config["publish_dir"]):
+                print("refusing to publish; fix the errors above or pass --no-live-gate")
+                return 1
+        except live_gate.GateError as exc:
+            print(f"refusing to publish: the live gate could not run: {exc}")
+            return 1
 
     client = s3_client(config)
     for upload in changed:

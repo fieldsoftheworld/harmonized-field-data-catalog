@@ -16,6 +16,7 @@ TESTS = [
     "test_manifest.py",
     "test_links.py",
     "test_publish.py",
+    "test_live_gate.py",
     "test_upload_data.py",
     "test_columns.py",
     "test_hcat_table.py",
