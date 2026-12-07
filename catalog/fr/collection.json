@@ -13,7 +13,7 @@
   ],
   "id": "fr",
   "title": "Registre Parcellaire Graphique; Crop Fields France",
-  "description": "France has published Crop Field data for many years. Crop fields are declared by farmers within the Common Agricultural Policy (CAP) subsidy scheme.\n\nThe anonymized version is distributed as part of the public service for making reference data available contains graphic data for plots (basic land unit for farmers' declaration) with their main crop. This data has been produced by the Services and Payment Agency (ASP) since 2007.\n\nThis collection holds 10 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/fr/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2024). Geometries are kept in the source CRS (EPSG:2154). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/fr/AGENTS.md).\n\nThe 2015, 2016 and 2018 editions, which the source above does not offer, come from Registre Parcellaire Graphique; Crop Fields France — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_fr`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "France has published Crop Field data for many years. Crop fields are declared by farmers within the Common Agricultural Policy (CAP) subsidy scheme.\n\nThe anonymized version is distributed as part of the public service for making reference data available contains graphic data for plots (basic land unit for farmers' declaration) with their main crop. This data has been produced by the Services and Payment Agency (ASP) since 2007.\n\nThis collection holds 11 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/fr/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS: EPSG:3035 in 2015, 2016 and 2018, IGNF:LAMB93 in 2017, EPSG:2154 in 2019, 2020, 2021, 2022, 2023, 2024 and 2025. Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/fr/AGENTS.md).\n\nThe 2015, 2016 and 2018 editions, which the source above does not offer, come from Registre Parcellaire Graphique; Crop Fields France — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_fr`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "France",
@@ -55,10 +55,10 @@
     "spatial": {
       "bbox": [
         [
-          -5.126620309220011,
-          41.36604206605831,
+          -5.126620309220008,
+          41.366042066058306,
           9.559679325996234,
-          51.07510690069702
+          51.07510690069701
         ]
       ]
     },
@@ -66,7 +66,7 @@
       "interval": [
         [
           "2015-01-01T00:00:00Z",
-          "2024-01-01T00:00:00Z"
+          "2025-01-01T00:00:00Z"
         ]
       ]
     }
@@ -136,7 +136,7 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 9671468,
+  "table:row_count": 9698465,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -146,22 +146,30 @@
       "description": "The year the boundaries represent (the season, declaration or snapshot year). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
     }
   ],
-  "partition:file_count": 10,
+  "partition:file_count": 11,
   "partition:glob": "s3://ftw/harmonized-field-data/fr/year=*/*.parquet",
+  "storage:schemes": {
+    "source-coop": {
+      "type": "custom-s3",
+      "platform": "https://data.source.coop",
+      "region": "us-west-2",
+      "bucket": "ftw"
+    }
+  },
   "assets": {
     "data": {
       "href": "./latest/fr.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "France — latest edition (2024) (GeoParquet)",
-      "description": "Byte-identical copy of `year=2024/fr-2024.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
+      "title": "France — latest edition (2025) (GeoParquet)",
+      "description": "Byte-identical copy of `year=2025/fr-2025.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
       "roles": [
         "data"
       ],
-      "file:size": 2765516842,
-      "file:checksum": "12203a7aca6102d6b00f057a4b40528a22ed1406e438eedab480e83ab3387736b606",
+      "file:size": 2755423289,
+      "file:checksum": "1220fb50002b751ca9e8eed6a54d5e094265272d5b4f963cfb842646726d457a47ab",
       "proj:code": "EPSG:2154",
       "processing:software": {
-        "fiboa-cli": "0.30.0",
+        "fiboa-cli": "0.30.0+g58c3ab4f9555",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -175,7 +183,7 @@
       ],
       "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 12 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
       "file:size": 2398,
-      "file:checksum": "122030d53c7f018b38fb9f24beed552cec9ee55098840cd4bf10069f66f29f8072f2"
+      "file:checksum": "12205a035500adb675a8c89debc710d0ae9c0eb2b85e9276320dc1fb7c2d9a468335"
     },
     "style-field-size": {
       "href": "./styles/field-size.json",
@@ -186,7 +194,7 @@
       ],
       "description": "Fields shaded light to dark by area in hectares (metrics:area / 10 000). Stops at 0.25, 1, 2, 5 ha, the nice values nearest this dataset's 20th/40th/60th/80th percentiles so each class holds a similar share of fields.",
       "file:size": 1209,
-      "file:checksum": "1220823148569677d7824c2a67a896459618d74f172b7dc0cf3407b1938d6e1f9d49"
+      "file:checksum": "1220b9d345766821a2acd9ab31b631519294570407379f50bd839f795eb75bc7c7ac"
     },
     "style-outline": {
       "href": "./styles/outline.json",
@@ -197,29 +205,29 @@
       ],
       "description": "Every field in one colour with a thin outline; for reading the boundaries themselves.",
       "file:size": 726,
-      "file:checksum": "1220243b012d303bd8fd670ca7c96d378dee6f3176665ffb914e0ccd8e92dcaf160c"
+      "file:checksum": "12203b9758917bde6ed909d34806ffc49f28b424aba471b3b69163599a1da7764175"
     },
     "visual": {
-      "href": "./year=2024/fr-2024.pmtiles",
+      "href": "./year=2025/fr-2025.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "France — latest edition (2024) (PMTiles)",
+      "title": "France — latest edition (2025) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 1220076356,
-      "file:checksum": "1220b2f273164ed8ce463fc5ec9029073189402511dda32eada0b25f5c30746575e7",
-      "description": "PMTiles vector tiles of the 2024 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`."
+      "file:size": 1184501635,
+      "file:checksum": "1220b71a77ef058437e2ef77c91d741c07087a1a2041f831bc634989d72def2d5af4"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
       "type": "image/jpeg",
       "title": "Preview of the default style over a light basemap. © OpenStreetMap contributors © CARTO.",
+      "description": "Static JPEG image rendered from the collection's default style over a light OpenStreetMap/CARTO basemap.",
       "roles": [
         "thumbnail"
       ],
       "file:size": 286403,
-      "file:checksum": "1220736a399fe9b3945dbd3ee973e169938403df585ac682f8055ecf7ed709918473",
-      "description": "Static JPEG image rendered from the collection's default style over a light OpenStreetMap/CARTO basemap."
+      "file:checksum": "1220736a399fe9b3945dbd3ee973e169938403df585ac682f8055ecf7ed709918473"
     }
   },
   "links": [
@@ -259,7 +267,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "./year=2024/fr-2024.pmtiles",
+      "href": "./year=2025/fr-2025.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Web map tiles",
       "pmtiles:layers": [
@@ -343,27 +351,25 @@
       "href": "./year=2024/fr-2024.json",
       "type": "application/geo+json",
       "title": "France — 2024"
+    },
+    {
+      "rel": "item",
+      "href": "./year=2025/fr-2025.json",
+      "type": "application/geo+json",
+      "title": "France — 2025"
     }
   ],
-  "updated": "2026-11-18T11:09:52Z",
+  "updated": "2026-12-06T11:27:31Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "fr": [
-      "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
       "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml"
+      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
     ]
   },
-  "attribution": "IGN - Original data from https://geoservices.ign.fr/rpg",
-  "storage:schemes": {
-    "source-coop": {
-      "type": "custom-s3",
-      "platform": "https://data.source.coop",
-      "region": "us-west-2",
-      "bucket": "ftw"
-    }
-  }
+  "attribution": "IGN - Original data from https://geoservices.ign.fr/rpg"
 }

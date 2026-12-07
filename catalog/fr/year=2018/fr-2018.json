@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "France — 2018",
-    "description": "Field boundaries of the 2018 edition of this dataset, one GeoParquet file (`fr-2018.parquet`, 9,516,722 fields) and its PMTiles. Partition `year=2018` of the collection's hive layout. The dataset's own source has no 2018 edition; this one is Registre Parcellaire Graphique; Crop Fields France — EuroCrops V2, converted with `ec_fr`. The terms are that source's own: see `license`, `attribution` and `providers` on this item. IGN's RPG downloads run 2017 and 2019 onwards, so 2018 comes from EuroCrops V2 too.",
+    "description": "Field boundaries of the 2018 edition of this dataset, one GeoParquet file (`fr-2018.parquet`, 9,516,722 fields). Partition `year=2018` of the collection's hive layout. The dataset's own source has no 2018 edition; this one is Registre Parcellaire Graphique; Crop Fields France — EuroCrops V2, converted with `ec_fr`. The terms are that source's own: see `license`, `attribution` and `providers` on this item. IGN's RPG downloads run 2017 and 2019 onwards, so 2018 comes from EuroCrops V2 too.",
     "datetime": null,
     "start_datetime": "2018-01-01T00:00:00Z",
     "end_datetime": "2018-01-01T00:00:00Z",
@@ -116,13 +116,13 @@
       "href": "./fr-2018.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "France 2018 (GeoParquet)",
+      "description": "GeoParquet file for the 2018 edition of France, partition `year=2018` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
       "file:size": 3204153628,
       "file:checksum": "1220c3303823b519e7a7609046f6703d2c0264c195355384943e9f69fb9bb1c8e5da",
-      "proj:code": "EPSG:3035",
-      "description": "GeoParquet file for the 2018 edition of France, partition `year=2018` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "proj:code": "EPSG:3035"
     }
   },
   "links": [

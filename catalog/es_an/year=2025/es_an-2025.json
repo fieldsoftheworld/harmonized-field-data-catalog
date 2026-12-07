@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          -7.590391168925642,
-          35.958339356002035
+          -7.521717409816441,
+          36.01208694313954
         ],
         [
-          -1.6047633260974639,
-          35.958339356002035
+          -1.6304050722579957,
+          36.01208694313954
         ],
         [
-          -1.6047633260974639,
-          38.73847669833676
+          -1.6304050722579957,
+          38.728887790114584
         ],
         [
-          -7.590391168925642,
-          38.73847669833676
+          -7.521717409816441,
+          38.728887790114584
         ],
         [
-          -7.590391168925642,
-          35.958339356002035
+          -7.521717409816441,
+          36.01208694313954
         ]
       ]
     ]
   },
   "bbox": [
-    -7.590391168925642,
-    35.958339356002035,
-    -1.6047633260974639,
-    38.73847669833676
+    -7.521717409816441,
+    36.01208694313954,
+    -1.6304050722579957,
+    38.728887790114584
   ],
   "properties": {
     "title": "Spain Andalusia — 2025",
-    "description": "Field boundaries of the 2025 edition of this dataset, one GeoParquet file (`es_an-2025.parquet`, 4,415,113 fields) and its PMTiles. Partition `year=2025` of the collection's hive layout.",
+    "description": "Field boundaries of the 2025 edition of this dataset, one GeoParquet file (`es_an-2025.parquet`, 4,414,497 fields) and its PMTiles. Partition `year=2025` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2025-01-01T00:00:00Z",
     "end_datetime": "2025-01-01T00:00:00Z",
@@ -51,24 +51,24 @@
     "proj:code": "EPSG:25830",
     "table:columns": [
       {
-        "name": "collection",
-        "type": "large_string",
-        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
         "name": "geometry",
-        "type": "large_binary",
+        "type": "binary",
         "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "crop:name",
-        "type": "large_string",
-        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+        "name": "id",
+        "type": "string",
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "admin_province_code",
-        "type": "large_string",
+        "type": "string",
         "description": "Province code (source column `CD_PROV`, per the fiboa data survey)"
+      },
+      {
+        "name": "admin_municipality_code",
+        "type": "string",
+        "description": "Municipality code (source column `CD_MUN`, per the fiboa data survey)"
       },
       {
         "name": "metrics:area",
@@ -77,23 +77,33 @@
       },
       {
         "name": "crop:code",
-        "type": "large_string",
+        "type": "string",
         "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
-        "name": "id",
-        "type": "large_string",
-        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "admin_municipality_code",
-        "type": "large_string",
-        "description": "Municipality code (source column `CD_MUN`, per the fiboa data survey)"
+        "name": "crop:name",
+        "type": "string",
+        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
         "name": "crop:name_en",
-        "type": "large_string",
+        "type": "string",
         "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:name_en",
+        "type": "string",
+        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:name",
+        "type": "string",
+        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:code",
+        "type": "uint32",
+        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
         "name": "bbox",
@@ -102,10 +112,10 @@
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 4415113,
+    "table:row_count": 4414497,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.15"
+      "fiboa-cli": "0.30.0+g58c3ab4f9555",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "es_an",
@@ -114,24 +124,24 @@
       "href": "./es_an-2025.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Spain Andalusia 2025 (GeoParquet)",
+      "description": "GeoParquet file for the 2025 edition of Spain Andalusia, partition `year=2025` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 1908404500,
-      "file:checksum": "122036e487b0bdfbf96b6d447043cc1358a65b9cc92d3ab6037d9be80e4351e62be2",
-      "proj:code": "EPSG:25830",
-      "description": "GeoParquet file for the 2025 edition of Spain Andalusia, partition `year=2025` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 1756753261,
+      "file:checksum": "1220be8f05d4bd570f78e27f127df1a0989f5ae3010ca45dc94870f09a5bb6ddcb63",
+      "proj:code": "EPSG:25830"
     },
     "visual": {
       "href": "./es_an-2025.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Spain Andalusia 2025 (PMTiles)",
+      "description": "PMTiles vector tiles of the 2025 edition of Spain Andalusia, generated from this item's `data` asset.",
       "roles": [
         "visual"
       ],
       "file:size": 540826771,
-      "file:checksum": "1220a5b027747daa3fbd3500d516567f98daea1fed593aef5b3f236ef0413ad8f4ef",
-      "description": "PMTiles vector tiles of the 2025 edition of Spain Andalusia, generated from this item's `data` asset."
+      "file:checksum": "1220a5b027747daa3fbd3500d516567f98daea1fed593aef5b3f236ef0413ad8f4ef"
     }
   },
   "links": [

@@ -13,7 +13,7 @@
   ],
   "id": "ie",
   "title": "Ireland INSPIRE Geospatial aid application (GSAA) dataset",
-  "description": "This data represents the outline shape of LPIS parcels as claimed under area based schemes. The dataset includes the crops claimed as part of the annual GSAA. Yearly information provided through the beneficiary declaration.\n\nThis collection holds 3 editions (2022, 2023, 2024), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/ie/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2024). Geometries are kept in the source CRS (EPSG:4258). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ie/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "This data represents the outline shape of LPIS parcels as claimed under area based schemes. The dataset includes the crops claimed as part of the annual GSAA. Yearly information provided through the beneficiary declaration.\n\nThis collection holds 4 editions (2022, 2023, 2024, 2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/ie/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS (EPSG:4258). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/ie/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "GSAA",
@@ -58,7 +58,7 @@
       "interval": [
         [
           "2021-12-15T00:00:00Z",
-          "2024-12-31T00:00:00Z"
+          "2025-12-31T00:00:00Z"
         ]
       ]
     }
@@ -70,19 +70,9 @@
   },
   "table:columns": [
     {
-      "name": "metrics:area",
-      "type": "float",
-      "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "crop:code",
-      "type": "string",
-      "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-    },
-    {
-      "name": "hcat:code",
-      "type": "uint32",
-      "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      "name": "geometry",
+      "type": "binary",
+      "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
       "name": "crop:name",
@@ -90,19 +80,9 @@
       "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
-      "name": "hcat:name",
+      "name": "crop:code",
       "type": "string",
-      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-    },
-    {
-      "name": "collection",
-      "type": "string",
-      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
       "name": "id",
@@ -115,13 +95,33 @@
       "description": "Identifier (source column `localId`, per the fiboa data survey)"
     },
     {
+      "name": "hcat:name",
+      "type": "string",
+      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:code",
+      "type": "uint32",
+      "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "metrics:area",
+      "type": "float",
+      "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "collection",
+      "type": "string",
+      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 1119949,
+  "table:row_count": 1113106,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -131,7 +131,7 @@
       "description": "The year the boundaries represent (the season, declaration or snapshot year). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
     }
   ],
-  "partition:file_count": 3,
+  "partition:file_count": 4,
   "partition:glob": "s3://ftw/harmonized-field-data/ie/year=*/*.parquet",
   "storage:schemes": {
     "source-coop": {
@@ -145,17 +145,17 @@
     "data": {
       "href": "./latest/ie.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "Ireland — latest edition (2024) (GeoParquet)",
-      "description": "Byte-identical copy of `year=2024/ie-2024.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
+      "title": "Ireland — latest edition (2025) (GeoParquet)",
+      "description": "Byte-identical copy of `year=2025/ie-2025.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
       "roles": [
         "data"
       ],
-      "file:size": 902097086,
-      "file:checksum": "1220b5eb8023de8a6251309c8dab5a51af5ef13ca975807971cafd7e19c1d6306e7b",
+      "file:size": 869595454,
+      "file:checksum": "1220aca40beb694bea34a562d07e8a2803ba5bbcd3bd9982a3820eb76dea282e9bff",
       "proj:code": "EPSG:4258",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.2.16"
+        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "vecorel-cli": "0.4.4"
       }
     },
     "style-hcat-crops": {
@@ -167,8 +167,8 @@
         "default"
       ],
       "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 12 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
-      "file:size": 2373,
-      "file:checksum": "1220a534deb32a58fab1462d48fa60501375f5eeab0a950123e93ecba0792c3bb13f"
+      "file:size": 2319,
+      "file:checksum": "1220cca6d72f24705d3a21165d6c481f46cabc3989165515490ca3a55f9702896e4e"
     },
     "style-field-size": {
       "href": "./styles/field-size.json",
@@ -179,7 +179,7 @@
       ],
       "description": "Fields shaded light to dark by area in hectares (metrics:area / 10 000). Stops at 1, 2, 5 ha, the nice values nearest this dataset's 20th/40th/60th/80th percentiles so each class holds a similar share of fields.",
       "file:size": 1167,
-      "file:checksum": "1220ebbec17479ec347075ea91b59d209acd899bfc3c7a43d2007ab1def3db149104"
+      "file:checksum": "1220fe6a2562f72af0d032ee4894f71cfa7557e62beccd420f7c5508d3665668da80"
     },
     "style-outline": {
       "href": "./styles/outline.json",
@@ -190,18 +190,18 @@
       ],
       "description": "Every field in one colour with a thin outline; for reading the boundaries themselves.",
       "file:size": 727,
-      "file:checksum": "1220091e0481afee61bb427edebb5bd5a1e85154fdb0ce9c88b64fb36ccf40d55ca3"
+      "file:checksum": "1220292df6d14e492ed24db86272f83f410714a01c5905adc67928a2e9b161fd0ce8"
     },
     "visual": {
-      "href": "./year=2024/ie-2024.pmtiles",
+      "href": "./year=2025/ie-2025.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Ireland — latest edition (2024) (PMTiles)",
-      "description": "PMTiles vector tiles of the 2024 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
+      "title": "Ireland — latest edition (2025) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 353857778,
-      "file:checksum": "1220e99710df6f7239f60226fbce80f9008cefee203250fc4c27e8c733f68754ac09"
+      "file:size": 265527328,
+      "file:checksum": "122060d5f21dd28c6204a746f9f50e376ee9abb2b694fab80490696a6129b6411f95"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -246,7 +246,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "./year=2024/ie-2024.pmtiles",
+      "href": "./year=2025/ie-2025.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Web map tiles",
       "pmtiles:layers": [
@@ -288,18 +288,24 @@
       "href": "./year=2024/ie-2024.json",
       "type": "application/geo+json",
       "title": "Ireland — 2024"
+    },
+    {
+      "rel": "item",
+      "href": "./year=2025/ie-2025.json",
+      "type": "application/geo+json",
+      "title": "Ireland — 2025"
     }
   ],
-  "updated": "2026-09-13T20:11:04Z",
+  "updated": "2026-12-06T05:08:39Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "ie": [
-      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml"
+      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
+      "https://fiboa.org/specification/v0.3.0/schema.yaml"
     ]
   },
   "attribution": "Ireland Department of Agriculture, Food and the Marine"

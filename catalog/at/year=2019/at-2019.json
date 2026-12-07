@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Austria — 2019",
-    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`at-2019.parquet`, 2,529,896 fields) and its PMTiles. Partition `year=2019` of the collection's hive layout.",
+    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`at-2019.parquet`, 2,529,896 fields). Partition `year=2019` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2018-07-30T16:26:12Z",
     "end_datetime": "2020-09-25T11:17:21Z",

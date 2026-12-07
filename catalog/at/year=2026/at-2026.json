@@ -1,0 +1,154 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json"
+  ],
+  "id": "at-2026",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          9.531354718894601,
+          46.401401540452426
+        ],
+        [
+          17.160517932934837,
+          46.401401540452426
+        ],
+        [
+          17.160517932934837,
+          49.01793115514
+        ],
+        [
+          9.531354718894601,
+          49.01793115514
+        ],
+        [
+          9.531354718894601,
+          46.401401540452426
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    9.531354718894601,
+    46.401401540452426,
+    17.160517932934837,
+    49.01793115514
+  ],
+  "properties": {
+    "title": "Austria — 2026",
+    "description": "Field boundaries of the 2026 edition of this dataset, one GeoParquet file (`at-2026.parquet`, 2,932,674 fields) and its PMTiles. Partition `year=2026` of the collection's hive layout.",
+    "datetime": null,
+    "start_datetime": "2022-09-30T13:46:14Z",
+    "end_datetime": "2026-05-13T06:24:48Z",
+    "year": 2026,
+    "proj:code": "EPSG:31287",
+    "table:columns": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "crop:code",
+        "type": "string",
+        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "crop:name",
+        "type": "string",
+        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "hcat:name_en",
+        "type": "string",
+        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:name",
+        "type": "string",
+        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:code",
+        "type": "uint32",
+        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "bbox",
+        "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+        "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      }
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 2932674,
+    "processing:software": {
+      "fiboa-cli": "0.30.0+g58c3ab4f9555",
+      "vecorel-cli": "0.4.4"
+    }
+  },
+  "collection": "at",
+  "assets": {
+    "data": {
+      "href": "./at-2026.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Austria 2026 (GeoParquet)",
+      "description": "GeoParquet file for the 2026 edition of Austria, partition `year=2026` of the collection. Converted with fiboa-cli into the fiboa schema.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 851177674,
+      "file:checksum": "12200aa98ac59ef6685ced70e064bf6389b22ff357ae84fdf0676ffcc6bd2353db7b",
+      "proj:code": "EPSG:31287"
+    },
+    "visual": {
+      "href": "./at-2026.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Austria 2026 (PMTiles)",
+      "description": "PMTiles vector tiles of the 2026 edition of Austria, generated from this item's `data` asset.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 640028819,
+      "file:checksum": "12206ad458e46c6ce90e1fa494f2ef5729df0134e166f3893c5b38143f96a7301bbe"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ]
+}

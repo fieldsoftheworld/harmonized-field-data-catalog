@@ -13,7 +13,7 @@
   ],
   "id": "de_nds",
   "title": "Crop Fields for Lower Saxony / Bremen / Hamburg, Germany",
-  "description": "A Crop Field (German: \"Schlaege\") is a contiguous agricultural area surrounded by permanent boundaries, which is cultivated with a single crop.\n\nThis collection holds 1 edition (2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/de_nds/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS (EPSG:25832). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/de_nds/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "A Crop Field (German: \"Schlaege\") is a contiguous agricultural area surrounded by permanent boundaries, which is cultivated with a single crop.\n\nThis collection holds 2 editions (2025, 2026), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/de_nds/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2026). Geometries are kept in the source CRS (EPSG:25832). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/de_nds/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "Bremen",
@@ -49,10 +49,10 @@
     "spatial": {
       "bbox": [
         [
-          6.6071263849957536,
-          51.27979361358507,
-          11.65187764750377,
-          53.90893481983809
+          6.6687925715381295,
+          51.304078295997726,
+          11.598226967945251,
+          53.93172917631737
         ]
       ]
     },
@@ -60,7 +60,7 @@
       "interval": [
         [
           "2025-01-01T00:00:00Z",
-          "2025-01-01T00:00:00Z"
+          "2026-01-01T00:00:00Z"
         ]
       ]
     }
@@ -72,34 +72,14 @@
   },
   "table:columns": [
     {
-      "name": "flik",
-      "type": "string",
-      "description": "The area identifier (FLIK code) is a 16-character string. ([spec](https://github.com/fiboa/flik-extension/blob/main/README.md))"
-    },
-    {
-      "name": "collection",
-      "type": "string",
-      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
       "name": "geometry",
       "type": "binary",
       "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "hcat:name_en",
+      "name": "flik",
       "type": "string",
-      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-    },
-    {
-      "name": "id",
-      "type": "string",
-      "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "hcat:name",
-      "type": "string",
-      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      "description": "The area identifier (FLIK code) is a 16-character string. ([spec](https://github.com/fiboa/flik-extension/blob/main/README.md))"
     },
     {
       "name": "subfield_id",
@@ -112,14 +92,29 @@
       "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
+      "name": "metrics:area",
+      "type": "float",
+      "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "hcat:name_en",
+      "type": "string",
+      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name",
+      "type": "string",
+      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
       "name": "hcat:code",
       "type": "uint32",
       "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
     },
     {
-      "name": "metrics:area",
-      "type": "float",
-      "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      "name": "id",
+      "type": "string",
+      "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
       "name": "bbox",
@@ -128,7 +123,7 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 881956,
+  "table:row_count": 869815,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -138,7 +133,7 @@
       "description": "The year the boundaries represent (the season, declaration or snapshot year). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
     }
   ],
-  "partition:file_count": 1,
+  "partition:file_count": 2,
   "partition:glob": "s3://ftw/harmonized-field-data/de_nds/year=*/*.parquet",
   "storage:schemes": {
     "source-coop": {
@@ -152,17 +147,17 @@
     "data": {
       "href": "./latest/de_nds.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "Germany, Lower Saxony/Bremen/Hamburg — latest edition (2025) (GeoParquet)",
-      "description": "Byte-identical copy of `year=2025/de_nds-2025.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
+      "title": "Germany, Lower Saxony/Bremen/Hamburg — latest edition (2026) (GeoParquet)",
+      "description": "Byte-identical copy of `year=2026/de_nds-2026.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
       "roles": [
         "data"
       ],
-      "file:size": 218358465,
-      "file:checksum": "1220ad7fd0aec9df9711e3f1a55635cc02ac7ce233fa80ae2abf547d03a26f21a22b",
+      "file:size": 216693769,
+      "file:checksum": "1220ad914bcb4c0f8b51f59038edb9fe10a398a6b58fc46bccad6c9ce14199c20512",
       "proj:code": "EPSG:25832",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.2.16"
+        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "vecorel-cli": "0.4.4"
       }
     },
     "style-hcat-crops": {
@@ -175,7 +170,7 @@
       ],
       "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 12 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
       "file:size": 2378,
-      "file:checksum": "1220a7a784caf6af906e92a2ab92d0846a9a6e569cfdd5bbeb80fb44a4888e757fc4"
+      "file:checksum": "122089471b08f97c060d2dd229844c54a8db17fcb7a2d45bc7a7dbcd137339a86427"
     },
     "style-field-size": {
       "href": "./styles/field-size.json",
@@ -186,7 +181,7 @@
       ],
       "description": "Fields shaded light to dark by area in hectares (metrics:area / 10 000). Stops at 0.5, 1, 2, 5 ha, the nice values nearest this dataset's 20th/40th/60th/80th percentiles so each class holds a similar share of fields.",
       "file:size": 1249,
-      "file:checksum": "1220559c91a39ff47ec7f0cd86550587afa85ce7e232c853cf1442da630129710ffa"
+      "file:checksum": "12203d65f35b1caed7ff109c6d2b78d1de5bb9adde7995f254de104d9575c6cdaee7"
     },
     "style-outline": {
       "href": "./styles/outline.json",
@@ -197,18 +192,18 @@
       ],
       "description": "Every field in one colour with a thin outline; for reading the boundaries themselves.",
       "file:size": 768,
-      "file:checksum": "1220d94725fc086de040fd93b76e4eae639acac8df87d1852e0c22d80ea967dca86f"
+      "file:checksum": "12208d91f1025d02096733467e1472e6766a005f5c85ef4490e6073a5dada14e6149"
     },
     "visual": {
-      "href": "./year=2025/de_nds-2025.pmtiles",
+      "href": "./year=2026/de_nds-2026.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Germany, Lower Saxony/Bremen/Hamburg — latest edition (2025) (PMTiles)",
-      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
+      "title": "Germany, Lower Saxony/Bremen/Hamburg — latest edition (2026) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2026 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 84744106,
-      "file:checksum": "1220b09effdac87ef0186a10996aa6de05b72977358c52e139d31eaa21b3c4b9c9da"
+      "file:size": 82693614,
+      "file:checksum": "1220d7d0f40580b9d9d59ca5dbb2f2b894d574251c923056146380c02c7c052c7216"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -253,7 +248,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "./year=2025/de_nds-2025.pmtiles",
+      "href": "./year=2026/de_nds-2026.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Web map tiles",
       "pmtiles:layers": [
@@ -283,19 +278,25 @@
       "href": "./year=2025/de_nds-2025.json",
       "type": "application/geo+json",
       "title": "Germany, Lower Saxony/Bremen/Hamburg — 2025"
+    },
+    {
+      "rel": "item",
+      "href": "./year=2026/de_nds-2026.json",
+      "type": "application/geo+json",
+      "title": "Germany, Lower Saxony/Bremen/Hamburg — 2026"
     }
   ],
-  "updated": "2026-09-04T00:41:03Z",
+  "updated": "2026-12-05T23:33:16Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "de_nds": [
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://fiboa.org/flik-extension/v0.2.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
+      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml"
     ]
   },
   "attribution": "© ML/SLA Niedersachsen (2024), DL-DE-BY-2.0 (www.govdata.de/DL-DE-BY-2.0), Daten bearbeitet"

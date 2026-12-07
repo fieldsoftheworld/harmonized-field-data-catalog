@@ -1043,7 +1043,10 @@ def collection_docs(
     a.append("Fields and hectares per edition, through the partition glob:")
     a.append("")
     area_expr = 'round(sum("metrics:area") / 1e4) AS hectares' if has_area else "0 AS hectares"
-    q = f"{duckdb_s3_setup(config)}\nSELECT {PARTITION_KEY}, count(*) AS fields, {area_expr}\nFROM read_parquet('{glob}', hive_partitioning = true)\nGROUP BY {PARTITION_KEY} ORDER BY {PARTITION_KEY};"
+    # an edition without the column makes the glob fail unless read by name
+    area_everywhere = all("metrics:area" in {c["name"] for c in y.data_asset.get("table:columns", [])} for y in years)
+    by_name = ", union_by_name = true" if has_area and not area_everywhere else ""
+    q = f"{duckdb_s3_setup(config)}\nSELECT {PARTITION_KEY}, count(*) AS fields, {area_expr}\nFROM read_parquet('{glob}', hive_partitioning = true{by_name})\nGROUP BY {PARTITION_KEY} ORDER BY {PARTITION_KEY};"
     a += [md_query(q, public_base), ""]
     if hcat_cols:
         a.append("Largest crop groups in the latest edition (HCAT level 3 = first 6 digits):")

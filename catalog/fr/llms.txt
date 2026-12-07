@@ -1,9 +1,9 @@
 # Registre Parcellaire Graphique; Crop Fields France
 
-France field boundaries (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024) as fiboa GeoParquet + PMTiles, mirrored by Fields of the World from Anstitut National de l'Information Géographique et Forestière. License: other.
+France field boundaries (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025) as fiboa GeoParquet + PMTiles, mirrored by Fields of the World from Anstitut National de l'Information Géographique et Forestière. License: other.
 
 - Latest: https://data.source.coop/ftw/harmonized-field-data/fr/latest/fr.parquet
 - All editions: s3://ftw/harmonized-field-data/fr/year=*/*.parquet (S3 via endpoint https://data.source.coop, path style, anonymous; hive_partitioning=true adds `year`)
-- CRS EPSG:2154; `metrics:area` in m²; `year` = edition, `id` unique per edition only.
+- CRS EPSG:3035 in 2015, 2016 and 2018, IGNF:LAMB93 in 2017, EPSG:2154 in 2019, 2020, 2021, 2022, 2023, 2024 and 2025; `metrics:area` in m²; `year` = edition, `id` unique per edition only.
 - Columns: geometry, id, parcel_id, metrics:area, crop:code, group_code, hcat:name_en, hcat:name, hcat:code, crop:name, bbox
 - Docs: https://source.coop/ftw/harmonized-field-data/fr/README.md, agent guide https://source.coop/ftw/harmonized-field-data/fr/AGENTS.md, STAC https://data.source.coop/ftw/harmonized-field-data/fr/collection.json

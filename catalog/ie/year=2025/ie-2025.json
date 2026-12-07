@@ -1,0 +1,149 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json"
+  ],
+  "id": "ie-2025",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -10.592000434975263,
+          51.42217701132135
+        ],
+        [
+          -5.994829351631397,
+          51.42217701132135
+        ],
+        [
+          -5.994829351631397,
+          55.38271278786765
+        ],
+        [
+          -10.592000434975263,
+          55.38271278786765
+        ],
+        [
+          -10.592000434975263,
+          51.42217701132135
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -10.592000434975263,
+    51.42217701132135,
+    -5.994829351631397,
+    55.38271278786765
+  ],
+  "properties": {
+    "title": "Ireland — 2025",
+    "description": "Field boundaries of the 2025 edition of this dataset, one GeoParquet file (`ie-2025.parquet`, 1,113,106 fields) and its PMTiles. Partition `year=2025` of the collection's hive layout.",
+    "datetime": null,
+    "start_datetime": "2025-12-31T00:00:00Z",
+    "end_datetime": "2025-12-31T00:00:00Z",
+    "year": 2025,
+    "proj:code": "EPSG:4258",
+    "table:columns": [
+      {
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "crop:name",
+        "type": "string",
+        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "crop:code",
+        "type": "string",
+        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "parcel_id",
+        "type": "string",
+        "description": "Identifier (source column `localId`, per the fiboa data survey)"
+      },
+      {
+        "name": "hcat:name",
+        "type": "string",
+        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:code",
+        "type": "uint32",
+        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "bbox",
+        "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+        "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      }
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 1113106,
+    "processing:software": {
+      "fiboa-cli": "0.30.0+g58c3ab4f9555",
+      "vecorel-cli": "0.4.4"
+    }
+  },
+  "collection": "ie",
+  "assets": {
+    "data": {
+      "href": "./ie-2025.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Ireland 2025 (GeoParquet)",
+      "description": "GeoParquet file for the 2025 edition of Ireland, partition `year=2025` of the collection. Converted with fiboa-cli into the fiboa schema.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 869595454,
+      "file:checksum": "1220aca40beb694bea34a562d07e8a2803ba5bbcd3bd9982a3820eb76dea282e9bff",
+      "proj:code": "EPSG:4258"
+    },
+    "visual": {
+      "href": "./ie-2025.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Ireland 2025 (PMTiles)",
+      "description": "PMTiles vector tiles of the 2025 edition of Ireland, generated from this item's `data` asset.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 265527328,
+      "file:checksum": "122060d5f21dd28c6204a746f9f50e376ee9abb2b694fab80490696a6129b6411f95"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ]
+}
