@@ -4,7 +4,9 @@
 For every dataset (and every year in ``datasets.yaml``):
 
 1. ``stage()`` fills ``staging/<id>/year=<year>/``: ``fiboa convert`` and
-   ``fiboa validate`` (all conversion logic is fiboa-cli's), PMTiles with
+   ``fiboa validate`` (all conversion logic is fiboa-cli's; in between,
+   ``keep_collection_columns()`` makes ``collection`` and a single
+   ``determination:datetime`` columns, so all editions have them), PMTiles with
    ogr2ogr and tippecanoe, and the ``collection.json`` catalogize reads.
 2. a row-count check against the neighbouring editions, which warns when a
    conversion quietly changed what it keeps (``--strict-row-counts`` to fail).
@@ -147,6 +149,115 @@ def write_year_split(full: Path, year: str, years: list[str], target: Path) -> N
     pq.write_table(part.replace_schema_metadata(metadata), target, compression=compression, row_group_size=row_group)
 
 
+# Columns every edition has, so that the editions of a dataset read together (a
+# hive glob over year=*) find them in every file; see keep_collection_columns().
+COLLECTION_KEY = "collection"
+DETERMINATION_KEY = "determination:datetime"
+
+
+def collection_metadata(schema) -> dict:
+    """The fiboa/vecorel collection metadata of a file (its ``collection`` key), or {}."""
+    raw = (schema.metadata or {}).get(COLLECTION_KEY.encode())
+    return json.loads(raw) if raw else {}
+
+
+def collection_id(meta: dict) -> str:
+    """The collection id fiboa-cli wrote: ``collection``, else the only key of ``schemas``."""
+    cid = meta.get(COLLECTION_KEY)
+    if isinstance(cid, str) and cid:
+        return cid
+    schemas = list(meta.get("schemas") or {})
+    if len(schemas) == 1:
+        return schemas[0]
+    raise SystemExit(f"no collection id in the collection metadata: {sorted(meta)}")
+
+
+def parse_determination(value):
+    """A determination date from the collection metadata, in the type fiboa-cli writes the column in."""
+    import datetime
+
+    import pyarrow as pa
+
+    if not isinstance(value, str):
+        raise SystemExit(f"{DETERMINATION_KEY} in the collection metadata is not a date: {value!r}")
+    moment = datetime.datetime.fromisoformat(value)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=datetime.timezone.utc)
+    return pa.scalar(moment, type=pa.timestamp("ms", tz="UTC"))
+
+
+def missing_columns(schema) -> tuple[dict, dict]:
+    """The constant columns a file lacks (name -> pyarrow scalar), and its collection metadata without them."""
+    import pyarrow as pa
+
+    meta = collection_metadata(schema)
+    columns = {}
+    if COLLECTION_KEY not in schema.names:
+        columns[COLLECTION_KEY] = pa.scalar(collection_id(meta), type=pa.string())
+    if DETERMINATION_KEY not in schema.names and meta.get(DETERMINATION_KEY) is not None:
+        columns[DETERMINATION_KEY] = parse_determination(meta.pop(DETERMINATION_KEY))
+    return columns, meta
+
+
+def append_constant_columns(parquet: Path, columns: dict, meta: dict) -> None:
+    """Rewrite ``parquet`` with ``columns`` appended and ``meta`` as its collection metadata.
+
+    Row group by row group, so a large edition is not read into memory at once. The
+    other schema metadata (geo, pandas), the compression and the row groups are kept.
+    Written beside the file and moved into place, so a crash never leaves half a file.
+    """
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    source = pq.ParquetFile(parquet)
+    # fiboa validate requires collection to be non-nullable, as fiboa-cli writes it
+    fields = [pa.field(name, value.type, nullable=name != COLLECTION_KEY) for name, value in columns.items()]
+    schema = source.schema_arrow
+    for field in fields:
+        schema = schema.append(field)
+    schema = schema.with_metadata({**(schema.metadata or {}), COLLECTION_KEY.encode(): json.dumps(meta).encode()})
+    groups = source.metadata.num_row_groups
+    compression = source.metadata.row_group(0).column(0).compression.lower() if groups else "zstd"
+    partial = parquet.with_name(parquet.name + ".partial")
+    try:
+        with pq.ParquetWriter(partial, schema, compression=compression) as writer:
+            for i in range(groups):
+                group = source.read_row_group(i)
+                for field, value in zip(fields, columns.values()):
+                    group = group.append_column(field, pa.repeat(value, group.num_rows))
+                writer.write_table(group, row_group_size=max(group.num_rows, 1))
+        os.replace(partial, parquet)
+    finally:
+        partial.unlink(missing_ok=True)
+
+
+def keep_collection_columns(parquet: Path) -> bool:
+    """Give an edition ``collection`` and ``determination:datetime`` as columns; True if rewritten.
+
+    vecorel-cli (under fiboa-cli) writes ``collection`` only to the collection
+    metadata, and moves any column with one value for every row there too, so an
+    edition with a single determination date has no ``determination:datetime``
+    column while its neighbours do. ``collection`` becomes a column of the id
+    fiboa-cli wrote (the converter's, also for parts and backfills); a single
+    determination date becomes a column again and leaves the metadata. Other
+    single values stay in the metadata as fiboa-cli wrote them.
+    """
+    import pyarrow.parquet as pq
+
+    columns, meta = missing_columns(pq.read_schema(parquet))
+    if not columns:
+        return False
+    print(f"{parquet.name}: adding the column(s) {', '.join(columns)}", flush=True)
+    append_constant_columns(parquet, columns, meta)
+    return True
+
+
+def finish_edition(parquet: Path) -> None:
+    """What every staged edition passes after conversion: the shared columns, then ``fiboa validate``."""
+    keep_collection_columns(parquet)
+    run([*FIBOA_CMD, "validate", "-n", "-1", str(parquet)])
+
+
 def stage(
     dataset_id: str,
     year: str,
@@ -175,7 +286,7 @@ def stage(
             write_year_split(split_source(dataset_id, command), year, split_years, parquet)
         else:
             convert(command, parquet, year if has_variants else None)
-    run([*FIBOA_CMD, "validate", "-n", "-1", str(parquet)])
+    finish_edition(parquet)
 
     # only the newest edition is rendered in the browser; tiles for older
     # editions would double the storage without ever being seen
@@ -189,7 +300,7 @@ def stage_part(dataset_id: str, part_id: str, year: str) -> None:
     parquet = staging_year_dir(dataset_id, year) / f"{file_stem(part_id, year)}.parquet"
     if not parquet.exists():
         convert(part_id, parquet, year)
-    run([*FIBOA_CMD, "validate", "-n", "-1", str(parquet)])
+    finish_edition(parquet)
     describe(part_id, parquet, None, staging_part_stac(dataset_id, part_id, year))
 
 
