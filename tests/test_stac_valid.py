@@ -6,7 +6,7 @@ STAC 1.1.0 schemas. This answers a different question from rashid: stac-check
 asks whether the JSON is valid STAC, rashid asks whether the catalog conforms
 to Portolan. A catalog can pass one and fail the other, so both run.
 
-Three notes on how this is wired:
+Two notes on how this is wired:
 
 - Per-file, with recursive=False. stac-validator's recursive mode trips over
   relative links in a directory tree, and per-file gives a usable error anyway.
@@ -14,9 +14,6 @@ Three notes on how this is wired:
   contradict Portolan on purpose: stac-check recommends a rel:'self' link,
   which Portolan forbids, because a static catalog that hardcodes its own
   location cannot be mirrored or moved. rashid is the gate; this is advisory.
-- One failure is exempted for ec_lt, and the exemption expires by itself: the
-  gate fails once it is valid again. See PROVIDER_URL below and
-  docs/conformance.md.
 
 SKIPs when stac-check is not installed, so a clean checkout needs no setup.
 
@@ -43,14 +40,7 @@ BASE = ROOT / config["publish_dir"]
 
 STAC_TYPES = {"Catalog", "Collection", "Feature"}
 
-# Its converter named two providers in one string, which landed in one url.
-# Fixed by https://github.com/fiboa/cli/pull/363, but fiboa-cli main reads
-# ec_lt's crop names wrongly and drops most rows, so it can't be rebuilt yet.
-PROVIDER_URL = "Field '$.providers[0].url': must be iri"
-PROVIDER_URL_EXEMPT = {"ec_lt"}
-
 errors: list[str] = []
-exempted: list[str] = []
 checked = 0
 
 for path in sorted(BASE.rglob("*.json")):
@@ -69,19 +59,8 @@ for path in sorted(BASE.rglob("*.json")):
 
     checked += 1
     linter = Linter(str(path), recursive=False)
-    exempt = path.name == "collection.json" and path.parent.name in PROVIDER_URL_EXEMPT
     if not linter.valid_stac:
-        if exempt and PROVIDER_URL in linter.error_msg:
-            exempted.append(str(rel))
-            print(f"exempt {rel}: provider url, fiboa/cli#363")
-        else:
-            errors.append(f"{rel}: {linter.error_msg}")
-        continue
-    if exempt:
-        errors.append(
-            f"{rel}: is valid again; remove it from PROVIDER_URL_EXEMPT, "
-            "and the section in docs/conformance.md once the set is empty"
-        )
+        errors.append(f"{rel}: {linter.error_msg}")
         continue
     for note in linter.best_practices_msg[1:]:
         if note.strip():
@@ -90,6 +69,4 @@ for path in sorted(BASE.rglob("*.json")):
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
     raise SystemExit(1)
-if exempted:
-    print(f"exempt {len(exempted)} collection(s) carried the provider url exemption")
-print(f"OK: {checked - len(exempted)} STAC object(s) valid")
+print(f"OK: {checked} STAC object(s) valid")
