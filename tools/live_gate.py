@@ -12,15 +12,28 @@ they need the bytes in the bucket:
   Parquet schema, except where ``docs/conformance.md`` lists the columns as
   known to differ by edition (the table between the ``partition-schemas``
   markers). That table is the only list; this script reads it from there.
+  It waives a column for every edition of the collection: the years in the
+  table are not checked. rashid reports the column difference first and then
+  no type change of the same file, so neither is a column whose type changed
+  in an edition that also differs in its columns.
+
+It also refuses when a check could not run (``PTL-LIV-000`` or ``PTL-DAT-000``
+at warning or error, or the data or live pass missing from the report), so a
+failed probe does not read as a pass.
 
 What is checked is the metadata in ``catalog/``, the version about to be
 published, not the one already in the bucket: the gate copies the root catalog
 and the touched collections' files into a temporary tree and points rashid's
 ``--live-base-url`` at the public base. A data upload that the new metadata
 describes therefore passes, and one it does not describe fails. Data files are
-symlinks into ``staging/`` and are left out of the copy, so the data pass
-reads the bucket rather than gigabytes of local bytes. Findings of other rules
+symlinks into ``staging/`` and are left out of the copy, so no local bytes are
+read: the sizes come from HEAD requests to the bucket, the schemas from the
+footers of the partition files the bucket glob lists. Findings of other rules
 (e.g. documents not yet in the bucket) are not gated here.
+
+Only the collections whose metadata publish.py uploads are checked: data
+uploaded without new metadata is caught the next time that collection's
+metadata is published, or by ``python tools/live_gate.py <id>``.
 
     python tools/live_gate.py at be_vlg   # check these collections
     python tools/live_gate.py --all       # the whole catalog
@@ -40,6 +53,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFORMANCE_DOC = ROOT / "docs" / "conformance.md"
 GATED_RULES = ("PTL-LIV-002", "PTL-DAT-014")
+# A check that could not run, reported as a warning; the gate cannot pass on it.
+UNCHECKED_RULES = ("PTL-LIV-000", "PTL-DAT-000")
+REQUIRED_PASSES = ("data", "live")
 SCHEMA_RULE = "PTL-DAT-014"
 BEGIN = "<!-- partition-schemas:begin -->"
 END = "<!-- partition-schemas:end -->"
@@ -105,10 +121,12 @@ def is_exempt(finding: dict, exemptions: dict[str, set[str]]) -> bool:
 
 
 def judge(findings: list[dict], exemptions: dict[str, set[str]]) -> tuple[list[dict], list[dict]]:
-    """(blocking, exempt) among the error findings of the gated rules."""
+    """(blocking, exempt) among the error findings of the gated rules, and the
+    findings of checks that could not run."""
     gated = [
         f for f in findings
-        if f.get("rule_id") in GATED_RULES and f.get("severity") == "error"
+        if (f.get("rule_id") in GATED_RULES and f.get("severity") == "error")
+        or (f.get("rule_id") in UNCHECKED_RULES and f.get("severity") in ("warning", "error"))
     ]
     exempt = [f for f in gated if is_exempt(f, exemptions)]
     return [f for f in gated if f not in exempt], exempt
@@ -171,7 +189,13 @@ def run_rashid(tree: Path, public_base: str) -> list[dict]:
     except json.JSONDecodeError as exc:
         tail = (result.stderr or result.stdout).strip()[-500:]
         raise GateError(f"rashid produced no JSON report (exit {result.returncode}): {tail}") from exc
-    return report.get("findings", [])
+    if not isinstance(report, dict) or not isinstance(report.get("findings"), list):
+        raise GateError(f"rashid's report has no findings list (exit {result.returncode})")
+    passes = (report.get("validator") or {}).get("passes", [])
+    missing = [name for name in REQUIRED_PASSES if name not in passes]
+    if missing:
+        raise GateError(f"rashid did not run the {' and '.join(missing)} pass")
+    return report["findings"]
 
 
 def check(ids: list[str], public_base: str, base: Path, doc: Path = CONFORMANCE_DOC) -> int:

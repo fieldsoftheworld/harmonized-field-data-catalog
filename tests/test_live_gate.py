@@ -98,6 +98,15 @@ blocking, exempt = live_gate.judge(findings, listed)
 check(exempt == findings[:1], f"exempt: {exempt}")
 check(blocking == [findings[1], findings[2], findings[3], SIZE], f"blocking: {blocking}")
 
+# a probe that failed is a warning in rashid; the gate must not read it as a pass
+unchecked = [
+    {"rule_id": "PTL-LIV-000", "severity": "warning", "path": ".", "message": "probe failed"},
+    {"rule_id": "PTL-DAT-000", "severity": "warning", "path": "at/collection.json", "message": "partition:glob: denied"},
+    {"rule_id": "PTL-DAT-000", "severity": "info", "path": "at/collection.json", "message": "a note"},
+]
+blocking, _ = live_gate.judge(unchecked, listed)
+check(blocking == unchecked[:2], f"unchecked: {blocking}")
+
 # --- which collections a publish touches ---------------------------------
 with tempfile.TemporaryDirectory() as tmp:
     base = Path(tmp) / "catalog"
@@ -155,7 +164,44 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         live_gate.run_rashid = real_run
 
-    real_which = live_gate.shutil.which
+    # --- run_rashid(): reading rashid's report ------------------------------
+    import subprocess
+
+    def fake_run(stdout, returncode=1):
+        def run(cmd, capture_output, text, timeout):
+            return subprocess.CompletedProcess(cmd, returncode, stdout=stdout, stderr="")
+        return run
+
+    real_which, real_run_proc = live_gate.shutil.which, live_gate.subprocess.run
+    report = {"validator": {"passes": ["structural", "data", "live"]}, "findings": [SIZE]}
+    try:
+        live_gate.shutil.which = lambda name: "/usr/bin/rashid"
+        live_gate.subprocess.run = fake_run(json.dumps(report))
+        check(live_gate.run_rashid(tree, "https://example.invalid") == [SIZE], "findings of a failing run lost")
+        for stdout, why in [
+            ("Traceback ...", "no JSON"),
+            (json.dumps({"validator": {"passes": ["data", "live"]}}), "no findings list"),
+            (json.dumps({"validator": {"passes": ["structural", "data"]}, "findings": []}), "no live pass"),
+        ]:
+            live_gate.subprocess.run = fake_run(stdout)
+            try:
+                live_gate.run_rashid(tree, "https://example.invalid")
+                errors.append(f"a report with {why} passed")
+            except live_gate.GateError:
+                pass
+
+        def timeout(cmd, capture_output, text, timeout):
+            raise subprocess.TimeoutExpired(cmd, timeout)
+
+        live_gate.subprocess.run = timeout
+        try:
+            live_gate.run_rashid(tree, "https://example.invalid")
+            errors.append("a timeout passed")
+        except live_gate.GateError:
+            pass
+    finally:
+        live_gate.shutil.which, live_gate.subprocess.run = real_which, real_run_proc
+
     try:
         live_gate.shutil.which = lambda name: None
         live_gate.run_rashid(tree, "https://example.invalid")
