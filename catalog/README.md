@@ -98,9 +98,9 @@ FROM read_parquet('s3://ftw/harmonized-field-data/*/latest/*.parquet', union_by_
 GROUP BY 1 ORDER BY 1;
 -- collection | fields
 -- ai4sf_ml | 439001
--- at | 2932674
--- at_block | 1615517
--- be_vlg | 594647
+-- at | 2944397
+-- at_block | 1299745
+-- be_vlg | 597088
 -- be_wal | 342315
 -- bg | 226592
 -- br_ba_lem | 1854
