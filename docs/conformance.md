@@ -75,6 +75,77 @@ Then add the rule id to ACCEPTED in tests/test_conformance.py. Both, or
 neither.
 -->
 
+## Partition schemas that differ by edition
+
+rashid's `PTL-DAT-014` asks every partition of a collection to share one Parquet
+schema. It reads the files in the bucket, so only a check with the data pass
+sees it (`rashid check catalog --live --live-base-url
+https://data.source.coop/ftw/harmonized-field-data`); the `--no-data` gate in CI
+does not. Some editions cannot share a schema, because the source itself
+changed between years, or because an edition comes from EuroCrops (a
+`backfill` in `datasets.yaml`), which carries fewer columns than the national
+converter. These are expected, and each collection's README describes its
+columns per edition.
+
+Read several editions with DuckDB's `union_by_name = true`. A column an edition
+does not have is then NULL in that edition's rows:
+
+```sql
+SELECT year, count(*) AS fields, count(typology) AS with_typology
+FROM read_parquet('s3://ftw/harmonized-field-data/be_vlg/year=*/*.parquet',
+                  hive_partitioning = true, union_by_name = true)
+GROUP BY year ORDER BY year;
+```
+
+Without `union_by_name`, DuckDB takes the first file's columns and fails or
+drops the others.
+
+The table lists the columns that differ, per collection, and the editions that
+have them. Add a row only for a difference the source or a backfill causes,
+with the years.
+
+<!-- partition-schemas:begin -->
+| Collection | Columns | Editions with them | Cause |
+|---|---|---|---|
+| `be_vlg` | `block_id` | 2018– | backfill: EuroCrops 2008–2017 has no block id |
+| `be_vlg` | `typology` | 2023– | source: added in 2023 |
+| `bg` | `crop:name` | 2021, 2023– | source: the 2022 file has no crop names |
+| `ch` | `crop:name` | all but `ch_zh` 2017 | source: Zurich 2017 has no crop names (an empty column, written to the metadata) |
+| `de_bb` | `flik` | 2026 | backfill: EuroCrops 2010–2023 has no field block id |
+| `de_he` | `crop:code`, `crop:name`, `crop:name_en` | 2025 | source: crops from 2025 only |
+| `de_nrw` | `flik`, `inspire:id` | 2026 | backfill: EuroCrops 2019–2023 has neither |
+| `dk` | `crop:code`, `crop:name`, `hcat:code`, `hcat:name`, `hcat:name_en` | 2010– | source: 2008 and 2009 have no crops |
+| `ee` | `land_use`, `parcel_id` | 2016– | backfill: EuroCrops 2015 has neither |
+| `es` | `admin_municipality_code`, `admin_province_code`, `crop:name`, `cultivation_surface`, `irrigation_system` | 2025 | backfill: EuroCrops 2021–2023 has none of them |
+| `es_cb` | `admin_municipality_code` | all but 2015 | source: not in the 2015 layer |
+| `fr` | `crop:name`, `group_code`, `parcel_id` | 2017, 2019– | backfill: EuroCrops 2015, 2016 and 2018 has none of them |
+| `hr` | `eligibility_coef` | 2012– | source: empty in 2011, and fiboa-cli then dropped an empty column |
+| `hr` | `anc`, `natura2000_ok`, `rp`, `sanitary_protection_zone` | 2014– | source: empty or absent before 2014 |
+| `hr` | `anc_area`, `natura2000_pop`, `natura2000_povs`, `ot_nat`, `tvpv` | 2015– | source: added in 2015 |
+| `hr` | `ot_nat_area` | 2016– | source: added in 2016 |
+| `si` | `crop:name`, `crop:name_en` | 2020– | source: 2019 has crop codes only |
+
+Until these editions are rebuilt, some differences come from the fiboa-cli
+version that built them rather than from the source. vecorel-cli moves a
+column with one value in every row into the file's collection metadata, so an
+edition with one determination date lost `determination:datetime`; and
+vecorel-cli 0.2.18 and later stopped writing the `collection` column. A
+rebuild with a fiboa-cli that writes both as columns removes these rows:
+
+| Collection | Columns | Editions with them | Cause |
+|---|---|---|---|
+| `at` | `collection` | 2018–2024 | fiboa-cli version (2015–2017 are EuroCrops) |
+| `at` | `determination:datetime` | 2018– | one value per edition in the EuroCrops backfill 2015–2017 |
+| `cz` | `determination:datetime` | 2023– | one value per edition in 2019–2022 |
+| `de_bb` | `determination:datetime` | 2026 | one value per edition in the EuroCrops backfill |
+| `de_nrw` | `determination:datetime` | 2026 | one value per edition in the EuroCrops backfill |
+| `de_sh` | `determination:datetime` | 2023, 2025 | one value in 2024 and 2026 |
+| `es_cb` | `metrics:area` | 2010–2014, 2016, 2020, 2023 | built before fiboa-cli measured a missing area |
+| `es_ib` | `determination:datetime` | 2026 | one value per edition in 2022–2025 |
+| `hr` | `collection` | 2011–2023 | fiboa-cli version |
+| `ie` | `collection` | 2022–2024 | fiboa-cli version |
+<!-- partition-schemas:end -->
+
 ## Validator workarounds
 
 ### Data hrefs are not checked in CI
