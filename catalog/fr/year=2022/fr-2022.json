@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          -5.126620306251547,
-          41.366042066058384
+          -5.126620306251546,
+          41.366042066058355
         ],
         [
-          9.55961872699482,
-          41.366042066058384
+          9.559618726994819,
+          41.366042066058355
         ],
         [
-          9.55961872699482,
-          51.075100624023094
+          9.559618726994819,
+          51.07510062402307
         ],
         [
-          -5.126620306251547,
-          51.075100624023094
+          -5.126620306251546,
+          51.07510062402307
         ],
         [
-          -5.126620306251547,
-          41.366042066058384
+          -5.126620306251546,
+          41.366042066058355
         ]
       ]
     ]
   },
   "bbox": [
-    -5.126620306251547,
-    41.366042066058384,
-    9.55961872699482,
-    51.075100624023094
+    -5.126620306251546,
+    41.366042066058355,
+    9.559618726994819,
+    51.07510062402307
   ],
   "properties": {
     "title": "France — 2022",
-    "description": "Field boundaries of the 2022 edition of this dataset, one GeoParquet file (`fr-2022.parquet`, 9,888,758 fields) and its PMTiles. Partition `year=2022` of the collection's hive layout.",
+    "description": "Field boundaries of the 2022 edition of this dataset, one GeoParquet file (`fr-2022.parquet`, 9,888,758 fields). Partition `year=2022` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2022-01-01T00:00:00Z",
     "end_datetime": "2022-01-01T00:00:00Z",
@@ -119,13 +119,13 @@
       "href": "./fr-2022.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "France 2022 (GeoParquet)",
+      "description": "GeoParquet file for the 2022 edition of France, partition `year=2022` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
       "file:size": 2620958853,
       "file:checksum": "12201cffeb167284dc8539f349204404721e4cd0708312ed009ae8be881d9204fd5f",
-      "proj:code": "EPSG:2154",
-      "description": "GeoParquet file for the 2022 edition of France, partition `year=2022` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "proj:code": "EPSG:2154"
     }
   },
   "links": [

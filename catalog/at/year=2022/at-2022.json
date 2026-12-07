@@ -13,57 +13,47 @@
     "coordinates": [
       [
         [
-          9.405290337503184,
-          46.34587798618984
+          9.531354722129752,
+          46.40140149518497
         ],
         [
-          17.232237875796603,
-          46.34587798618984
+          17.16051787871614,
+          46.40140149518497
         ],
         [
-          17.232237875796603,
-          48.96562893083748
+          17.16051787871614,
+          49.01793111058077
         ],
         [
-          9.405290337503184,
-          48.96562893083748
+          9.531354722129752,
+          49.01793111058077
         ],
         [
-          9.405290337503184,
-          46.34587798618984
+          9.531354722129752,
+          46.40140149518497
         ]
       ]
     ]
   },
   "bbox": [
-    9.405290337503184,
-    46.34587798618984,
-    17.232237875796603,
-    48.96562893083748
+    9.531354722129752,
+    46.40140149518497,
+    17.16051787871614,
+    49.01793111058077
   ],
   "properties": {
     "title": "Austria — 2022",
-    "description": "Field boundaries of the 2022 edition of this dataset, one GeoParquet file (`at-2022.parquet`, 2,600,002 fields) and its PMTiles. Partition `year=2022` of the collection's hive layout.",
+    "description": "Field boundaries of the 2022 edition of this dataset, one GeoParquet file (`at-2022.parquet`, 2,603,946 fields). Partition `year=2022` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2018-07-30T16:26:12Z",
-    "end_datetime": "2022-06-10T08:32:08Z",
+    "end_datetime": "2022-12-21T15:20:34Z",
     "year": 2022,
     "proj:code": "EPSG:31287",
     "table:columns": [
       {
-        "name": "collection",
+        "name": "id",
         "type": "string",
-        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "crop:name",
-        "type": "string",
-        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-      },
-      {
-        "name": "metrics:area",
-        "type": "float",
-        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "geometry",
@@ -76,19 +66,14 @@
         "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
-        "name": "hcat:name_en",
+        "name": "crop:name",
         "type": "string",
-        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
-        "name": "id",
-        "type": "string",
-        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "hcat:code",
-        "type": "uint32",
-        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "determination:datetime",
@@ -96,9 +81,19 @@
         "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
+        "name": "hcat:name_en",
+        "type": "string",
+        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
         "name": "hcat:name",
         "type": "string",
         "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:code",
+        "type": "uint32",
+        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
         "name": "bbox",
@@ -107,10 +102,10 @@
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 2600002,
+    "table:row_count": 2603946,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+g58c3ab4f9555",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "at",
@@ -123,8 +118,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 585536003,
-      "file:checksum": "122092c5e7c8f9e85df08738cb28ee068019800126fa9ffd90f80a08d2711d261be6",
+      "file:size": 586005165,
+      "file:checksum": "12208fb0271d38c388f88058cd0d71d07166a5e6fb8553780364ac7dca7223000334",
       "proj:code": "EPSG:31287"
     }
   },

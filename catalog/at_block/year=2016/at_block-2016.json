@@ -1,0 +1,138 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json"
+  ],
+  "id": "at_block-2016",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          9.531354722129752,
+          46.40480530125543
+        ],
+        [
+          17.16051790549572,
+          46.40480530125543
+        ],
+        [
+          17.16051790549572,
+          49.01793111058077
+        ],
+        [
+          9.531354722129752,
+          49.01793111058077
+        ],
+        [
+          9.531354722129752,
+          46.40480530125543
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    9.531354722129752,
+    46.40480530125543,
+    17.16051790549572,
+    49.01793111058077
+  ],
+  "properties": {
+    "title": "Austria (blocks) — 2016",
+    "description": "Field boundaries of the 2016 edition of this dataset, one GeoParquet file (`at_block-2016.parquet`, 1,115,742 fields). Partition `year=2016` of the collection's hive layout.",
+    "datetime": null,
+    "start_datetime": "2017-01-23T22:16:00Z",
+    "end_datetime": "2020-10-06T08:41:31Z",
+    "year": 2016,
+    "proj:code": null,
+    "table:columns": [
+      {
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "ref_art",
+        "type": "string",
+        "description": "Carried over from the source column `REF_ART`; the publisher documents no meaning for it."
+      },
+      {
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "inspire:id",
+        "type": "string",
+        "description": "INSPIRE-compliant ID, an absolute and fully resolvable URI. ([spec](https://github.com/fiboa/inspire-extension/blob/main/README.md))"
+      },
+      {
+        "name": "ref_art_bezeichnung",
+        "type": "string",
+        "description": "Carried over from the source column `REF_ART_BEZEICHNUNG`; the publisher documents no meaning for it."
+      },
+      {
+        "name": "referenz_kennung",
+        "type": "uint64",
+        "description": "Carried over from the source column `REFERENZ_KENNUNG`; the publisher documents no meaning for it."
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "bbox",
+        "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+        "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      }
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 1115742,
+    "processing:software": {
+      "fiboa-cli": "0.30.0+g58c3ab4f9555",
+      "vecorel-cli": "0.4.4"
+    }
+  },
+  "collection": "at_block",
+  "assets": {
+    "data": {
+      "href": "./at_block-2016.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Austria (blocks) 2016 (GeoParquet)",
+      "description": "GeoParquet file for the 2016 edition of Austria (blocks), partition `year=2016` of the collection. Converted with fiboa-cli into the fiboa schema.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 381859004,
+      "file:checksum": "1220abca14a9fa45fdbda1c69eeb26aa4128e40c62902aa094ec9d681242b48b781f",
+      "proj:code": null
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ]
+}

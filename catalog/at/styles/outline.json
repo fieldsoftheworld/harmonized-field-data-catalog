@@ -7,7 +7,7 @@
   "sources": {
     "data": {
       "type": "vector",
-      "url": "pmtiles://../year=2025/at-2025.pmtiles"
+      "url": "pmtiles://../year=2026/at-2026.pmtiles"
     }
   },
   "layers": [

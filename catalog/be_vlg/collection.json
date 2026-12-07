@@ -13,7 +13,7 @@
   ],
   "id": "be_vlg",
   "title": "Field boundaries for Flanders, Belgium",
-  "description": "Since 2020, the Department of Agriculture and Fisheries has been publishing a more extensive set of data related to agricultural use plots (from the 2008 campaign).\nFrom 2023, the downloadable dataset of agricultural use plots will also include the specialization given by the company (= company typology) and that is given to the plots of the company. Based on the typology, the companies are divided into 4 major specializations: arable farming, horticulture, livestock farming and mixed farms. The specialization of each company is calculated annually according to a European method and is based on the standard output of the various agricultural productions on the company. It is therefore an economic specialization and not a reflection of all agricultural production on the company.\n\nThis collection holds 19 editions (2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/be_vlg/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2026). Geometries are kept in the source CRS (EPSG:31370). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/be_vlg/AGENTS.md).\n\nThe 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Flanders, Belgium — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_be_vlg`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "Since 2020, the Department of Agriculture and Fisheries has been publishing a more extensive set of data related to agricultural use plots (from the 2008 campaign).\nFrom 2023, the downloadable dataset of agricultural use plots will also include the specialization given by the company (= company typology) and that is given to the plots of the company. Based on the typology, the companies are divided into 4 major specializations: arable farming, horticulture, livestock farming and mixed farms. The specialization of each company is calculated annually according to a European method and is based on the standard output of the various agricultural productions on the company. It is therefore an economic specialization and not a reflection of all agricultural production on the company.\n\nThis collection holds 19 editions (2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/be_vlg/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2026). Geometries are kept in the source CRS: EPSG:3035 in 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016 and 2017, EPSG:31370 in 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 and 2026. Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/be_vlg/AGENTS.md).\n\nThe 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Flanders, Belgium — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_be_vlg`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "Belgium",
@@ -59,7 +59,7 @@
           2.5310279130730597,
           50.67421014655563,
           5.932738352491098,
-          51.5049283624672
+          51.50505652976853
         ]
       ]
     },
@@ -67,7 +67,7 @@
       "interval": [
         [
           "2008-01-01T00:00:00Z",
-          "2026-12-31T23:59:59Z"
+          "2026-01-01T00:00:00Z"
         ]
       ]
     }
@@ -80,19 +80,14 @@
   },
   "table:columns": [
     {
-      "name": "crop:code",
-      "type": "string",
-      "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      "name": "geometry",
+      "type": "binary",
+      "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "hcat:name",
+      "name": "typology",
       "type": "string",
-      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-    },
-    {
-      "name": "block_id",
-      "type": "string",
-      "description": "Unique identification number for the field. (source column `REF_ID`, per the fiboa data survey)"
+      "description": "Business type (economic specialization) (source column `BT_OMSCH`, per the fiboa data survey)"
     },
     {
       "name": "metrics:area",
@@ -100,14 +95,29 @@
       "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "geometry",
-      "type": "binary",
-      "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      "name": "block_id",
+      "type": "string",
+      "description": "Unique identification number for the field. (source column `REF_ID`, per the fiboa data survey)"
+    },
+    {
+      "name": "crop:code",
+      "type": "string",
+      "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
       "name": "crop:name",
       "type": "string",
       "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name_en",
+      "type": "string",
+      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name",
+      "type": "string",
+      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
     },
     {
       "name": "hcat:code",
@@ -120,23 +130,13 @@
       "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "hcat:name_en",
-      "type": "string",
-      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-    },
-    {
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "typology",
-      "type": "string",
-      "description": "Business type (economic specialization) (source column `BT_OMSCH`, per the fiboa data survey)"
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 597088,
+  "table:row_count": 594647,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -165,12 +165,12 @@
       "roles": [
         "data"
       ],
-      "file:size": 99447811,
-      "file:checksum": "122034fe0b790de292a3e017560166a8af7d7f38afecefa9a25b586d14d63179ba51",
+      "file:size": 97974989,
+      "file:checksum": "1220681e4e4428560f5e60604a001af9d2bd4e8f49043f2c98c9891f32ac8832990d",
       "proj:code": "EPSG:31370",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.2.18"
+        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "vecorel-cli": "0.4.4"
       }
     },
     "style-hcat-crops": {
@@ -183,7 +183,7 @@
       ],
       "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 12 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
       "file:size": 2309,
-      "file:checksum": "1220a62051684115211e9db0e119dc23f00bf73fd9d9e612cd9a65aad264de2e6ae2"
+      "file:checksum": "1220dac186349c5dc9d748c8ca435ce55936415023a41dd387f4de088f7140a374b7"
     },
     "style-field-size": {
       "href": "./styles/field-size.json",
@@ -215,8 +215,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 70902489,
-      "file:checksum": "122021e371b8c15b5f7867344ef3aa296dc878ea636915a7ed89ce55232a73b60634"
+      "file:size": 67937766,
+      "file:checksum": "1220809b2e0c5f8b79e065052cf038ccdaad598fef2efdea4e3ca05eeb85123dfcf2"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -407,15 +407,15 @@
       "title": "Belgium, Flanders — 2026"
     }
   ],
-  "updated": "2026-09-17T23:31:26Z",
+  "updated": "2026-12-05T20:20:05Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "be_vlg": [
-      "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
     ]
   },

@@ -1,22 +1,22 @@
 # Agent guidance — Field boundaries for Austria
 
-Austria field boundaries in the [fiboa](https://github.com/fiboa/specification) schema, 11 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025). Every claim below is quoted from the source, the converter, or measured from the published files; each query was run before it was written down, and its output follows it as comments.
+Austria field boundaries in the [fiboa](https://github.com/fiboa/specification) schema, 12 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026). Every claim below is quoted from the source, the converter, or measured from the published files; each query was run before it was written down, and its output follows it as comments.
 
 ## Access
 
 - Latest edition, stable path: `https://data.source.coop/ftw/harmonized-field-data/at/latest/at.parquet`
-- One edition: `https://data.source.coop/ftw/harmonized-field-data/at/year=<year>/<file>.parquet`, e.g. `https://data.source.coop/ftw/harmonized-field-data/at/year=2025/at-2025.parquet`
+- One edition: `https://data.source.coop/ftw/harmonized-field-data/at/year=<year>/<file>.parquet`, e.g. `https://data.source.coop/ftw/harmonized-field-data/at/year=2026/at-2026.parquet`
 - All editions (hive partitioned): `s3://ftw/harmonized-field-data/at/year=*/*.parquet` — the S3 form of the same prefix through the Source Cooperative proxy, because `*` needs a listing that plain https does not provide. In DuckDB: `CREATE SECRET sc (TYPE s3, PROVIDER config, ENDPOINT 'data.source.coop', URL_STYLE 'path', REGION 'us-west-2');` then `read_parquet(glob, hive_partitioning = true)` adds the `year` column. No credentials are needed.
-- PMTiles for maps: `https://data.source.coop/ftw/harmonized-field-data/at/year=2025/at-2025.pmtiles`, layer `at`; MapLibre styles in `styles/`.
+- PMTiles for maps: `https://data.source.coop/ftw/harmonized-field-data/at/year=2026/at-2026.pmtiles`, layer `at`; MapLibre styles in `styles/`.
 
 ## Quirks that produce silently wrong answers
 
-- **CRS is EPSG:31287, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`.
+- **The CRS differs between editions, none of them WGS84:** EPSG:3035 in 2015, 2016 and 2017, a CRS without an authority code in 2018, 2019 and 2020, EPSG:31287 in 2021, 2022, 2023, 2024, 2025 and 2026. `ST_Area`/`ST_Distance` return units of each edition's CRS; transform each to one CRS with `ST_Transform(geometry, <source CRS>, <target CRS>, always_xy := true)` (without `always_xy`, DuckDB reads EPSG:4326 as lat/lon) before combining editions in one geometry operation, or use `metrics:area`.
 - **`metrics:area` is in square metres** (source column `SL_FLAECHE_BRUTTO_HA`, hectares × 10 000; where the source value is missing or 0 the converter computed it from the geometry, in EPSG:6933 when the CRS is not metric). Divide by 10 000 for hectares.
 - **`year` is the year the boundaries represent**: the declaration year or season of a register, the year a snapshot was taken, or (for a source covering several years) the year of each field's own `determination:datetime`. `determination:datetime`, where present, is the source's own date for a field.
 - **`id` is only guaranteed unique within one edition** (fiboa requires uniqueness per file; it is the source column `GEO_ID`). Whether an id persists across editions is not verified here; do not join editions on it without checking.
-- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`None`) have `NULL`. All 2,944,397 rows of the 2025 edition carry one.
-- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `AT`, `crop:code_list` = `https://fiboa.org/code/at/at.csv` (2025 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
+- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table have `NULL`. 1 of the 2,932,674 rows of the 2026 edition (0.00%) have none, so a query that filters or groups on crop silently leaves them out.
+- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `AT`, `crop:code_list` = `https://fiboa.org/code/at/at.csv` (2026 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
 - **Not every edition comes from the same source.** The 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_at`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.
 
 ## Tested queries
@@ -37,8 +37,8 @@ GROUP BY year ORDER BY year;
 -- 2019 | 2529896 | 3200107.0
 -- 2020 | 2614636 | 3197674.0
 -- 2021 | 2610511 | 3187824.0
--- 2022 | 2600002 | 3179671.0
--- ... 3 more rows
+-- 2022 | 2603946 | 3179044.0
+-- ... 4 more rows
 ```
 
 Largest crop groups in the latest edition (HCAT level 3 = first 6 digits):
@@ -50,11 +50,11 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/at/latest/
 WHERE "hcat:code" IS NOT NULL
 GROUP BY 1 ORDER BY hectares DESC LIMIT 5;
 -- hcat_group | most_common_name | fields | hectares
--- 330200 | pasture_meadow_grassland_grass | 1589917 | 1803709.0
--- 330101 | grain_maize_corn_popcorn | 395174 | 737117.0
--- 330109 | green_silo_maize | 114377 | 161991.0
--- 330111 | fallow_land_not_crop | 255130 | 90173.0
--- 330116 | soy_soybeans | 39923 | 85540.0
+-- 330200 | pasture_meadow_grassland_grass | 1588918 | 1802022.0
+-- 330101 | grain_maize_corn_popcorn | 389495 | 735556.0
+-- 330109 | green_silo_maize | 112384 | 161636.0
+-- 330111 | fallow_land_not_crop | 259787 | 91327.0
+-- 330116 | soy_soybeans | 37700 | 82859.0
 ```
 
 Fields within 500 m of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:

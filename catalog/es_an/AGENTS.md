@@ -1,21 +1,22 @@
 # Agent guidance — Spain Andalusia Crop fields
 
-Spain Andalusia field boundaries in the [fiboa](https://github.com/fiboa/specification) schema, 1 edition (2025). Every claim below is quoted from the source, the converter, or measured from the published files; each query was run before it was written down, and its output follows it as comments.
+Spain Andalusia field boundaries in the [fiboa](https://github.com/fiboa/specification) schema, 2 editions (2025, 2026). Every claim below is quoted from the source, the converter, or measured from the published files; each query was run before it was written down, and its output follows it as comments.
 
 ## Access
 
 - Latest edition, stable path: `https://data.source.coop/ftw/harmonized-field-data/es_an/latest/es_an.parquet`
-- One edition: `https://data.source.coop/ftw/harmonized-field-data/es_an/year=<year>/<file>.parquet`, e.g. `https://data.source.coop/ftw/harmonized-field-data/es_an/year=2025/es_an-2025.parquet`
+- One edition: `https://data.source.coop/ftw/harmonized-field-data/es_an/year=<year>/<file>.parquet`, e.g. `https://data.source.coop/ftw/harmonized-field-data/es_an/year=2026/es_an-2026.parquet`
 - All editions (hive partitioned): `s3://ftw/harmonized-field-data/es_an/year=*/*.parquet` — the S3 form of the same prefix through the Source Cooperative proxy, because `*` needs a listing that plain https does not provide. In DuckDB: `CREATE SECRET sc (TYPE s3, PROVIDER config, ENDPOINT 'data.source.coop', URL_STYLE 'path', REGION 'us-west-2');` then `read_parquet(glob, hive_partitioning = true)` adds the `year` column. No credentials are needed.
-- PMTiles for maps: `https://data.source.coop/ftw/harmonized-field-data/es_an/year=2025/es_an-2025.pmtiles`, layer `es_an`; MapLibre styles in `styles/`.
+- PMTiles for maps: `https://data.source.coop/ftw/harmonized-field-data/es_an/year=2026/es_an-2026.pmtiles`, layer `es_an`; MapLibre styles in `styles/`.
 
 ## Quirks that produce silently wrong answers
 
-- **CRS is EPSG:25830, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`.
+- **CRS is EPSG:25830, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform(geometry, <source CRS>, <target CRS>, always_xy := true)` (without `always_xy`, DuckDB reads EPSG:4326 as lat/lon) if you need lon/lat, or use `metrics:area`.
 - **`metrics:area` is in square metres** (source column `NU_AREA`; where the source value is missing or 0 the converter computed it from the geometry, in EPSG:6933 when the CRS is not metric). Divide by 10 000 for hectares.
-- **`year` is the edition, not the observation date.** It is the year of the source publication (the converter variant). `determination:datetime`, where present, is the source's own date for a field.
+- **`year` is the year the boundaries represent**: the declaration year or season of a register, the year a snapshot was taken, or (for a source covering several years) the year of each field's own `determination:datetime`. `determination:datetime`, where present, is the source's own date for a field.
 - **`id` is only guaranteed unique within one edition** (fiboa requires uniqueness per file; it is the source column `ID_RECINTO`). Whether an id persists across editions is not verified here; do not join editions on it without checking.
-- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `ES`, `crop:code_list` = `https://fiboa.org/code/es/sigpac/land_use.csv`, `admin:subdivision_code` = `AN`, `determination:datetime` = `2025-01-01T00:00:00Z` (2025 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
+- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table have `NULL`. All 4,472,568 rows of the 2026 edition carry one.
+- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `ES`, `admin:subdivision_code` = `AN`, `determination:datetime` = `2026-01-01T00:00:00Z`, `crop:code_list` = `https://fiboa.org/code/es/sigpac/land_use.csv` (2026 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
 
 ## Tested queries
 
@@ -28,23 +29,40 @@ SELECT year, count(*) AS fields, round(sum("metrics:area") / 1e4) AS hectares
 FROM read_parquet('s3://ftw/harmonized-field-data/es_an/year=*/*.parquet', hive_partitioning = true)
 GROUP BY year ORDER BY year;
 -- year | fields | hectares
--- 2025 | 4415113 | 6773412.0
+-- 2025 | 4414497 | 6770885.0
+-- 2026 | 4472568 | 6777089.0
 ```
 
-Fields around a point, transforming the point into the data's CRS instead of the data into WGS84:
+Largest crop groups in the latest edition (HCAT level 3 = first 6 digits):
+
+```sql
+SELECT substr(CAST("hcat:code" AS VARCHAR), 1, 6) AS hcat_group, mode("hcat:name") AS most_common_name,
+       count(*) AS fields, round(sum("metrics:area") / 1e4) AS hectares
+FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/es_an/latest/es_an.parquet')
+WHERE "hcat:code" IS NOT NULL
+GROUP BY 1 ORDER BY hectares DESC LIMIT 5;
+-- hcat_group | most_common_name | fields | hectares
+-- 330200 | pasture_meadow_grassland_grass | 1281230 | 3010242.0
+-- 330305 | olive_plantations | 1500461 | 1699821.0
+-- 330100 | arable_crops | 843809 | 1565129.0
+-- 330303 | nuts | 205829 | 231632.0
+-- 330301 | orchards_fruits | 501797 | 153592.0
+```
+
+Fields within 500 m of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 SELECT id, round("metrics:area") AS m2
 FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/es_an/latest/es_an.parquet')
-WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(37.3484, -4.5976), 'EPSG:4326', 'EPSG:25830'), 500))
+WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(-4.5752, 37.3709), 'EPSG:4326', 'EPSG:25830', always_xy := true), 500))
 LIMIT 5;
 -- id | m2
--- 1472443362 | 13434.0
--- 1472449128 | 105983.0
--- 1472443360 | 1729.0
--- 1472449146 | 143496.0
--- 1472443372 | 72884.0
+-- 1472450039 | 28432.0
+-- 1472450153 | 110927.0
+-- 1595095222 | 81380.0
+-- 1472450152 | 1098.0
+-- 1739958572 | 259.0
 ```
 
 ## Related collections

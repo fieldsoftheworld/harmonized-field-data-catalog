@@ -7,7 +7,7 @@
   "sources": {
     "data": {
       "type": "vector",
-      "url": "pmtiles://../year=2024/fr-2024.pmtiles"
+      "url": "pmtiles://../year=2025/fr-2025.pmtiles"
     }
   },
   "layers": [
@@ -41,10 +41,10 @@
             "Sunflower",
             3301110000,
             "Fallow land not crop",
-            3303060000,
-            "Vineyards wine vine rebland grapes",
             3301010402,
             "Spring barley",
+            3303060000,
+            "Vineyards wine vine rebland grapes",
             3301090301,
             "Alfalfa lucerne",
             3301290700,
@@ -67,9 +67,9 @@
           "#cc32cb",
           "Fallow land not crop",
           "#e31a1c",
-          "Vineyards wine vine rebland grapes",
-          "#fdbf6f",
           "Spring barley",
+          "#fdbf6f",
+          "Vineyards wine vine rebland grapes",
           "#ff7f00",
           "Alfalfa lucerne",
           "#6a3d9a",

@@ -22,11 +22,11 @@
         ],
         [
           9.55961872699482,
-          51.07510062402309
+          51.07510062402308
         ],
         [
           -4.91118627200579,
-          51.07510062402309
+          51.07510062402308
         ],
         [
           -4.91118627200579,
@@ -39,11 +39,11 @@
     -4.91118627200579,
     41.36604206605838,
     9.55961872699482,
-    51.07510062402309
+    51.07510062402308
   ],
   "properties": {
     "title": "France — 2017",
-    "description": "Field boundaries of the 2017 edition of this dataset, one GeoParquet file (`fr-2017.parquet`, 9,389,434 fields) and its PMTiles. Partition `year=2017` of the collection's hive layout.",
+    "description": "Field boundaries of the 2017 edition of this dataset, one GeoParquet file (`fr-2017.parquet`, 9,389,434 fields). Partition `year=2017` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2017-01-01T00:00:00Z",
     "end_datetime": "2017-01-01T00:00:00Z",
@@ -119,13 +119,13 @@
       "href": "./fr-2017.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "France 2017 (GeoParquet)",
+      "description": "GeoParquet file for the 2017 edition of France, partition `year=2017` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
       "file:size": 2335747660,
       "file:checksum": "12208a9cfb604652da32700e127af19fa6447130af65174b179d5139aba9e55c4986",
-      "proj:code": "IGNF:LAMB93",
-      "description": "GeoParquet file for the 2017 edition of France, partition `year=2017` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "proj:code": "IGNF:LAMB93"
     }
   },
   "links": [

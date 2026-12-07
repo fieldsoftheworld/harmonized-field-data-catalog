@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Austria — 2024",
-    "description": "Field boundaries of the 2024 edition of this dataset, one GeoParquet file (`at-2024.parquet`, 2,956,449 fields) and its PMTiles. Partition `year=2024` of the collection's hive layout.",
+    "description": "Field boundaries of the 2024 edition of this dataset, one GeoParquet file (`at-2024.parquet`, 2,956,449 fields). Partition `year=2024` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2022-09-30T13:46:14Z",
     "end_datetime": "2024-12-31T18:31:30Z",

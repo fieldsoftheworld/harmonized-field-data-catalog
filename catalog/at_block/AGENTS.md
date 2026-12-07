@@ -1,21 +1,21 @@
 # Agent guidance — Field blocks for Austria
 
-Austria (blocks) field boundaries in the [fiboa](https://github.com/fiboa/specification) schema, 1 edition (2021). Every claim below is quoted from the source, the converter, or measured from the published files; each query was run before it was written down, and its output follows it as comments.
+Austria (blocks) field boundaries in the [fiboa](https://github.com/fiboa/specification) schema, 12 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026). Every claim below is quoted from the source, the converter, or measured from the published files; each query was run before it was written down, and its output follows it as comments.
 
 ## Access
 
 - Latest edition, stable path: `https://data.source.coop/ftw/harmonized-field-data/at_block/latest/at_block.parquet`
-- One edition: `https://data.source.coop/ftw/harmonized-field-data/at_block/year=<year>/<file>.parquet`, e.g. `https://data.source.coop/ftw/harmonized-field-data/at_block/year=2021/at_block-2021.parquet`
+- One edition: `https://data.source.coop/ftw/harmonized-field-data/at_block/year=<year>/<file>.parquet`, e.g. `https://data.source.coop/ftw/harmonized-field-data/at_block/year=2026/at_block-2026.parquet`
 - All editions (hive partitioned): `s3://ftw/harmonized-field-data/at_block/year=*/*.parquet` — the S3 form of the same prefix through the Source Cooperative proxy, because `*` needs a listing that plain https does not provide. In DuckDB: `CREATE SECRET sc (TYPE s3, PROVIDER config, ENDPOINT 'data.source.coop', URL_STYLE 'path', REGION 'us-west-2');` then `read_parquet(glob, hive_partitioning = true)` adds the `year` column. No credentials are needed.
-- PMTiles for maps: `https://data.source.coop/ftw/harmonized-field-data/at_block/year=2021/at_block-2021.pmtiles`, layer `at_block`; MapLibre styles in `styles/`.
+- PMTiles for maps: `https://data.source.coop/ftw/harmonized-field-data/at_block/year=2026/at_block-2026.pmtiles`, layer `at_block`; MapLibre styles in `styles/`.
 
 ## Quirks that produce silently wrong answers
 
-- **CRS is EPSG:31287, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`.
+- **The CRS differs between editions, none of them WGS84:** EPSG:31287 in 2015, 2021, 2022, 2023, 2024, 2025 and 2026, a CRS without an authority code in 2016, 2017, 2018, 2019 and 2020. `ST_Area`/`ST_Distance` return units of each edition's CRS; transform each to one CRS with `ST_Transform(geometry, <source CRS>, <target CRS>, always_xy := true)` (without `always_xy`, DuckDB reads EPSG:4326 as lat/lon) before combining editions in one geometry operation, or use `metrics:area`.
 - **`metrics:area` is in square metres** (source column `BRUTTOFLAECHE_HA`, hectares × 10 000; where the source value is missing or 0 the converter computed it from the geometry, in EPSG:6933 when the CRS is not metric). Divide by 10 000 for hectares.
 - **`year` is the year the boundaries represent**: the declaration year or season of a register, the year a snapshot was taken, or (for a source covering several years) the year of each field's own `determination:datetime`. `determination:datetime`, where present, is the source's own date for a field.
 - **`id` is only guaranteed unique within one edition** (fiboa requires uniqueness per file; it is the source column `RFL_ID`). Whether an id persists across editions is not verified here; do not join editions on it without checking.
-- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `fart_id` = `1696.0`, `admin:country_code` = `AT` (2021 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
+- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `fart_id` = `1892.0`, `admin:country_code` = `AT` (2026 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
 
 ## Tested queries
 
@@ -28,7 +28,15 @@ SELECT year, count(*) AS fields, round(sum("metrics:area") / 1e4) AS hectares
 FROM read_parquet('s3://ftw/harmonized-field-data/at_block/year=*/*.parquet', hive_partitioning = true)
 GROUP BY year ORDER BY year;
 -- year | fields | hectares
+-- 2015 | 1086995 | 3296392.0
+-- 2016 | 1115742 | 3303061.0
+-- 2017 | 1339500 | 3298589.0
+-- 2018 | 1431671 | 3297853.0
+-- 2019 | 1260787 | 3297234.0
+-- 2020 | 1283369 | 3294721.0
 -- 2021 | 1299745 | 3293891.0
+-- 2022 | 1313440 | 3293347.0
+-- ... 4 more rows
 ```
 
 Fields within 500 m of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:
@@ -37,14 +45,14 @@ Fields within 500 m of a point given in lon/lat, transforming the point into the
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 SELECT id, round("metrics:area") AS m2
 FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/at_block/latest/at_block.parquet')
-WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(13.3458, 47.7093), 'EPSG:4326', 'EPSG:31287', always_xy := true), 500))
+WHERE ST_Intersects(geometry, ST_Buffer(ST_Transform(ST_Point(13.3452, 47.7088), 'EPSG:4326', 'EPSG:31287', always_xy := true), 500))
 LIMIT 5;
 -- id | m2
--- 107451651.0 | 215051.0
--- 108095974.0 | 23451.0
--- 107450171.0 | 4577.0
--- 107450172.0 | 561.0
--- 107612287.0 | 725.0
+-- 148291164.0 | 57545.0
+-- 151850992.0 | 4567.0
+-- 150645742.0 | 556.0
+-- 151890358.0 | 1226.0
+-- 151307602.0 | 804.0
 ```
 
 ## Related collections

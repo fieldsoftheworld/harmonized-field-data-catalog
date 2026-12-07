@@ -13,7 +13,7 @@
   ],
   "id": "es_cl",
   "title": "Spain Castile and León Crop fields",
-  "description": "Official SIGPAC land plans for the years 2019 to 2025.\n\nSource: SIGPAC (FEGA) database. The Land Consolidation Replacement Farms are included,\nnot updated in the SIGPAC published in the Viewer.\nData manager: Ministry of Agriculture, Fisheries and Food.\nData provided by: Department of Agriculture, Livestock and Rural Development. Regional Government of Castile and Leon.\nFree use of the data is permitted, but commercial exploitation is prohibited.\n\nThis collection holds 1 edition (2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/es_cl/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS (EPSG:4258). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/es_cl/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "Official SIGPAC land plans for the years 2019 to 2026.\n\nSource: SIGPAC (FEGA) database. The Land Consolidation Replacement Farms are included,\nnot updated in the SIGPAC published in the Viewer.\nData manager: Ministry of Agriculture, Fisheries and Food.\nData provided by: Department of Agriculture, Livestock and Rural Development. Regional Government of Castile and Leon.\nFree use of the data is permitted, but commercial exploitation is prohibited.\n\nThis collection holds 2 editions (2025, 2026), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/es_cl/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2026). Geometries are kept in the source CRS (EPSG:4258). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/es_cl/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "Castilla y León",
@@ -58,7 +58,7 @@
       "interval": [
         [
           "2025-01-01T00:00:00Z",
-          "2025-12-31T23:59:59Z"
+          "2026-01-01T00:00:00Z"
         ]
       ]
     }
@@ -70,9 +70,9 @@
   },
   "table:columns": [
     {
-      "name": "crop:name_en",
+      "name": "id",
       "type": "string",
-      "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
       "name": "geometry",
@@ -80,24 +80,9 @@
       "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "hcat:name_en",
-      "type": "string",
-      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-    },
-    {
       "name": "crop:code",
       "type": "string",
       "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-    },
-    {
-      "name": "id",
-      "type": "string",
-      "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "hcat:code",
-      "type": "uint32",
-      "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
     },
     {
       "name": "crop:name",
@@ -105,9 +90,29 @@
       "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
+      "name": "crop:name_en",
+      "type": "string",
+      "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name_en",
+      "type": "string",
+      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
       "name": "hcat:name",
       "type": "string",
       "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:code",
+      "type": "uint32",
+      "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "metrics:area",
+      "type": "float",
+      "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
       "name": "bbox",
@@ -116,7 +121,7 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 9109125,
+  "table:row_count": 9109121,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -126,7 +131,7 @@
       "description": "The year the boundaries represent (the season, declaration or snapshot year). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
     }
   ],
-  "partition:file_count": 1,
+  "partition:file_count": 2,
   "partition:glob": "s3://ftw/harmonized-field-data/es_cl/year=*/*.parquet",
   "storage:schemes": {
     "source-coop": {
@@ -140,17 +145,17 @@
     "data": {
       "href": "./latest/es_cl.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "Spain Castilla y León — latest edition (2025) (GeoParquet)",
-      "description": "Byte-identical copy of `year=2025/es_cl-2025.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
+      "title": "Spain Castilla y León — latest edition (2026) (GeoParquet)",
+      "description": "Byte-identical copy of `year=2026/es_cl-2026.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
       "roles": [
         "data"
       ],
-      "file:size": 2655465180,
-      "file:checksum": "122002a455761455faf72ee06111cf1b25aea9a14d69938d87c5d2b3f61a5e35fbff",
+      "file:size": 2705541212,
+      "file:checksum": "122097ab9fd964685b3b6fd990ae88ee4cd7ce2318effba4387ec5d702cf561c38f2",
       "proj:code": "EPSG:4258",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.4.1"
+        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "vecorel-cli": "0.4.4"
       }
     },
     "style-hcat-crops": {
@@ -163,7 +168,18 @@
       ],
       "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 9 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
       "file:size": 2107,
-      "file:checksum": "12203b90f1ee53f3078ec6449b8ddd3a96edc98726b6ca683c575ec3de3eb184b90b"
+      "file:checksum": "122076eea8fe5ccdc351009a571d4b473ec20a307ab769330d9d9e8019aa268cab4b"
+    },
+    "style-field-size": {
+      "href": "./styles/field-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Field size (ha)",
+      "roles": [
+        "style"
+      ],
+      "description": "Fields shaded light to dark by area in hectares (metrics:area / 10 000). Stops at 0.1, 0.25, 0.5 ha, the nice values nearest this dataset's 20th/40th/60th/80th percentiles so each class holds a similar share of fields.",
+      "file:size": 1205,
+      "file:checksum": "1220fefe18e431021395eba95b9b0627678f118bc3c1e108c6cf9e863d278ae93295"
     },
     "style-outline": {
       "href": "./styles/outline.json",
@@ -174,18 +190,18 @@
       ],
       "description": "Every field in one colour with a thin outline; for reading the boundaries themselves.",
       "file:size": 751,
-      "file:checksum": "122049009055f940b9398e30ca552dab58d6e43d3aca7fbb1acb9130d98b59f201aa"
+      "file:checksum": "12208d421455f712db5772b99b2a6326cbc0525d8416b5c33327a1b916e356fb5743"
     },
     "visual": {
-      "href": "./year=2025/es_cl-2025.pmtiles",
+      "href": "./year=2026/es_cl-2026.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Spain Castilla y León — latest edition (2025) (PMTiles)",
-      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
+      "title": "Spain Castilla y León — latest edition (2026) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2026 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 1135303322,
-      "file:checksum": "1220d5782182342b5d6f56995be2d78febfddcb39b22ac4b350ae2872066ce5e5430"
+      "file:size": 1340141516,
+      "file:checksum": "1220f45f3e3d4f7b00f70544a24d077b3d4894a6b0689b6ca65e538a6aef2c6849ed"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -236,7 +252,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "./year=2025/es_cl-2025.pmtiles",
+      "href": "./year=2026/es_cl-2026.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Web map tiles",
       "pmtiles:layers": [
@@ -266,18 +282,24 @@
       "href": "./year=2025/es_cl-2025.json",
       "type": "application/geo+json",
       "title": "Spain Castilla y León — 2025"
+    },
+    {
+      "rel": "item",
+      "href": "./year=2026/es_cl-2026.json",
+      "type": "application/geo+json",
+      "title": "Spain Castilla y León — 2026"
     }
   ],
-  "updated": "2026-09-19T16:47:21Z",
+  "updated": "2026-12-06T00:50:47Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "es_cl": [
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
-      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml"
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
+      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml"
     ]
   }
 }

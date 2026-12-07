@@ -13,7 +13,7 @@
   ],
   "id": "es_vc",
   "title": "Spain Valencia Crop Fields",
-  "description": "Graphic layer of the plots and enclosures with defined agricultural uses that accompany the information of the\nGeographic Information System (SIGPAC) in the Valencian Community valid for the SIGPAC 2024 campaign\n(data dated 15-01-2024).\n\nThis collection holds 1 edition (2024), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/es_vc/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2024). Geometries are kept in the source CRS (EPSG:25830). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/es_vc/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "Graphic layer of the plots and enclosures with defined agricultural uses that accompany the information of the\nGeographic Information System (SIGPAC) in the Valencian Community, one edition per SIGPAC campaign\n(data dated mid-January of the campaign year).\n\nThis collection holds 2 editions (2024, 2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/es_vc/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS (EPSG:25830). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/es_vc/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "Spain",
@@ -57,7 +57,7 @@
       "interval": [
         [
           "2024-01-01T00:00:00Z",
-          "2024-01-01T00:00:00Z"
+          "2025-01-01T00:00:00Z"
         ]
       ]
     }
@@ -69,6 +69,26 @@
   },
   "table:columns": [
     {
+      "name": "id",
+      "type": "string",
+      "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "admin_province_code",
+      "type": "string",
+      "description": "Province ID (source column `PROVINCIA`, per the fiboa data survey)"
+    },
+    {
+      "name": "admin_municipality_code",
+      "type": "string",
+      "description": "Municipality ID (source column `MUNICIPIO`, per the fiboa data survey)"
+    },
+    {
       "name": "metrics:area",
       "type": "float",
       "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
@@ -79,9 +99,9 @@
       "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
-      "name": "geometry",
-      "type": "binary",
-      "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      "name": "crop:name",
+      "type": "string",
+      "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
       "name": "crop:name_en",
@@ -89,34 +109,14 @@
       "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
-      "name": "id",
-      "type": "string",
-      "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "admin_municipality_code",
-      "type": "string",
-      "description": "Municipality ID (source column `MUNICIPIO`, per the fiboa data survey)"
-    },
-    {
-      "name": "hcat:name",
-      "type": "string",
-      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-    },
-    {
       "name": "hcat:name_en",
       "type": "string",
       "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
     },
     {
-      "name": "crop:name",
+      "name": "hcat:name",
       "type": "string",
-      "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-    },
-    {
-      "name": "admin_province_code",
-      "type": "string",
-      "description": "Province ID (source column `PROVINCIA`, per the fiboa data survey)"
+      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
     },
     {
       "name": "hcat:code",
@@ -130,7 +130,7 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 2319893,
+  "table:row_count": 2319211,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -140,7 +140,7 @@
       "description": "The year the boundaries represent (the season, declaration or snapshot year). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
     }
   ],
-  "partition:file_count": 1,
+  "partition:file_count": 2,
   "partition:glob": "s3://ftw/harmonized-field-data/es_vc/year=*/*.parquet",
   "storage:schemes": {
     "source-coop": {
@@ -154,17 +154,17 @@
     "data": {
       "href": "./latest/es_vc.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "Spain Valencia — latest edition (2024) (GeoParquet)",
-      "description": "Byte-identical copy of `year=2024/es_vc-2024.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
+      "title": "Spain Valencia — latest edition (2025) (GeoParquet)",
+      "description": "Byte-identical copy of `year=2025/es_vc-2025.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
       "roles": [
         "data"
       ],
-      "file:size": 1031454550,
-      "file:checksum": "122073bd4778ca6785d5a99701fd37eb60c5c9240daf7c7e24c1047e3f24c92812bf",
+      "file:size": 1034233795,
+      "file:checksum": "1220d0e718a6446c254c46ba4bf4947c5230c6c84614e58c4e4e8f515540e2dcf538",
       "proj:code": "EPSG:25830",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.2.18"
+        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "vecorel-cli": "0.4.4"
       }
     },
     "style-hcat-crops": {
@@ -175,9 +175,9 @@
         "style",
         "default"
       ],
-      "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 8 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
-      "file:size": 1958,
-      "file:checksum": "1220a7edfa5c995b67b80f9273fc6613336e4c58218e897aaada3886d291d6b11164"
+      "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 9 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
+      "file:size": 2099,
+      "file:checksum": "1220a61e7e421a670c0dc46e198abb487ef96f7583ef8381f7670e7fe7eba9bfe568"
     },
     "style-field-size": {
       "href": "./styles/field-size.json",
@@ -188,7 +188,7 @@
       ],
       "description": "Fields shaded light to dark by area in hectares (metrics:area / 10 000). Stops at 0.1, 0.25, 0.5 ha, the nice values nearest this dataset's 20th/40th/60th/80th percentiles so each class holds a similar share of fields.",
       "file:size": 1197,
-      "file:checksum": "1220e0932ca92c82bfc7d801f1735f902a6e5addd2f96a45352a151667d6bf835c2d"
+      "file:checksum": "12208b1899b6b07187e05e6bb10176c1e3945379d2af5c451c844061c13bcdd0c632"
     },
     "style-outline": {
       "href": "./styles/outline.json",
@@ -199,18 +199,18 @@
       ],
       "description": "Every field in one colour with a thin outline; for reading the boundaries themselves.",
       "file:size": 743,
-      "file:checksum": "1220ad36a75d8e1a0b586659bfa33f17a737e76c377bf0e12d6040faa2417c3c1791"
+      "file:checksum": "1220beb068e22ead2e3a3b5969caf4f0abe596e7f6a69fa08f83bba99c025136280b"
     },
     "visual": {
-      "href": "./year=2024/es_vc-2024.pmtiles",
+      "href": "./year=2025/es_vc-2025.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Spain Valencia — latest edition (2024) (PMTiles)",
-      "description": "PMTiles vector tiles of the 2024 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
+      "title": "Spain Valencia — latest edition (2025) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 391282754,
-      "file:checksum": "1220c08ac1bc5063acff2be5e2e9aa7134a4855dd4729adbf43cbe1ae154c6cc7d2e"
+      "file:size": 389971392,
+      "file:checksum": "12200cf56d32a6c87ef6988da648e75827423ba3843f9b2173528576d3c3cd1ae1d3"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -255,7 +255,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "./year=2024/es_vc-2024.pmtiles",
+      "href": "./year=2025/es_vc-2025.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Web map tiles",
       "pmtiles:layers": [
@@ -285,18 +285,24 @@
       "href": "./year=2024/es_vc-2024.json",
       "type": "application/geo+json",
       "title": "Spain Valencia — 2024"
+    },
+    {
+      "rel": "item",
+      "href": "./year=2025/es_vc-2025.json",
+      "type": "application/geo+json",
+      "title": "Spain Valencia — 2025"
     }
   ],
-  "updated": "2026-09-18T17:55:27Z",
+  "updated": "2026-12-05T23:50:21Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "es_vc": [
-      "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml"
+      "https://fiboa.org/specification/v0.3.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml"
     ]
   },
   "attribution": "© Institut Cartogràfic Valencià, Generalitat"

@@ -14,36 +14,36 @@
       [
         [
           -4.911186641498378,
-          41.366042066058384
+          41.366042066058355
         ],
         [
-          9.55961872699482,
-          41.366042066058384
+          9.559618726994819,
+          41.366042066058355
         ],
         [
-          9.55961872699482,
-          51.075100624023094
-        ],
-        [
-          -4.911186641498378,
-          51.075100624023094
+          9.559618726994819,
+          51.07510062402307
         ],
         [
           -4.911186641498378,
-          41.366042066058384
+          51.07510062402307
+        ],
+        [
+          -4.911186641498378,
+          41.366042066058355
         ]
       ]
     ]
   },
   "bbox": [
     -4.911186641498378,
-    41.366042066058384,
-    9.55961872699482,
-    51.075100624023094
+    41.366042066058355,
+    9.559618726994819,
+    51.07510062402307
   ],
   "properties": {
     "title": "France — 2019",
-    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`fr-2019.parquet`, 9,599,079 fields) and its PMTiles. Partition `year=2019` of the collection's hive layout.",
+    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`fr-2019.parquet`, 9,599,079 fields). Partition `year=2019` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2019-01-01T00:00:00Z",
     "end_datetime": "2019-01-01T00:00:00Z",
@@ -119,13 +119,13 @@
       "href": "./fr-2019.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "France 2019 (GeoParquet)",
+      "description": "GeoParquet file for the 2019 edition of France, partition `year=2019` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
       "file:size": 2461695842,
       "file:checksum": "1220748c6cc5358c7f5dddd54b971cf229c50f5b9e111b005499add27f39092c9811",
-      "proj:code": "EPSG:2154",
-      "description": "GeoParquet file for the 2019 edition of France, partition `year=2019` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "proj:code": "EPSG:2154"
     }
   },
   "links": [

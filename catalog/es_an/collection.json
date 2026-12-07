@@ -13,7 +13,7 @@
   ],
   "id": "es_an",
   "title": "Spain Andalusia Crop fields",
-  "description": "SIGPAC is the Geographic Information System for the Identification of Agricultural Plots ,\ncreated through collaboration between the Spanish Agricultural Guarantee Fund (FEGA) and\nthe different Autonomous Communities, within the scope of their territories, as an element\nof the Integrated Management and Control System of the direct aid regimes. It has the character\nof a public register of administrative profile, and contains updated information on the\nplots that may benefit from community aid related to the surface area, providing graphic\nsupport for these and their subdivisions (ENCLOSURES) with defined agricultural uses or\ndevelopments.\n\nThis collection holds 1 edition (2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/es_an/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS (EPSG:25830). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/es_an/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "SIGPAC is the Geographic Information System for the Identification of Agricultural Plots ,\ncreated through collaboration between the Spanish Agricultural Guarantee Fund (FEGA) and\nthe different Autonomous Communities, within the scope of their territories, as an element\nof the Integrated Management and Control System of the direct aid regimes. It has the character\nof a public register of administrative profile, and contains updated information on the\nplots that may benefit from community aid related to the surface area, providing graphic\nsupport for these and their subdivisions (ENCLOSURES) with defined agricultural uses or\ndevelopments.\n\nThis collection holds 2 editions (2025, 2026), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/es_an/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2026). Geometries are kept in the source CRS (EPSG:25830). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/es_an/AGENTS.md).\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "Andalusia",
@@ -47,10 +47,10 @@
     "spatial": {
       "bbox": [
         [
-          -7.590391168925642,
-          35.958339356002035,
-          -1.6047633260974639,
-          38.73847669833676
+          -7.521717409816441,
+          36.01208694313954,
+          -1.6304050722579957,
+          38.728887790114584
         ]
       ]
     },
@@ -58,7 +58,7 @@
       "interval": [
         [
           "2025-01-01T00:00:00Z",
-          "2025-01-01T00:00:00Z"
+          "2026-01-01T00:00:00Z"
         ]
       ]
     }
@@ -70,24 +70,24 @@
   },
   "table:columns": [
     {
-      "name": "collection",
-      "type": "large_string",
-      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
       "name": "geometry",
-      "type": "large_binary",
+      "type": "binary",
       "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "crop:name",
-      "type": "large_string",
-      "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      "name": "id",
+      "type": "string",
+      "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
       "name": "admin_province_code",
-      "type": "large_string",
+      "type": "string",
       "description": "Province code (source column `CD_PROV`, per the fiboa data survey)"
+    },
+    {
+      "name": "admin_municipality_code",
+      "type": "string",
+      "description": "Municipality code (source column `CD_MUN`, per the fiboa data survey)"
     },
     {
       "name": "metrics:area",
@@ -96,23 +96,33 @@
     },
     {
       "name": "crop:code",
-      "type": "large_string",
+      "type": "string",
       "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
-      "name": "id",
-      "type": "large_string",
-      "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "admin_municipality_code",
-      "type": "large_string",
-      "description": "Municipality code (source column `CD_MUN`, per the fiboa data survey)"
+      "name": "crop:name",
+      "type": "string",
+      "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
       "name": "crop:name_en",
-      "type": "large_string",
+      "type": "string",
       "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name_en",
+      "type": "string",
+      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name",
+      "type": "string",
+      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:code",
+      "type": "uint32",
+      "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
     },
     {
       "name": "bbox",
@@ -121,46 +131,65 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 4415113,
+  "table:row_count": 4472568,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
     {
       "name": "year",
       "type": "int32",
-      "description": "Edition year of the source dataset (the converter variant). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
+      "description": "The year the boundaries represent (the season, declaration or snapshot year). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
     }
   ],
-  "partition:file_count": 1,
+  "partition:file_count": 2,
   "partition:glob": "s3://ftw/harmonized-field-data/es_an/year=*/*.parquet",
+  "storage:schemes": {
+    "source-coop": {
+      "type": "custom-s3",
+      "platform": "https://data.source.coop",
+      "region": "us-west-2",
+      "bucket": "ftw"
+    }
+  },
   "assets": {
     "data": {
       "href": "./latest/es_an.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "Spain Andalusia — latest edition (2025) (GeoParquet)",
-      "description": "Byte-identical copy of `year=2025/es_an-2025.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
+      "title": "Spain Andalusia — latest edition (2026) (GeoParquet)",
+      "description": "Byte-identical copy of `year=2026/es_an-2026.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
       "roles": [
         "data"
       ],
-      "file:size": 1908404500,
-      "file:checksum": "122036e487b0bdfbf96b6d447043cc1358a65b9cc92d3ab6037d9be80e4351e62be2",
+      "file:size": 1770454720,
+      "file:checksum": "122053665f2364fbc05705053d47c2803c3486d6e9fce734f41481320a2e9a0682d5",
       "proj:code": "EPSG:25830",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.2.15"
+        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "vecorel-cli": "0.4.4"
       }
+    },
+    "style-hcat-crops": {
+      "href": "./styles/hcat-crops.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Crops (HCAT)",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 9 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
+      "file:size": 2100,
+      "file:checksum": "1220b958e48acfa1090faffc09a905823d37cb684d4993e1b7e2b39c62506c3576d3"
     },
     "style-field-size": {
       "href": "./styles/field-size.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Field size (ha)",
       "roles": [
-        "style",
-        "default"
+        "style"
       ],
       "description": "Fields shaded light to dark by area in hectares (metrics:area / 10 000). Stops at 0.1, 0.5, 1 ha, the nice values nearest this dataset's 20th/40th/60th/80th percentiles so each class holds a similar share of fields.",
       "file:size": 1192,
-      "file:checksum": "122000e7c52f2020f49d2bc32eb42e4ab406053e7a57cc9374d015dae493ff5ee1c0"
+      "file:checksum": "1220a01ca6fb471442c9b199b72c3d5b4278651df86069ab344be02243f2157be402"
     },
     "style-outline": {
       "href": "./styles/outline.json",
@@ -171,29 +200,29 @@
       ],
       "description": "Every field in one colour with a thin outline; for reading the boundaries themselves.",
       "file:size": 744,
-      "file:checksum": "12200fe7339fde98e0ae6b37595211713f2e79f8fd364e65ffe451e10198d8eb3e8b"
+      "file:checksum": "1220eaf914209fcb28f44bacf1fac6d8bff8f63301d63c6f9e688418207a82ca5eb3"
     },
     "visual": {
-      "href": "./year=2025/es_an-2025.pmtiles",
+      "href": "./year=2026/es_an-2026.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Spain Andalusia — latest edition (2025) (PMTiles)",
+      "title": "Spain Andalusia — latest edition (2026) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2026 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 540826771,
-      "file:checksum": "1220a5b027747daa3fbd3500d516567f98daea1fed593aef5b3f236ef0413ad8f4ef",
-      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`."
+      "file:size": 545873434,
+      "file:checksum": "12201ea876c3a64342953f38f1e1f2b20ba66f210d54df061d6226c4ebd2c730704c"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
       "type": "image/jpeg",
       "title": "Preview of the default style over a light basemap. © OpenStreetMap contributors © CARTO.",
+      "description": "Static JPEG image rendered from the collection's default style over a light OpenStreetMap/CARTO basemap.",
       "roles": [
         "thumbnail"
       ],
       "file:size": 295667,
-      "file:checksum": "12200f9cb97f8f4289cefed5f3f05f058db7efdb7d180e24fcea5f42a429c81a328f",
-      "description": "Static JPEG image rendered from the collection's default style over a light OpenStreetMap/CARTO basemap."
+      "file:checksum": "12200f9cb97f8f4289cefed5f3f05f058db7efdb7d180e24fcea5f42a429c81a328f"
     }
   },
   "links": [
@@ -233,7 +262,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "./year=2025/es_an-2025.pmtiles",
+      "href": "./year=2026/es_an-2026.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Web map tiles",
       "pmtiles:layers": [
@@ -263,26 +292,25 @@
       "href": "./year=2025/es_an-2025.json",
       "type": "application/geo+json",
       "title": "Spain Andalusia — 2025"
+    },
+    {
+      "rel": "item",
+      "href": "./year=2026/es_an-2026.json",
+      "type": "application/geo+json",
+      "title": "Spain Andalusia — 2026"
     }
   ],
-  "updated": "2026-08-28T18:56:53Z",
+  "updated": "2026-12-05T17:10:29Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "es_an": [
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml"
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
     ]
   },
-  "attribution": "©Junta de Andalucía",
-  "storage:schemes": {
-    "source-coop": {
-      "type": "custom-s3",
-      "platform": "https://data.source.coop",
-      "region": "us-west-2",
-      "bucket": "ftw"
-    }
-  }
+  "attribution": "©Junta de Andalucía"
 }

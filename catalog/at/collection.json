@@ -13,7 +13,7 @@
   ],
   "id": "at",
   "title": "Field boundaries for Austria",
-  "description": "**Crop Field boundaries for Austria - INVEKOS Schläge Österreich 2025.**\n\nThis layer includes all field uses recorded by the applicants, which serve as the basis for the funding process. A field\nis a contiguous area of a piece of land that is cultivated for a growing season with only one crop (field use type) and\nuniform management requirements or as a landscape element type in accordance with Annex 1 of the regulation of the responsible\nFederal Ministry with horizontal rules for the area of the Common Agricultural Policy (Horizontal CAP Regulation)\nStF: BGBl. II No. 100/2015 or is simply maintained in good agricultural and ecological condition in accordance with\nArt. 94 of Regulation (EU) No. 1306/2013 and is digitized in the GIS as a polygon or as a point.\n\nThis collection holds 11 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/at/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2025). Geometries are kept in the source CRS (EPSG:31287). Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/at/AGENTS.md).\n\nThe 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_at`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "**Crop Field boundaries for Austria - INVEKOS Schläge Österreich.**\n\nThis layer includes all field uses recorded by the applicants, which serve as the basis for the funding process. A field\nis a contiguous area of a piece of land that is cultivated for a growing season with only one crop (field use type) and\nuniform management requirements or as a landscape element type in accordance with Annex 1 of the regulation of the responsible\nFederal Ministry with horizontal rules for the area of the Common Agricultural Policy (Horizontal CAP Regulation)\nStF: BGBl. II No. 100/2015 or is simply maintained in good agricultural and ecological condition in accordance with\nArt. 94 of Regulation (EU) No. 1306/2013 and is digitized in the GIS as a polygon or as a point.\n\nThis collection holds 12 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/at/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2026). Geometries are kept in the source CRS: EPSG:3035 in 2015, 2016 and 2017, a CRS without an authority code in 2018, 2019 and 2020, EPSG:31287 in 2021, 2022, 2023, 2024, 2025 and 2026. Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/at/AGENTS.md).\n\nThe 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_at`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "Austria",
@@ -66,7 +66,7 @@
       "interval": [
         [
           "2015-01-01T00:00:00Z",
-          "2025-06-13T12:18:13Z"
+          "2026-05-13T06:24:48Z"
         ]
       ]
     }
@@ -79,34 +79,9 @@
   },
   "table:columns": [
     {
-      "name": "hcat:code",
-      "type": "uint32",
-      "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-    },
-    {
-      "name": "determination:datetime",
-      "type": "timestamp[ms, tz=UTC]",
-      "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "crop:name",
-      "type": "string",
-      "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-    },
-    {
-      "name": "hcat:name",
-      "type": "string",
-      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-    },
-    {
       "name": "id",
       "type": "string",
       "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "crop:code",
-      "type": "string",
-      "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
       "name": "geometry",
@@ -114,14 +89,39 @@
       "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "hcat:name_en",
+      "name": "crop:code",
       "type": "string",
-      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+    },
+    {
+      "name": "crop:name",
+      "type": "string",
+      "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
       "name": "metrics:area",
       "type": "float",
       "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "determination:datetime",
+      "type": "timestamp[ms, tz=UTC]",
+      "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "hcat:name_en",
+      "type": "string",
+      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name",
+      "type": "string",
+      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:code",
+      "type": "uint32",
+      "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
     },
     {
       "name": "bbox",
@@ -135,7 +135,7 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 2944397,
+  "table:row_count": 2932674,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -145,7 +145,7 @@
       "description": "The year the boundaries represent (the season, declaration or snapshot year). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
     }
   ],
-  "partition:file_count": 11,
+  "partition:file_count": 12,
   "partition:glob": "s3://ftw/harmonized-field-data/at/year=*/*.parquet",
   "storage:schemes": {
     "source-coop": {
@@ -159,17 +159,17 @@
     "data": {
       "href": "./latest/at.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "Austria — latest edition (2025) (GeoParquet)",
-      "description": "Byte-identical copy of `year=2025/at-2025.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
+      "title": "Austria — latest edition (2026) (GeoParquet)",
+      "description": "Byte-identical copy of `year=2026/at-2026.parquet`, kept at a stable path so `*/latest/*.parquet` selects the newest edition of every collection.",
       "roles": [
         "data"
       ],
-      "file:size": 851633489,
-      "file:checksum": "1220c7e97c3d26e7e8dc3b5a9300d0cb07eaf079fdaec5047c07a4a04daea314990a",
+      "file:size": 851177674,
+      "file:checksum": "12200aa98ac59ef6685ced70e064bf6389b22ff357ae84fdf0676ffcc6bd2353db7b",
       "proj:code": "EPSG:31287",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.4.0"
+        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "vecorel-cli": "0.4.4"
       }
     },
     "style-hcat-crops": {
@@ -181,8 +181,8 @@
         "default"
       ],
       "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 12 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
-      "file:size": 2395,
-      "file:checksum": "122037882b1555199540f54c45d836f339d84fa0a005f4af0a4f36bda7b0ce01044f"
+      "file:size": 2393,
+      "file:checksum": "1220c07fa3a1a0e338849e189a242159d716c99d9d2ac079f0c076b4c0d2623fc7eb"
     },
     "style-field-size": {
       "href": "./styles/field-size.json",
@@ -193,7 +193,7 @@
       ],
       "description": "Fields shaded light to dark by area in hectares (metrics:area / 10 000). Stops at 0.1, 0.25, 0.5, 1 ha, the nice values nearest this dataset's 20th/40th/60th/80th percentiles so each class holds a similar share of fields.",
       "file:size": 1218,
-      "file:checksum": "1220ab4a97cf9d55513430509a284df1b5c87937b204a1cfa50933cf8f23aa2c8941"
+      "file:checksum": "1220299ed7da0f78e2a93e13238ac97008b39c1857aa79a38021f467ff4b05ebd5fe"
     },
     "style-outline": {
       "href": "./styles/outline.json",
@@ -204,18 +204,18 @@
       ],
       "description": "Every field in one colour with a thin outline; for reading the boundaries themselves.",
       "file:size": 727,
-      "file:checksum": "1220200f9b88c59954429b8fa286dd394bfde55da9c77922df8102a369b777e9240b"
+      "file:checksum": "1220483e3b3239d5d3673866f8e3136c4080609b5d99552c9aed5a5219269f1858b1"
     },
     "visual": {
-      "href": "./year=2025/at-2025.pmtiles",
+      "href": "./year=2026/at-2026.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Austria — latest edition (2025) (PMTiles)",
-      "description": "PMTiles vector tiles of the 2025 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
+      "title": "Austria — latest edition (2026) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2026 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 642899274,
-      "file:checksum": "12202f4e7bce488715e8b19184d535b77f36621a7313b83a0aeac0d9c551072b4459"
+      "file:size": 640028819,
+      "file:checksum": "12206ad458e46c6ce90e1fa494f2ef5729df0134e166f3893c5b38143f96a7301bbe"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -260,7 +260,7 @@
     },
     {
       "rel": "pmtiles",
-      "href": "./year=2025/at-2025.pmtiles",
+      "href": "./year=2026/at-2026.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Web map tiles",
       "pmtiles:layers": [
@@ -350,18 +350,24 @@
       "href": "./year=2025/at-2025.json",
       "type": "application/geo+json",
       "title": "Austria — 2025"
+    },
+    {
+      "rel": "item",
+      "href": "./year=2026/at-2026.json",
+      "type": "application/geo+json",
+      "title": "Austria — 2026"
     }
   ],
-  "updated": "2026-10-12T15:37:35Z",
+  "updated": "2026-12-06T22:35:02Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "at": [
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml"
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
     ]
   }
 }
