@@ -155,6 +155,7 @@ rebuilt with it; until then they are debt, not expected differences:
 | `de_nrw` | `determination:datetime` | 2026 | one value per edition in the EuroCrops backfill |
 | `de_sh` | `determination:datetime` | 2023, 2025 | one value in 2024 and 2026 |
 | `es_cb` | `metrics:area` | 2010–2014, 2016, 2020, 2023 | no area in the other layers; fiboa-cli measures a missing area since fiboa/cli#323, after these builds |
+| `es_cl` | `metrics:area` | 2026 | no area in the source; fiboa-cli measures a missing area since fiboa/cli#323, after the 2025 build |
 | `es_ib` | `determination:datetime` | 2026 | one value per edition in 2022–2025 |
 | `hr` | `collection` | 2011–2023 | vecorel-cli 0.2.16 wrote it, 0.4 (2024) does not |
 | `ie` | `collection` | 2022–2024 | vecorel-cli 0.2.16 wrote it, 0.4 (2025, uploaded with new-editions-202612) does not |
