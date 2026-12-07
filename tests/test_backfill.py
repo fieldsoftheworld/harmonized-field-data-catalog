@@ -32,6 +32,7 @@ if not all(importlib.util.find_spec(m) for m in ("duckdb", "requests")):
     raise SystemExit(0)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pyarrow.parquet as pq  # noqa: E402
 from fixtures import converter_meta, point_tooling_at, write_parquet, write_staged_stac  # noqa: E402
 
 import build  # noqa: E402
@@ -89,7 +90,8 @@ try:
 
     def fake_convert(converter_id, parquet, variant=None):
         converted.append((converter_id, variant))
-        write_parquet(parquet, 2.0, [int(variant)] * (4 if converter_id == "fr" else 3))
+        # one date per edition, so vecorel-cli leaves it in the collection metadata only
+        write_parquet(parquet, 2.0, [int(variant)] * (4 if converter_id == "fr" else 3), hoist_year=True, collection=converter_id)
 
     def fake_describe(converter_id, parquet, pmtiles, stac_file, layer=None):
         described.append((converter_id, parquet.name))
@@ -112,6 +114,10 @@ try:
     check(converted == [("ec_fr", "2015"), ("fr", "2017"), ("ec_fr", "2018"), ("fr", "2019")], f"conversions: {converted}")
     check(described == [("ec_fr", "fr-2015.parquet"), ("fr", "fr-2017.parquet"), ("ec_fr", "fr-2018.parquet"), ("fr", "fr-2019.parquet")], f"described: {described}")
     check(tiled == [("fr-2019.parquet", "fr")], f"tiles: {tiled}")
+    for year, converter_id in (("2015", "ec_fr"), ("2017", "fr")):
+        staged = pq.read_table(staging / f"year={year}" / f"fr-{year}.parquet")
+        check(set(staged["collection"].to_pylist()) == {converter_id}, f"{year}: the collection column is the converter's id")
+        check({d.year for d in staged["determination:datetime"].to_pylist()} == {int(year)}, f"{year}: the single date is a column")
     check((staging / "converter.json").is_file() and (staging / "converters" / "ec_fr.json").is_file(), "converter metadata")
 
     # -- catalogize

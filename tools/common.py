@@ -344,6 +344,9 @@ def duckdb_connect():
 
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial;")
+    # determination:datetime is a UTC timestamp; in the machine's zone, year() moves
+    # a 1 January 00:00 date into the year before
+    con.execute("SET TimeZone = 'UTC'")
     return con
 
 

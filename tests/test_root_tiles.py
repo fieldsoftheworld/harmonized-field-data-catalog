@@ -73,8 +73,10 @@ with tempfile.TemporaryDirectory() as tmp:
     write_json(root / "catalog" / "aa" / "collection.json", {"id": "aa", "assets": {"data": {"href": "./latest/aa.parquet"}}})
     write_json(root / "catalog" / "pp" / "collection.json", {"id": "pp", "assets": {}})
     to_3035(write_parquet(root / "staging" / "aa" / "latest" / "aa.parquet", 10.0, [2024] * 50))
-    write_parquet(root / "staging" / "pp" / "latest" / "pp_one.parquet", 11.0, [2024] * 20)
     write_parquet(root / "staging" / "pp" / "latest" / "pp_two.parquet", 12.0, [2024] * 30)
+    # a part's file has its own converter id in the collection column, as build.py stages it
+    import build
+    build.keep_collection_columns(write_parquet(root / "staging" / "pp" / "latest" / "pp_one.parquet", 11.0, [2024] * 20, collection="pp_one"))
 
     found = root_tiles.inputs()
     check([(c, f.name) for c, f in found] == [("aa", "aa.parquet"), ("pp", "pp_one.parquet"), ("pp", "pp_two.parquet")], f"inputs: {found}")
@@ -87,6 +89,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check(aa[0] == "aa" and abs(aa[1] - 10.0) < 1e-6 and aa[2] == "W", f"aa reprojected to lon/lat with its crop column: {aa}")
     pp = con.execute(f"""SELECT any_value(collection), count("crop:code") FROM read_parquet({quote(prepared[1][1])})""").fetchone()
     check(pp == ("pp", 0), f"pp: collection filled in, missing crop column NULL: {pp}")
+    ids = con.execute(f"SELECT DISTINCT collection FROM read_parquet({quote(prepared[1][1])})").fetchall()
+    check(ids == [("pp",)], f"pp: the catalog id, not the part's converter id: {ids}")
 
     root_tiles.tile(prepared)
     facts = catalogize.read_json(root / "root_tiles.json")

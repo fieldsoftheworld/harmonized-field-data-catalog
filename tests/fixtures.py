@@ -17,16 +17,20 @@ import common  # noqa: E402
 from common import PARQUET_TYPE, duckdb_connect, file_facts, parquet_row_count, quote, write_json  # noqa: E402
 
 
-def write_parquet(path: Path, x0: float, years: list[int], hoist_year: bool = False) -> Path:
+def write_parquet(path: Path, x0: float, years: list[int], hoist_year: bool = False, collection: str | None = None) -> Path:
     """One small square field per entry of ``years``, in a row eastward from (x0, 47).
 
     ``hoist_year`` stores a year that is the same for every row once in the
-    ``collection`` metadata instead of as a column, as vecorel does.
+    ``collection`` metadata instead of as a column, as vecorel does; ``collection``
+    is the collection id written there, as fiboa-cli does.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     values = ", ".join(f"({i}, {y})" for i, y in enumerate(years))
     date = "" if hoist_year else ', make_timestamp(y, 1, 1, 0, 0, 0) AS "determination:datetime"'
-    kv = f", KV_METADATA {{collection: '{json.dumps({'determination:datetime': f'{years[0]}-01-01T00:00:00Z'})}'}}" if hoist_year else ""
+    meta = {"collection": collection} if collection else {}
+    if hoist_year:
+        meta["determination:datetime"] = f"{years[0]}-01-01T00:00:00Z"
+    kv = f", KV_METADATA {{collection: '{json.dumps(meta)}'}}" if meta else ""
     x = f"({x0} + i * 0.001)"
     duckdb_connect().execute(
         f"""COPY (

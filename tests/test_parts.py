@@ -35,6 +35,7 @@ if not all(importlib.util.find_spec(m) for m in ("duckdb", "requests")):
     raise SystemExit(0)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pyarrow.parquet as pq  # noqa: E402
 from fixtures import converter_meta, point_tooling_at, write_parquet, write_staged_stac  # noqa: E402
 
 import build  # noqa: E402
@@ -113,7 +114,7 @@ try:
         converted.append((converter_id, variant))
         part = PARTS[converter_id]
         years = part.get("years") or [int(variant)] * (3 if variant == "2024" else 5)
-        write_parquet(parquet, part["x0"], years, hoist_year="years" not in part)
+        write_parquet(parquet, part["x0"], years, hoist_year="years" not in part, collection=converter_id)
 
     def fake_describe(part_id, parquet, pmtiles, stac_file):
         lic, link = PARTS[part_id]["license"]
@@ -137,6 +138,10 @@ try:
     check(not (staging / "tmp" / "ch_aa.parquet").exists(), "the temporary conversion is left behind")
     check(determination_years(staging / "year=2026" / "ch_aa-2026.parquet") == [("2026", 4), ("2025", 2)], "years of a mixed file")
     check(determination_years(staging / "year=2025" / "ch_bb-2025.parquet") == [("2025", 5)], "a year stored in the file metadata is not read")
+    for part_id, year in (("ch_aa", "2026"), ("ch_bb", "2025")):
+        staged = pq.read_table(staging / f"year={year}" / f"{part_id}-{year}.parquet")
+        check(set(staged["collection"].to_pylist()) == {part_id}, f"{part_id}: the collection column is the part's id")
+        check(staged["determination:datetime"].null_count == 0, f"{part_id}: determination:datetime is a column")
     check(ds.editions() == [("ch_bb", "2024"), ("ch_bb", "2025"), ("ch_aa", "2026")], f"editions: {ds.editions()}")
     check(ds.latest_per_part() == {"ch_aa": "2026", "ch_bb": "2025"}, f"latest per part: {ds.latest_per_part()}")
     check([p.name for p in tiled.get("sources", [])] == ["ch_aa-2026.parquet", "ch_bb-2025.parquet"], f"tiles are not the newest edition of every part: {tiled}")
