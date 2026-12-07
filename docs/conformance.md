@@ -85,25 +85,3 @@ metadata but not the bytes. With `CI_LIGHT=1` (set in `.github/workflows/ci.yml`
 the gate skips hrefs with those two suffixes, counts them, and prints the count.
 Everything else is still checked. Run the gates locally without `CI_LIGHT`, with
 `staging/` populated, before publishing.
-
-### ec_lt has an invalid provider URL
-
-`tests/test_stac_valid.py` exempts one stac-check error, for `ec_lt` only:
-
-```
-Field '$.providers[0].url': must be iri
-```
-
-Unlike the other workarounds, this one is a real defect in the catalog. The
-converter named two providers in one string, so the second provider ended up
-inside the URL of the first. Current stac-check validates the field as an IRI;
-older releases let it pass.
-
-<https://github.com/fiboa/cli/pull/363> fixed the provider, and `ec_lv`, `ec_ro`,
-`ec_si` and `lt` are regenerated with it. `ec_lt` is not: fiboa-cli main reads
-its shapefile as CP1257, which garbles the crop names and drops 318,197 of
-439,199 rows, so it waits for a converter fix.
-
-The exemption expires on its own: the gate fails as soon as `ec_lt` is valid
-again, and tells you to remove it. Every other error on `ec_lt`, and this error
-on any other collection, still fails.

@@ -18,9 +18,9 @@ FROM read_parquet('s3://ftw/harmonized-field-data/*/latest/*.parquet', union_by_
 GROUP BY 1 ORDER BY 1;
 -- collection | fields
 -- ai4sf_ml | 439001
--- at | 2944397
--- at_block | 1299745
--- be_vlg | 597088
+-- at | 2932674
+-- at_block | 1615517
+-- be_vlg | 594647
 -- be_wal | 342315
 -- bg | 226592
 -- br_ba_lem | 1854
@@ -45,7 +45,7 @@ GROUP BY 1, 2 ORDER BY 2, 1;
 -- 2019 | at | 2529896
 -- 2020 | at | 2614636
 -- 2021 | at | 2610511
--- ... 361 more rows
+-- ... 376 more rows
 ```
 
 For a map rather than a query: `https://data.source.coop/ftw/harmonized-field-data/harmonized-field-data.pmtiles` tiles the newest editions into one layer `fields`, in lon/lat and with only the columns the collections share (`rel: pmtiles` on the root catalog; the README lists the columns and which collections it holds). Tiles are generalized for display; query the parquet files for analysis.

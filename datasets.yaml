@@ -196,6 +196,7 @@ datasets:
   ec_lt:
     year: 2021
     boundaries: declared
+    via: https://github.com/maja601/EuroCrops  # where the files come from; the provider is the national source
     thumbnail: {center: [23.12638, 54.60258], basemap: none}  # Dzukija, south of Kaunas; the densest cluster
     year_source: EuroCrops release year in the source file name (LT_2021).
     keywords: [Lithuania, EuroCrops, crop fields]
