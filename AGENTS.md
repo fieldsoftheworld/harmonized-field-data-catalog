@@ -27,9 +27,11 @@ pixi run rashid check catalog              # full pass incl. byte checks (CI run
 pixi run python tools/upload_data.py <id> --confirm
 pixi run python tools/root_tiles.py         # after the collections: one archive of every newest edition (hours)
 pixi run python tools/upload_data.py --root --confirm
-pixi run python tools/publish.py --confirm
+pixi run python tools/publish.py --confirm      # first runs tools/live_gate.py on the collections it uploads
 pixi run rashid check catalog --live --live-base-url https://data.source.coop/ftw/harmonized-field-data
 ```
+
+`publish.py --confirm` refuses to upload metadata whose `file:size` differs from the bytes in the bucket (`PTL-LIV-002`), or whose collection's partitions differ in schema (`PTL-DAT-014`) beyond the table in `docs/conformance.md`. Upload the data before the metadata. `--no-live-gate` skips the check; say why in the PR.
 
 Look at every thumbnail you generate. `thumbnail.py`'s blank-probe gate only proves that some data landed in the frame.
 

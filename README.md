@@ -38,7 +38,7 @@ Single files are plain https URLs under `https://data.source.coop/ftw/harmonized
 | The published catalog | [`catalog/`](catalog/) | synced 1:1 to the bucket; everything in it is public, nothing outside it is |
 | Generators | [`tools/`](tools/) | `build.py` orchestrates; `catalogize.py` writes STAC + docs (`catalogize_parts.py` for a collection with `parts`); `styles.py`, `thumbnail.py`; `upload_data.py` (data), `publish.py` (metadata) |
 | Gates | [`tests/`](tests/) | links, publish contract, manifest ↔ catalog, stac-check, rashid (Portolan conformance); CI runs them on every push and PR |
-| Accepted conformance deviations | [`docs/conformance.md`](docs/conformance.md) | empty, and meant to stay that way |
+| Accepted conformance deviations | [`docs/conformance.md`](docs/conformance.md) | empty, and meant to stay that way; also the columns that differ between editions, which `tools/live_gate.py` reads |
 
 Edit the generator, not the generated output: `catalog/**/README.md`, `AGENTS.md`, `llms.txt`, `collection.json`, items and styles are all written by `tools/catalogize.py` from the converter's metadata, the [fiboa data survey](https://github.com/fiboa/data-survey), the specification texts in `tools/field_descriptions.yaml`, and measurements of the files. Every query printed in an `AGENTS.md` was executed while generating it; its output follows as comments.
 
@@ -59,7 +59,7 @@ git add catalog datasets.yaml && git commit -m "nl: add 2025 edition"
 pixi run python tools/upload_data.py nl            # dry run
 pixi run python tools/upload_data.py nl --confirm
 pixi run python tools/publish.py                   # dry run
-pixi run python tools/publish.py --confirm
+pixi run python tools/publish.py --confirm         # checks the metadata against the bucket first
 ```
 
 `build.py` is idempotent: existing files in `staging/` are reused, delete them to reconvert. A new edition is a new `year=<Y>` partition; `latest/` follows automatically. Publishing never deletes objects in the bucket.

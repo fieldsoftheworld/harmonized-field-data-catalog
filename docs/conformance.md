@@ -100,9 +100,10 @@ GROUP BY year ORDER BY year;
 Without `union_by_name`, DuckDB takes the first file's columns and fails or
 drops the others.
 
-The table lists the columns that differ, per collection, and the editions that
-have them. Add a row only for a difference the source or a backfill causes,
-with the years.
+`tools/publish.py --confirm` runs `tools/live_gate.py`, which refuses to
+publish on a `PTL-DAT-014` error unless every column it names is listed below
+for that collection. The gate reads this table; it is the only list. Add a row
+only for a difference the source or a backfill causes, with the years.
 
 <!-- partition-schemas:begin -->
 | Collection | Columns | Editions with them | Cause |
