@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Germany, Berlin/Brandenburg — 2013",
-    "description": "Field boundaries of the 2013 edition of this dataset, one GeoParquet file (`de_bb-2013.parquet`, 156,241 fields) and its PMTiles. Partition `year=2013` of the collection's hive layout. The dataset's own source has no 2013 edition; this one is Field boundaries for Berlin / Brandenburg, Germany — EuroCrops V2, converted with `ec_de_bb`. The terms are that source's own: see `license`, `attribution` and `providers` on this item. Landscape elements (hedges, tree rows, copses, wetlands, single trees, stone walls), which the source maps as polygons of their own from 2018, are left out. From 2020 about a quarter of the fields carry code 12170 'Unknown'.",
+    "description": "Field boundaries of the 2013 edition of this dataset, one GeoParquet file (`de_bb-2013.parquet`, 156,241 fields). Partition `year=2013` of the collection's hive layout. The dataset's own source has no 2013 edition; this one is Field boundaries for Berlin / Brandenburg, Germany — EuroCrops V2, converted with `ec_de_bb`. The terms are that source's own: see `license`, `attribution` and `providers` on this item. Landscape elements (hedges, tree rows, copses, wetlands, single trees, stone walls), which the source maps as polygons of their own from 2018, are left out. From 2020 about a quarter of the fields carry code 12170 'Unknown'.",
     "datetime": null,
     "start_datetime": "2013-01-01T00:00:00Z",
     "end_datetime": "2013-01-01T00:00:00Z",
@@ -51,9 +51,9 @@
     "proj:code": "EPSG:3035",
     "table:columns": [
       {
-        "name": "hcat:code",
-        "type": "uint32",
-        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "id",
@@ -61,19 +61,9 @@
         "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "crop:name",
-        "type": "string",
-        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-      },
-      {
-        "name": "geometry",
-        "type": "binary",
-        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "hcat:name_en",
-        "type": "string",
-        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "crop:code",
@@ -81,37 +71,57 @@
         "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
+        "name": "crop:name",
+        "type": "string",
+        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:name_en",
+        "type": "string",
+        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
         "name": "hcat:name",
         "type": "string",
         "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
-        "name": "metrics:area",
-        "type": "float",
-        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "name": "hcat:code",
+        "type": "uint32",
+        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "collection",
+        "type": "string",
+        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 156241,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.4.0"
+      "fiboa-cli": "0.30.0+gc091e9bcde73",
+      "vecorel-cli": "0.4.4"
     },
     "license": "CC-BY-4.0",
-    "attribution": "European Commission, Joint Research Centre — EuroCropsV2",
+    "attribution": "©MLEUV, dl-de/by-2-0, Daten verändert; European Commission, Joint Research Centre — EuroCropsV2",
     "providers": [
       {
-        "name": "Joint Research Centre, European Commission",
+        "name": "Land Brandenburg",
         "roles": [
           "producer",
           "licensor"
         ],
-        "url": "https://data.jrc.ec.europa.eu/dataset/b9fb9e67-78a9-4327-9d59-39a928d812d3"
+        "url": "https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductInformation&PRODUCTID=9e95f21f-4ecf-4682-9a44-e5f7609f6fa0"
       }
     ]
   },
@@ -125,8 +135,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 105498281,
-      "file:checksum": "1220b8004ca1e18d6d26745ee6d26ce236ed437fc09649d97502e603ab35bb49e1b7",
+      "file:size": 105503748,
+      "file:checksum": "12200b92b0e79bcb82800fe424f53b57f2c4ab45a2775369d53e2583b5754142f2c8",
       "proj:code": "EPSG:3035"
     }
   },
@@ -154,7 +164,7 @@
     },
     {
       "rel": "via",
-      "href": "https://data.jrc.ec.europa.eu/dataset/b9fb9e67-78a9-4327-9d59-39a928d812d3",
+      "href": "https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductInformation&PRODUCTID=9e95f21f-4ecf-4682-9a44-e5f7609f6fa0",
       "type": "text/html",
       "title": "Original source (publisher page)"
     },
