@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Spain Balearic Islands — 2024",
-    "description": "Field boundaries of the 2024 edition of this dataset, one GeoParquet file (`es_ib-2024.parquet`, 350,857 fields) and its PMTiles. Partition `year=2024` of the collection's hive layout.",
+    "description": "Field boundaries of the 2024 edition of this dataset, one GeoParquet file (`es_ib-2024.parquet`, 350,849 fields). Partition `year=2024` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2024-02-01T00:00:00Z",
     "end_datetime": "2024-02-01T00:00:00Z",
@@ -51,24 +51,9 @@
     "proj:code": "EPSG:4326",
     "table:columns": [
       {
-        "name": "collection",
-        "type": "string",
-        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "crop:code",
-        "type": "string",
-        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-      },
-      {
         "name": "id",
         "type": "string",
         "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "crop:name",
-        "type": "string",
-        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
         "name": "geometry",
@@ -76,9 +61,24 @@
         "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
+        "name": "admin_municipality_code",
+        "type": "string",
+        "description": "Carried over from the source column `MUNICIPIO`; the publisher documents no meaning for it."
+      },
+      {
         "name": "metrics:area",
         "type": "float",
         "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "crop:code",
+        "type": "string",
+        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "crop:name",
+        "type": "string",
+        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
         "name": "crop:name_en",
@@ -86,21 +86,41 @@
         "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
-        "name": "admin_municipality_code",
+        "name": "hcat:name_en",
         "type": "string",
-        "description": "Carried over from the source column `MUNICIPIO`; the publisher documents no meaning for it."
+        "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:name",
+        "type": "string",
+        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
+        "name": "hcat:code",
+        "type": "uint32",
+        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "collection",
+        "type": "string",
+        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 350857,
+    "table:row_count": 350849,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+gc091e9bcde73",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "es_ib",
@@ -109,13 +129,13 @@
       "href": "./es_ib-2024.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Spain Balearic Islands 2024 (GeoParquet)",
+      "description": "GeoParquet file for the 2024 edition of Spain Balearic Islands, partition `year=2024` of the collection. Converted with fiboa-cli into the fiboa schema.",
       "roles": [
         "data"
       ],
-      "file:size": 145073561,
-      "file:checksum": "12200d01bd409e03390409d50241ae3d0810bb7a83e5cb4bbc89d09563af1b3e7a44",
-      "proj:code": "EPSG:4326",
-      "description": "GeoParquet file for the 2024 edition of Spain Balearic Islands, partition `year=2024` of the collection. Converted with fiboa-cli into the fiboa schema."
+      "file:size": 145378303,
+      "file:checksum": "122022cd0d8b8a1009099dd8412a0d424e3dc49dd670a586eef2a6c94870359be5c0",
+      "proj:code": "EPSG:4326"
     }
   },
   "links": [
