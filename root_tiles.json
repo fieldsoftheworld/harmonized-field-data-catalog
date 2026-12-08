@@ -1,5 +1,5 @@
 {
-  "built": "2026-10-07T06:43:44Z",
+  "built": "2026-12-08T16:37:28Z",
   "tylertoo": "0.7.1",
   "options": {
     "max_zoom": 14,
@@ -17,29 +17,49 @@
   ],
   "inputs": [
     {
+      "collection": "ai4sf_ml",
+      "file": "ai4sf_ml.parquet",
+      "rows": 439001
+    },
+    {
       "collection": "at",
       "file": "at.parquet",
-      "rows": 2944405
+      "rows": 2932674
     },
     {
       "collection": "at_block",
       "file": "at_block.parquet",
-      "rows": 1299755
+      "rows": 1615517
     },
     {
       "collection": "be_vlg",
       "file": "be_vlg.parquet",
-      "rows": 597088
+      "rows": 594647
     },
     {
       "collection": "be_wal",
       "file": "be_wal.parquet",
-      "rows": 341968
+      "rows": 342315
     },
     {
       "collection": "bg",
       "file": "bg.parquet",
       "rows": 226592
+    },
+    {
+      "collection": "br_ba_lem",
+      "file": "br_ba_lem.parquet",
+      "rows": 1854
+    },
+    {
+      "collection": "br_conab",
+      "file": "br_conab.parquet",
+      "rows": 390805
+    },
+    {
+      "collection": "ca_prairies",
+      "file": "ca_prairies.parquet",
+      "rows": 656082
     },
     {
       "collection": "ch",
@@ -149,12 +169,12 @@
     {
       "collection": "de_bb",
       "file": "de_bb.parquet",
-      "rows": 290688
+      "rows": 181768
     },
     {
       "collection": "de_bb_block",
       "file": "de_bb_block.parquet",
-      "rows": 90764
+      "rows": 90849
     },
     {
       "collection": "de_bw",
@@ -179,12 +199,12 @@
     {
       "collection": "de_mv",
       "file": "de_mv.parquet",
-      "rows": 20000
+      "rows": 71551
     },
     {
       "collection": "de_nds",
       "file": "de_nds.parquet",
-      "rows": 881956
+      "rows": 869815
     },
     {
       "collection": "de_nds_block",
@@ -194,7 +214,7 @@
     {
       "collection": "de_nrw",
       "file": "de_nrw.parquet",
-      "rows": 742010
+      "rows": 743072
     },
     {
       "collection": "de_sax",
@@ -209,7 +229,7 @@
     {
       "collection": "de_sl",
       "file": "de_sl.parquet",
-      "rows": 54460
+      "rows": 54038
     },
     {
       "collection": "de_sl_block",
@@ -224,22 +244,17 @@
     {
       "collection": "de_th",
       "file": "de_th.parquet",
-      "rows": 102076
+      "rows": 102174
+    },
+    {
+      "collection": "de_thuenen",
+      "file": "de_thuenen.parquet",
+      "rows": 5220733
     },
     {
       "collection": "dk",
       "file": "dk.parquet",
       "rows": 604689
-    },
-    {
-      "collection": "ec_ee",
-      "file": "ec_ee.parquet",
-      "rows": 176066
-    },
-    {
-      "collection": "ec_fr",
-      "file": "ec_fr.parquet",
-      "rows": 9517891
     },
     {
       "collection": "ec_lt",
@@ -254,17 +269,17 @@
     {
       "collection": "ec_ro",
       "file": "ec_ro.parquet",
-      "rows": 259862
+      "rows": 259852
     },
     {
       "collection": "ec_si",
       "file": "ec_si.parquet",
-      "rows": 828263
+      "rows": 828157
     },
     {
       "collection": "ee",
       "file": "ee.parquet",
-      "rows": 166508
+      "rows": 163283
     },
     {
       "collection": "es",
@@ -274,7 +289,7 @@
     {
       "collection": "es_an",
       "file": "es_an.parquet",
-      "rows": 4415113
+      "rows": 4472568
     },
     {
       "collection": "es_ar",
@@ -284,7 +299,7 @@
     {
       "collection": "es_cat",
       "file": "es_cat.parquet",
-      "rows": 723039
+      "rows": 713767
     },
     {
       "collection": "es_cb",
@@ -294,7 +309,7 @@
     {
       "collection": "es_cl",
       "file": "es_cl.parquet",
-      "rows": 9109125
+      "rows": 9112911
     },
     {
       "collection": "es_cm",
@@ -339,27 +354,32 @@
     {
       "collection": "es_vc",
       "file": "es_vc.parquet",
-      "rows": 2319893
+      "rows": 2319211
     },
     {
       "collection": "fi",
       "file": "fi.parquet",
-      "rows": 985486
+      "rows": 985483
     },
     {
       "collection": "fr",
       "file": "fr.parquet",
-      "rows": 9678595
+      "rows": 9698465
+    },
+    {
+      "collection": "glocab",
+      "file": "glocab.parquet",
+      "rows": 124417
     },
     {
       "collection": "hr",
       "file": "hr.parquet",
-      "rows": 1284769
+      "rows": 1342528
     },
     {
       "collection": "ie",
       "file": "ie.parquet",
-      "rows": 1119949
+      "rows": 1113106
     },
     {
       "collection": "ie_lpis",
@@ -367,9 +387,14 @@
       "rows": 1454480
     },
     {
+      "collection": "in_10k_ml",
+      "file": "in_10k_ml.parquet",
+      "rows": 10013
+    },
+    {
       "collection": "it_1",
       "file": "it_1.parquet",
-      "rows": 623666
+      "rows": 667107
     },
     {
       "collection": "it_bz",
@@ -379,7 +404,17 @@
     {
       "collection": "jp",
       "file": "jp.parquet",
-      "rows": 29418076
+      "rows": 28103804
+    },
+    {
+      "collection": "ke_ecaas",
+      "file": "ke_ecaas.parquet",
+      "rows": 1349
+    },
+    {
+      "collection": "lacuna",
+      "file": "lacuna.parquet",
+      "rows": 88573
     },
     {
       "collection": "lt",
@@ -399,7 +434,7 @@
     {
       "collection": "nl",
       "file": "nl.parquet",
-      "rows": 1265023
+      "rows": 1266361
     },
     {
       "collection": "nl_block",
@@ -424,7 +459,12 @@
     {
       "collection": "pt",
       "file": "pt.parquet",
-      "rows": 3571255
+      "rows": 3568823
+    },
+    {
+      "collection": "rw_rwanda_ml",
+      "file": "rw_rwanda_ml.parquet",
+      "rows": 1532
     },
     {
       "collection": "se",
@@ -442,12 +482,32 @@
       "rows": 271807
     },
     {
+      "collection": "us_ca_scm",
+      "file": "us_ca_scm.parquet",
+      "rows": 447944
+    },
+    {
       "collection": "us_usda_cropland",
       "file": "us_usda_cropland.parquet",
-      "rows": 7522713
+      "rows": 7541673
+    },
+    {
+      "collection": "wri_trazo_ml",
+      "file": "wri_trazo_ml.parquet",
+      "rows": 6077
+    },
+    {
+      "collection": "za_fusion_ml",
+      "file": "za_fusion_ml.parquet",
+      "rows": 6568
+    },
+    {
+      "collection": "zm_ecaas",
+      "file": "zm_ecaas.parquet",
+      "rows": 2711
     }
   ],
-  "features": 169368086,
+  "features": 166170802,
   "empty_zooms": [
     0,
     1,
@@ -456,79 +516,79 @@
   "zooms": [
     {
       "zoom": 3,
-      "tile_count": 7,
-      "level_feature_count": 40,
+      "tile_count": 8,
+      "level_feature_count": 79,
       "oversized_tiles": 0
     },
     {
       "zoom": 4,
-      "tile_count": 14,
-      "level_feature_count": 2552,
+      "tile_count": 18,
+      "level_feature_count": 3233,
       "oversized_tiles": 0
     },
     {
       "zoom": 5,
-      "tile_count": 40,
-      "level_feature_count": 98664,
-      "oversized_tiles": 4
+      "tile_count": 49,
+      "level_feature_count": 117850,
+      "oversized_tiles": 5
     },
     {
       "zoom": 6,
-      "tile_count": 132,
-      "level_feature_count": 995181,
-      "oversized_tiles": 33
+      "tile_count": 168,
+      "level_feature_count": 1304545,
+      "oversized_tiles": 43
     },
     {
       "zoom": 7,
-      "tile_count": 406,
-      "level_feature_count": 3826819,
-      "oversized_tiles": 143
+      "tile_count": 573,
+      "level_feature_count": 4040373,
+      "oversized_tiles": 163
     },
     {
       "zoom": 8,
-      "tile_count": 1333,
-      "level_feature_count": 7625837,
-      "oversized_tiles": 391
+      "tile_count": 1949,
+      "level_feature_count": 7581481,
+      "oversized_tiles": 430
     },
     {
       "zoom": 9,
-      "tile_count": 4625,
-      "level_feature_count": 13266557,
-      "oversized_tiles": 622
+      "tile_count": 6852,
+      "level_feature_count": 13073211,
+      "oversized_tiles": 586
     },
     {
       "zoom": 10,
-      "tile_count": 16343,
-      "level_feature_count": 22345416,
-      "oversized_tiles": 520
+      "tile_count": 22668,
+      "level_feature_count": 21970140,
+      "oversized_tiles": 463
     },
     {
       "zoom": 11,
-      "tile_count": 57332,
-      "level_feature_count": 37369354,
-      "oversized_tiles": 71
+      "tile_count": 72105,
+      "level_feature_count": 36682868,
+      "oversized_tiles": 62
     },
     {
       "zoom": 12,
-      "tile_count": 199997,
-      "level_feature_count": 61936879,
-      "oversized_tiles": 0
+      "tile_count": 235468,
+      "level_feature_count": 60782903,
+      "oversized_tiles": 1
     },
     {
       "zoom": 13,
-      "tile_count": 696158,
-      "level_feature_count": 102250887,
+      "tile_count": 796844,
+      "level_feature_count": 100363595,
       "oversized_tiles": 0
     },
     {
       "zoom": 14,
-      "tile_count": 2406901,
-      "level_feature_count": 169368086,
-      "oversized_tiles": 28
+      "tile_count": 2728145,
+      "level_feature_count": 166170802,
+      "oversized_tiles": 36
     }
   ],
-  "tiles": 3383288,
-  "oversized_tiles": 1812,
-  "file:size": 28787564125,
-  "file:checksum": "1220e2909746e982e46c3838677bf59cb2712928ca1a6122cb369a25675bb53b22b6"
+  "tiles": 3864847,
+  "oversized_tiles": 1789,
+  "file:size": 30316885241,
+  "file:checksum": "1220634d47eaa61bc51174209e6e2148a002c3c5b0e3c4fd4a5285cc6ddff43ffe65"
 }
