@@ -15,7 +15,8 @@ Spain Balearic Islands field boundaries in the [fiboa](https://github.com/fiboa/
 - **`metrics:area` is in square metres** (source column `DN_SURFACE`; where the source value is missing or 0 the converter computed it from the geometry, in EPSG:6933 when the CRS is not metric). Divide by 10 000 for hectares.
 - **`year` is the year the boundaries represent**: the declaration year or season of a register, the year a snapshot was taken, or (for a source covering several years) the year of each field's own `determination:datetime`. `determination:datetime`, where present, is the source's own date for a field.
 - **`id` is only guaranteed unique within one edition** (fiboa requires uniqueness per file; it is the source column `DN_OID`). Whether an id persists across editions is not verified here; do not join editions on it without checking.
-- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `ES`, `crop:code_list` = `https://fiboa.org/code/es/sigpac/land_use.csv`, `admin_province_code` = `07`, `admin:subdivision_code` = `IB` (2026 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
+- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`https://fiboa.org/code/es/sigpac/land_use.csv`) have `NULL`. All 350,127 rows of the 2026 edition carry one.
+- **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `ES`, `admin_province_code` = `07`, `admin:subdivision_code` = `IB`, `crop:code_list` = `https://fiboa.org/code/es/sigpac/land_use.csv` (2026 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
 
 ## Tested queries
 
@@ -32,7 +33,23 @@ GROUP BY year ORDER BY year;
 -- 2023 | 463156 | 340793.0
 -- 2024 | 350849 | 294805.0
 -- 2025 | 415160 | 326619.0
--- 2026 | 349087 | 256441.0
+-- 2026 | 350127 | 257932.0
+```
+
+Largest crop groups in the latest edition (HCAT level 3 = first 6 digits):
+
+```sql
+SELECT substr(CAST("hcat:code" AS VARCHAR), 1, 6) AS hcat_group, mode("hcat:name") AS most_common_name,
+       count(*) AS fields, round(sum("metrics:area") / 1e4) AS hectares
+FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/es_ib/latest/es_ib.parquet')
+WHERE "hcat:code" IS NOT NULL
+GROUP BY 1 ORDER BY hectares DESC LIMIT 5;
+-- hcat_group | most_common_name | fields | hectares
+-- 330100 | arable_crops | 203935 | 136164.0
+-- 330200 | pasture_meadow_grassland_grass | 20803 | 55979.0
+-- 330303 | nuts | 24630 | 26068.0
+-- 330301 | orchards_fruits | 75682 | 24997.0
+-- 330305 | olive_plantations | 15057 | 9971.0
 ```
 
 Fields within about 500 m (0.005°; the CRS is in degrees) of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:

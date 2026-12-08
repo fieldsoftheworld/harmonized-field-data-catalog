@@ -347,7 +347,7 @@ datasets:
   es_ib:
     years: ['2022', '2023', '2024', '2025', '2026']
     boundaries: declared
-    year_source: Campaign of the source layer; 2022-2025 are the yearly layers of the GOIB_SIGPAC_HISTORIC_IB service, 2026 is the current-state layer of GOIB_SIGPAC_IB (snapshot of May 2026).
+    year_source: Campaign of the source layer; 2022-2025 are the yearly layers of the GOIB_SIGPAC_HISTORIC_IB service, 2026 is the current-state layer of GOIB_SIGPAC_IB (snapshot of August 2026).
     thumbnail: {center: [3.10067, 39.58600], basemap: none}  # Mallorca east of Palma; the densest cluster
     keywords: [Spain, Balearic Islands, crop fields]
   es_pv:
