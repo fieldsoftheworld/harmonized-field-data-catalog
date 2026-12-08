@@ -118,10 +118,20 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "collection",
+      "type": "string",
+      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "determination:datetime",
+      "type": "timestamp[ms, tz=UTC]",
+      "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 9109121,
+  "table:row_count": 9112911,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
@@ -150,11 +160,11 @@
       "roles": [
         "data"
       ],
-      "file:size": 2705541212,
-      "file:checksum": "122097ab9fd964685b3b6fd990ae88ee4cd7ce2318effba4387ec5d702cf561c38f2",
+      "file:size": 2716848382,
+      "file:checksum": "122093ab1748ce567fab14c3d893498f77071183660060932ff07063fcc406bc1f67",
       "proj:code": "EPSG:4258",
       "processing:software": {
-        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "fiboa-cli": "0.30.0+gc091e9bcde73",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -200,8 +210,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 1340141516,
-      "file:checksum": "1220f45f3e3d4f7b00f70544a24d077b3d4894a6b0689b6ca65e538a6aef2c6849ed"
+      "file:size": 1349777675,
+      "file:checksum": "1220019a3252863222df3f57a931b1dbdb716a39c7f572e7713818d9594dd35f2c31"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -290,16 +300,16 @@
       "title": "Spain Castilla y León — 2026"
     }
   ],
-  "updated": "2026-12-06T00:50:47Z",
+  "updated": "2026-12-07T14:22:24Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "es_cl": [
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml"
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
+      "https://fiboa.org/specification/v0.3.0/schema.yaml"
     ]
   }
 }
