@@ -47,10 +47,10 @@
     "spatial": {
       "bbox": [
         [
-          7.84810926507402,
-          53.350217099476836,
-          11.348185901330078,
-          55.04186394085969
+          7.8719764832453,
+          53.36108103936298,
+          11.312513409284533,
+          55.04581070697737
         ]
       ]
     },
@@ -70,6 +70,11 @@
   },
   "table:columns": [
     {
+      "name": "geometry",
+      "type": "binary",
+      "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
       "name": "flik",
       "type": "string",
       "description": "The area identifier (FLIK code) is a 16-character string. ([spec](https://github.com/fiboa/flik-extension/blob/main/README.md))"
@@ -80,29 +85,24 @@
       "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "hbn",
-      "type": "string",
-      "description": "Category of main land use (see below) (source column `HBN`, per the fiboa data survey)"
-    },
-    {
       "name": "metrics:area",
       "type": "float",
       "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "geometry",
-      "type": "binary",
-      "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "collection",
+      "name": "hbn",
       "type": "string",
-      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      "description": "Category of main land use (see below) (source column `HBN`, per the fiboa data survey)"
     },
     {
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "collection",
+      "type": "string",
+      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
       "name": "determination:datetime",
@@ -140,12 +140,12 @@
       "roles": [
         "data"
       ],
-      "file:size": 64512320,
-      "file:checksum": "122051a382dd48f17c7ead6e460123e902be1446fc60f3a11423419d9910247b6535",
+      "file:size": 64509330,
+      "file:checksum": "12200961d2d662fcf7885c2eaf1ca5f83934915a6e4d3a045d69c438efc63ad09e04",
       "proj:code": "EPSG:4647",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.2.16"
+        "fiboa-cli": "0.30.0+gc091e9bcde73",
+        "vecorel-cli": "0.4.4"
       }
     },
     "style-field-size": {
@@ -179,8 +179,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 26072031,
-      "file:checksum": "122072ad0e9c1163c8a0d27e57b6add632ba379a63377a26fcd836b99755ce63e133"
+      "file:size": 25812949,
+      "file:checksum": "1220583caeeb6a292b9484457d3a23fd672156812abdb04527459aa954f943770e4c"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -275,15 +275,15 @@
       "title": "Germany, Schleswig-Holstein — 2026"
     }
   ],
-  "updated": "2026-09-13T00:39:53Z",
+  "updated": "2026-12-08T02:54:54Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "de_sh": [
+      "https://fiboa.org/flik-extension/v0.2.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml",
-      "https://fiboa.org/flik-extension/v0.2.0/schema.yaml"
+      "https://vecorel.org/specification/v0.1.0/schema.yaml"
     ]
   }
 }
