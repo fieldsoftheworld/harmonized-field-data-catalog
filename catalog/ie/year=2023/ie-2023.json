@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Ireland — 2023",
-    "description": "Field boundaries of the 2023 edition of this dataset, one GeoParquet file (`ie-2023.parquet`, 1,117,023 fields). Partition `year=2023` of the collection's hive layout.",
+    "description": "Field boundaries of the 2023 edition of this dataset, one GeoParquet file (`ie-2023.parquet`, 1,117,022 fields). Partition `year=2023` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2023-12-31T00:00:00Z",
     "end_datetime": "2023-12-31T00:00:00Z",
@@ -51,24 +51,9 @@
     "proj:code": "EPSG:4258",
     "table:columns": [
       {
-        "name": "metrics:area",
-        "type": "float",
-        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "id",
-        "type": "string",
-        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "parcel_id",
-        "type": "string",
-        "description": "Identifier (source column `localId`, per the fiboa data survey)"
-      },
-      {
-        "name": "hcat:name",
-        "type": "string",
-        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "crop:name",
@@ -81,14 +66,34 @@
         "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
+        "name": "id",
+        "type": "string",
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "parcel_id",
+        "type": "string",
+        "description": "Parcel identifier (source column `localId`, per the fiboa data survey)"
+      },
+      {
+        "name": "hcat:name",
+        "type": "string",
+        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+      },
+      {
         "name": "hcat:code",
         "type": "uint32",
         "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
-        "name": "geometry",
-        "type": "binary",
-        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "bbox",
+        "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+        "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "collection",
@@ -96,16 +101,16 @@
         "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "bbox",
-        "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
-        "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
-    "table:row_count": 1117023,
+    "table:row_count": 1117022,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+gc091e9bcde73",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "ie",
@@ -118,8 +123,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 840782944,
-      "file:checksum": "1220bf4087a8e00840f9481767460580ca039ad1d0d321077b046667c60ab3f94d3b",
+      "file:size": 840967847,
+      "file:checksum": "122049f7dd46c548ac1676d81ddd50bc134300e54b278846e627bf426c76a42857cd",
       "proj:code": "EPSG:4258"
     }
   },

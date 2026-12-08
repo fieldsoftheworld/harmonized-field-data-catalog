@@ -92,7 +92,7 @@
     {
       "name": "parcel_id",
       "type": "string",
-      "description": "Identifier (source column `localId`, per the fiboa data survey)"
+      "description": "Parcel identifier (source column `localId`, per the fiboa data survey)"
     },
     {
       "name": "hcat:name",
@@ -118,6 +118,11 @@
       "name": "collection",
       "type": "string",
       "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "determination:datetime",
+      "type": "timestamp[ms, tz=UTC]",
+      "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     }
   ],
   "table:primary_geometry": "geometry",
@@ -150,11 +155,11 @@
       "roles": [
         "data"
       ],
-      "file:size": 869595454,
-      "file:checksum": "1220aca40beb694bea34a562d07e8a2803ba5bbcd3bd9982a3820eb76dea282e9bff",
+      "file:size": 869619986,
+      "file:checksum": "1220ac360c413d7519cb01ca7a88cbad95c1260cf284db8796d5b69c0b93a333a2aa",
       "proj:code": "EPSG:4258",
       "processing:software": {
-        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "fiboa-cli": "0.30.0+gc091e9bcde73",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -200,8 +205,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 265527328,
-      "file:checksum": "122060d5f21dd28c6204a746f9f50e376ee9abb2b694fab80490696a6129b6411f95"
+      "file:size": 266435355,
+      "file:checksum": "1220ec409a37ae25e2d860781658e172eb0de61e50d878e5eec01e44d56d421b65d5"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -296,15 +301,15 @@
       "title": "Ireland — 2025"
     }
   ],
-  "updated": "2026-12-06T05:08:39Z",
+  "updated": "2026-12-08T11:21:43Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "ie": [
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
-      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml"
     ]
   },
