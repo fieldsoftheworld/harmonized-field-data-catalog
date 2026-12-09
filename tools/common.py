@@ -222,6 +222,8 @@ class Manifest:
             hcat_names = spec.get("hcat_names") or {}
             if not isinstance(hcat_names, dict) or not all(isinstance(v, str) and v for v in hcat_names.values()):
                 sys.exit(f"datasets.yaml: {dataset_id} hcat_names must map HCAT codes to names")
+            if hcat_names and "parts" in spec:
+                sys.exit(f"datasets.yaml: {dataset_id} 'hcat_names' is not applied to parts")
             boundaries = spec.get("boundaries")
             if boundaries not in BOUNDARIES:
                 sys.exit(
