@@ -54,7 +54,7 @@ SIZE = {
 # --- the exemption table in docs/conformance.md --------------------------
 exemptions = live_gate.load_exemptions()
 check("typology" in exemptions.get("be_vlg", set()), "be_vlg typology is not exempt")
-check({"collection", "determination:datetime"} <= exemptions.get("at", set()), "at's two columns are not exempt")
+check("determination:datetime" in exemptions.get("cz", set()), "cz's row in the second table is not exempt")
 check(
     {"anc", "ot_nat_area", "collection"} <= exemptions.get("hr", set()),
     "hr's rows are not merged into one set",
