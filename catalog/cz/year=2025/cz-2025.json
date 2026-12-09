@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Czech — 2025",
-    "description": "Field boundaries of the 2025 edition of this dataset, one GeoParquet file (`cz-2025.parquet`, 411,105 fields) and its PMTiles. Partition `year=2025` of the collection's hive layout.",
+    "description": "Field boundaries of the 2025 edition of this dataset, one GeoParquet file (`cz-2025.parquet`, 411,105 fields). Partition `year=2025` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2025-04-22T00:00:00Z",
     "end_datetime": "2025-08-05T00:00:00Z",
@@ -114,8 +114,8 @@
     "table:primary_geometry": "geometry",
     "table:row_count": 411105,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+gc091e9bcde73",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "cz",
@@ -128,8 +128,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 332864238,
-      "file:checksum": "12200a70eac70137088eee9bc189c950173f055eb969bb4415fe41c3f57028ed38d5",
+      "file:size": 332864232,
+      "file:checksum": "12202cd7e6a9488cae703c6c9c8a7a1e37a68cefb149966386246c28f4a8dbc78646",
       "proj:code": "EPSG:4258"
     }
   },

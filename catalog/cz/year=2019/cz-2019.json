@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Czech — 2019",
-    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`cz-2019.parquet`, 292,798 fields) and its PMTiles. Partition `year=2019` of the collection's hive layout.",
+    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`cz-2019.parquet`, 292,798 fields). Partition `year=2019` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2019-01-01T00:00:00Z",
     "end_datetime": "2019-01-01T00:00:00Z",
@@ -104,13 +104,18 @@
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 292798,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+gc091e9bcde73",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "cz",
@@ -123,8 +128,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 221734245,
-      "file:checksum": "12209c6c62ca9db79522dcaf3c8906ce3d4127261cc6e59dd1e68f22b26aca0c7b63",
+      "file:size": 221738220,
+      "file:checksum": "122086e563aaccb76997fda9e60ebb76d22c9225dc932ce443f9523dfdfe13a88d79",
       "proj:code": "EPSG:4258"
     }
   },

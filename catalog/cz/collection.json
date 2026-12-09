@@ -159,12 +159,12 @@
       "roles": [
         "data"
       ],
-      "file:size": 337484102,
-      "file:checksum": "12206044c0cecda2b6f7f4a93820507f13bbb791b76ee0085fca8ab58e4cb7e88ab0",
+      "file:size": 337484097,
+      "file:checksum": "1220519db9a353ea49ab3da5f3c22e3ab695f0b87520e82f5cb5ba9fca41b06e51cd",
       "proj:code": "EPSG:4258",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.2.16"
+        "fiboa-cli": "0.30.0+gc091e9bcde73",
+        "vecorel-cli": "0.4.4"
       }
     },
     "style-hcat-crops": {
@@ -209,8 +209,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 150407686,
-      "file:checksum": "1220f2ce381c232bff48172c99fe7154bf9f0fc2199fa195f8c2e28f9c9670882944"
+      "file:size": 150407626,
+      "file:checksum": "1220948a722d86770740147ac3d38ed8187d5f5540b7bdc1d222b823e25a57728139"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -329,16 +329,16 @@
       "title": "Czech — 2026"
     }
   ],
-  "updated": "2026-09-12T13:51:34Z",
+  "updated": "2026-12-09T03:58:21Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "cz": [
-      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
+      "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml"
+      "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml"
     ]
   }
 }
