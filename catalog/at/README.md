@@ -14,7 +14,7 @@ Art. 94 of Regulation (EU) No. 1306/2013 and is digitized in the GIS as a polygo
 - **Editions:** 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026 (one GeoParquet per year)
 - **Fields in the latest edition (2026):** 2,932,674
 - **Coordinate reference system:** EPSG:3035 in 2015, 2016 and 2017, a CRS without an authority code in 2018, 2019 and 2020, EPSG:31287 in 2021, 2022, 2023, 2024, 2025 and 2026 (as published by the source; not reprojected)
-- **Converted with:** fiboa-cli 0.21.0 and 0.30.0+g58c3ab4f9555, vecorel-cli 0.4.0 and 0.2.16 and 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/at.py))
+- **Converted with:** fiboa-cli 0.30.0+gc091e9bcde73 and 0.21.0, vecorel-cli 0.4.4 and 0.2.16 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/at.py))
 - **Data survey:** [AT.md](https://github.com/fiboa/data-survey/blob/main/data/AT.md)
 
 Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/harmonized-field-data/at/collection.json), or start from the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/at/AGENTS.md) for tested queries.
@@ -23,8 +23,8 @@ Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/
 
 | Year | Fields | GeoParquet | PMTiles | STAC item |
 |---|---:|---|---|---|
-| 2015 | 2,499,283 | [741.1 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2015/at-2015.parquet) | — | [at-2015.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2015/at-2015.json) |
-| 2016 | 2,492,555 | [729.2 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2016/at-2016.parquet) | — | [at-2016.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2016/at-2016.json) |
+| 2015 | 2,499,283 | [741.2 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2015/at-2015.parquet) | — | [at-2015.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2015/at-2015.json) |
+| 2016 | 2,492,555 | [729.3 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2016/at-2016.parquet) | — | [at-2016.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2016/at-2016.json) |
 | 2017 | 2,505,150 | [733.5 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2017/at-2017.parquet) | — | [at-2017.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2017/at-2017.json) |
 | 2018 | 2,523,190 | [488.0 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2018/at-2018.parquet) | — | [at-2018.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2018/at-2018.json) |
 | 2019 | 2,529,896 | [508.9 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2019/at-2019.parquet) | — | [at-2019.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2019/at-2019.json) |
@@ -34,11 +34,11 @@ Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/
 | 2023 | 2,947,754 | [808.6 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2023/at-2023.parquet) | — | [at-2023.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2023/at-2023.json) |
 | 2024 | 2,956,449 | [811.4 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2024/at-2024.parquet) | — | [at-2024.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2024/at-2024.json) |
 | 2025 | 2,949,054 | [812.8 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2025/at-2025.parquet) | — | [at-2025.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2025/at-2025.json) |
-| 2026 | 2,932,674 | [811.7 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2026/at-2026.parquet) | [610.4 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2026/at-2026.pmtiles) | [at-2026.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2026/at-2026.json) |
+| 2026 | 2,932,674 | [811.8 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2026/at-2026.parquet) | [611.0 MB](https://data.source.coop/ftw/harmonized-field-data/at/year=2026/at-2026.pmtiles) | [at-2026.json](https://data.source.coop/ftw/harmonized-field-data/at/year=2026/at-2026.json) |
 
 The latest edition is also available at a stable path: [at/latest/at.parquet](https://data.source.coop/ftw/harmonized-field-data/at/latest/at.parquet). All editions together through the S3 glob `s3://ftw/harmonized-field-data/at/year=*/*.parquet` (see the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/at/AGENTS.md) for the DuckDB setup; plain https cannot expand `*`).
 
-The 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_at`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.
+The 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Agrarmarkt Austria, converter `ec_at`), under CC-BY-4.0; attribution: Agrarmarkt Austria; European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.
 
 ## Columns
 
@@ -54,7 +54,7 @@ The 2015, 2016 and 2017 editions, which the source above does not offer, come fr
 | `hcat:name` | string | The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md)) |
 | `hcat:code` | uint32 | The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md)) |
 | `bbox` | struct<xmin: double, ymin: double, xmax: double, ymax: double> | The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md)) |
-| `collection` | string | The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md)) *(not a column in the 2026 edition)* |
+| `collection` | string | The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md)) |
 
 Properties that are the same for every field are stored once, in the GeoParquet file's `collection` metadata rather than as columns (latest edition shown; a client reading only the table will not see them):
 
@@ -77,21 +77,21 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/at/latest/
 
 This catalog is a mirror: the data is produced and licensed by [Agrarmarkt Austria](https://geometadatensuche.inspire.gv.at/metadatensuche/inspire/api/records/9db8a0c3-e92a-4df4-9d55-8210e326a7ed) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with the software named below:
 
-- 2015: converted 2026-10-15 with fiboa-cli 0.21.0, vecorel-cli 0.4.0 from <https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DRLL/EuroCropsV2/gpqtv202/at_2015.parquet>
-- 2016: converted 2026-10-15 with fiboa-cli 0.21.0, vecorel-cli 0.4.0 from <https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DRLL/EuroCropsV2/gpqtv202/at_2016.parquet>
-- 2017: converted 2026-10-15 with fiboa-cli 0.21.0, vecorel-cli 0.4.0 from <https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DRLL/EuroCropsV2/gpqtv202/at_2017.parquet>
-- 2018: converted 2026-09-03 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2018_polygon.gpkg.zip>
-- 2019: converted 2026-09-03 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2019_polygon.gpkg.zip>
-- 2020: converted 2026-09-03 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2020_polygon.gpkg.zip>
-- 2021: converted 2026-09-03 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2021_polygon.gpkg.zip>
-- 2022: converted 2026-12-06 with fiboa-cli 0.30.0+g58c3ab4f9555, vecorel-cli 0.4.4 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2022-2_polygon.gpkg.zip>
-- 2023: converted 2026-09-04 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2023-2_polygon.gpkg.zip>
-- 2024: converted 2026-09-04 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2024-2_polygon.gpkg.zip>
-- 2025: converted 2026-12-05 with fiboa-cli 0.30.0+g58c3ab4f9555, vecorel-cli 0.4.4 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2025-2_polygon.gpkg.zip>
-- 2026: converted 2026-12-05 with fiboa-cli 0.30.0+g58c3ab4f9555, vecorel-cli 0.4.4 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2026-1_polygon.gpkg.zip>
+- 2015: converted 2026-12-08 with fiboa-cli 0.30.0+gc091e9bcde73, vecorel-cli 0.4.4 from <https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DRLL/EuroCropsV2/gpqtv202/at_2015.parquet>
+- 2016: converted 2026-12-08 with fiboa-cli 0.30.0+gc091e9bcde73, vecorel-cli 0.4.4 from <https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DRLL/EuroCropsV2/gpqtv202/at_2016.parquet>
+- 2017: converted 2026-12-08 with fiboa-cli 0.30.0+gc091e9bcde73, vecorel-cli 0.4.4 from <https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DRLL/EuroCropsV2/gpqtv202/at_2017.parquet>
+- 2018: converted 2026-12-08 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2018_polygon.gpkg.zip>
+- 2019: converted 2026-12-08 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2019_polygon.gpkg.zip>
+- 2020: converted 2026-12-08 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2020_polygon.gpkg.zip>
+- 2021: converted 2026-12-08 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2021_polygon.gpkg.zip>
+- 2022: converted 2026-12-08 with fiboa-cli 0.30.0+gc091e9bcde73, vecorel-cli 0.4.4 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2022-2_polygon.gpkg.zip>
+- 2023: converted 2026-12-08 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2023-2_polygon.gpkg.zip>
+- 2024: converted 2026-12-08 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2024-2_polygon.gpkg.zip>
+- 2025: converted 2026-12-08 with fiboa-cli 0.30.0+gc091e9bcde73, vecorel-cli 0.4.4 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2025-2_polygon.gpkg.zip>
+- 2026: converted 2026-12-08 with fiboa-cli 0.30.0+gc091e9bcde73, vecorel-cli 0.4.4 from <https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2026-1_polygon.gpkg.zip>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
 
 ## License
 
-CC-BY-4.0. Attribute the data to Agrarmarkt Austria. The 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_at`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.
+CC-BY-4.0. Attribute the data to Agrarmarkt Austria. The 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Agrarmarkt Austria, converter `ec_at`), under CC-BY-4.0; attribution: Agrarmarkt Austria; European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.

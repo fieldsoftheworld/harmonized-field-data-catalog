@@ -4,6 +4,6 @@ Germany, North Rhine-Westphalia field boundaries (2019, 2020, 2021, 2022, 2023, 
 
 - Latest: https://data.source.coop/ftw/harmonized-field-data/de_nrw/latest/de_nrw.parquet
 - All editions: s3://ftw/harmonized-field-data/de_nrw/year=*/*.parquet (S3 via endpoint https://data.source.coop, path style, anonymous; hive_partitioning=true adds `year`)
-- CRS EPSG:25832; `metrics:area` in m²; `year` = edition, `id` unique per edition only.
-- Columns: hcat:name, id, crop:name, hcat:name_en, inspire:id, crop:code, geometry, metrics:area, hcat:code, determination:datetime, flik, bbox
+- CRS EPSG:3035 in 2019, 2020, 2021, 2022 and 2023, EPSG:25832 in 2026; `metrics:area` in m²; `year` = edition, `id` unique per edition only.
+- Columns: geometry, id, inspire:id, flik, determination:datetime, crop:code, crop:name, metrics:area, hcat:name_en, hcat:name, hcat:code, bbox, collection
 - Docs: https://source.coop/ftw/harmonized-field-data/de_nrw/README.md, agent guide https://source.coop/ftw/harmonized-field-data/de_nrw/AGENTS.md, STAC https://data.source.coop/ftw/harmonized-field-data/de_nrw/collection.json

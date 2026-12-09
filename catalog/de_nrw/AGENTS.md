@@ -11,13 +11,13 @@ Germany, North Rhine-Westphalia field boundaries in the [fiboa](https://github.c
 
 ## Quirks that produce silently wrong answers
 
-- **CRS is EPSG:25832, not WGS84.** `ST_Area`/`ST_Distance` return units of that CRS; transform with `ST_Transform` if you need lon/lat, or use `metrics:area`.
+- **The CRS differs between editions, none of them WGS84:** EPSG:3035 in 2019, 2020, 2021, 2022 and 2023, EPSG:25832 in 2026. `ST_Area`/`ST_Distance` return units of each edition's CRS; transform each to one CRS with `ST_Transform(geometry, <source CRS>, <target CRS>, always_xy := true)` (without `always_xy`, DuckDB reads EPSG:4326 as lat/lon) before combining editions in one geometry operation, or use `metrics:area`.
 - **`metrics:area` is in square metres** (source column `AREA_HA`, hectares × 10 000; where the source value is missing or 0 the converter computed it from the geometry, in EPSG:6933 when the CRS is not metric). Divide by 10 000 for hectares.
 - **`year` is the year the boundaries represent**: the declaration year or season of a register, the year a snapshot was taken, or (for a source covering several years) the year of each field's own `determination:datetime`. `determination:datetime`, where present, is the source's own date for a field.
 - **`id` is only guaranteed unique within one edition** (fiboa requires uniqueness per file; it is the source column `ID`). Whether an id persists across editions is not verified here; do not join editions on it without checking.
-- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`None`) have `NULL`. 565 of the 743,072 rows of the 2026 edition (0.08%) have none, so a query that filters or groups on crop silently leaves them out.
+- **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`de_nrw_2021.csv`) have `NULL`. 627 of the 744,193 rows of the 2026 edition (0.08%) have none, so a query that filters or groups on crop silently leaves them out.
 - **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `DE`, `admin:subdivision_code` = `NW`, `crop:code_list` = `https://raw.githubusercontent.com/maja601/EuroCrops/refs/heads/main/csvs/country_mappings/de_nrw_2021.csv` (2026 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
-- **Not every edition comes from the same source.** The 2019, 2020, 2021, 2022 and 2023 editions, which the source above does not offer, come from Field blocks for North Rhine-Westphalia (NRW), Germany — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_de_nrw`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.
+- **Not every edition comes from the same source.** The 2019, 2020, 2021, 2022 and 2023 editions, which the source above does not offer, come from Field blocks for North Rhine-Westphalia (NRW), Germany — EuroCrops V2 (Land Nordrhein-Westfalen / Open.NRW, converter `ec_de_nrw`), under CC-BY-4.0; attribution: Land Nordrhein-Westfalen / Open.NRW; European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.
 
 ## Tested queries
 
@@ -35,7 +35,7 @@ GROUP BY year ORDER BY year;
 -- 2021 | 734863 | 1490920.0
 -- 2022 | 737376 | 1485190.0
 -- 2023 | 748208 | 1473576.0
--- 2026 | 743072 | 1460343.0
+-- 2026 | 744193 | 1460020.0
 ```
 
 Largest crop groups in the latest edition (HCAT level 3 = first 6 digits):
@@ -47,11 +47,11 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/de_nrw/lat
 WHERE "hcat:code" IS NOT NULL
 GROUP BY 1 ORDER BY hectares DESC LIMIT 5;
 -- hcat_group | most_common_name | fields | hectares
--- 330101 | winter_common_soft_wheat | 171670 | 550261.0
--- 330200 | pasture_meadow_grassland_grass | 316272 | 442954.0
--- 330109 | green_silo_maize | 75221 | 208356.0
--- 330106 | winter_rapeseed_rape | 17583 | 62983.0
--- 330129 | sugar_beet | 13014 | 54120.0
+-- 330101 | winter_common_soft_wheat | 171705 | 550169.0
+-- 330200 | pasture_meadow_grassland_grass | 317039 | 443157.0
+-- 330109 | green_silo_maize | 75330 | 208272.0
+-- 330106 | winter_rapeseed_rape | 17569 | 62918.0
+-- 330129 | sugar_beet | 13030 | 54152.0
 ```
 
 Fields within 500 m of a point given in lon/lat, transforming the point into the data's CRS instead of the data into WGS84:

@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Germany, North Rhine-Westphalia — 2019",
-    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`de_nrw-2019.parquet`, 728,203 fields) and its PMTiles. Partition `year=2019` of the collection's hive layout. The dataset's own source has no 2019 edition; this one is Field blocks for North Rhine-Westphalia (NRW), Germany — EuroCrops V2, converted with `ec_de_nrw`. The terms are that source's own: see `license`, `attribution` and `providers` on this item.",
+    "description": "Field boundaries of the 2019 edition of this dataset, one GeoParquet file (`de_nrw-2019.parquet`, 728,203 fields). Partition `year=2019` of the collection's hive layout. The dataset's own source has no 2019 edition; this one is Field blocks for North Rhine-Westphalia (NRW), Germany — EuroCrops V2, converted with `ec_de_nrw`. The terms are that source's own: see `license`, `attribution` and `providers` on this item.",
     "datetime": null,
     "start_datetime": "2019-01-01T00:00:00Z",
     "end_datetime": "2019-01-01T00:00:00Z",
@@ -51,14 +51,19 @@
     "proj:code": "EPSG:3035",
     "table:columns": [
       {
-        "name": "metrics:area",
-        "type": "float",
-        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
         "name": "geometry",
         "type": "binary",
         "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "crop:code",
@@ -86,32 +91,37 @@
         "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
-        "name": "id",
-        "type": "string",
-        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "collection",
+        "type": "string",
+        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 728203,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.4.0"
+      "fiboa-cli": "0.30.0+gc091e9bcde73",
+      "vecorel-cli": "0.4.4"
     },
     "license": "CC-BY-4.0",
-    "attribution": "European Commission, Joint Research Centre — EuroCropsV2",
+    "attribution": "Land Nordrhein-Westfalen / Open.NRW; European Commission, Joint Research Centre — EuroCropsV2",
     "providers": [
       {
-        "name": "Joint Research Centre, European Commission",
+        "name": "Land Nordrhein-Westfalen / Open.NRW",
         "roles": [
           "producer",
           "licensor"
         ],
-        "url": "https://data.jrc.ec.europa.eu/dataset/b9fb9e67-78a9-4327-9d59-39a928d812d3"
+        "url": "https://www.opengeodata.nrw.de/produkte/umwelt_klima/bodennutzung/landwirtschaft/"
       }
     ]
   },
@@ -125,8 +135,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 286751183,
-      "file:checksum": "1220492a4fae1a65b27d027fa9467301d3a4e2d88bd2d89a9f7f3f05a878d77d1a34",
+      "file:size": 286769337,
+      "file:checksum": "122053ff6147ee1dcfbaf811d4894aef2bbd81f935391ad4840c690375aa0e7a42ac",
       "proj:code": "EPSG:3035"
     }
   },
@@ -154,7 +164,7 @@
     },
     {
       "rel": "via",
-      "href": "https://data.jrc.ec.europa.eu/dataset/b9fb9e67-78a9-4327-9d59-39a928d812d3",
+      "href": "https://www.opengeodata.nrw.de/produkte/umwelt_klima/bodennutzung/landwirtschaft/",
       "type": "text/html",
       "title": "Original source (publisher page)"
     },

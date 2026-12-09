@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          7.84810926507402,
-          53.350217099476836
+          7.8719764832453,
+          53.36108103936298
         ],
         [
-          11.348185901330078,
-          53.350217099476836
+          11.312513409284533,
+          53.36108103936298
         ],
         [
-          11.348185901330078,
-          55.04186394085969
+          11.312513409284533,
+          55.04581070697736
         ],
         [
-          7.84810926507402,
-          55.04186394085969
+          7.8719764832453,
+          55.04581070697736
         ],
         [
-          7.84810926507402,
-          53.350217099476836
+          7.8719764832453,
+          53.36108103936298
         ]
       ]
     ]
   },
   "bbox": [
-    7.84810926507402,
-    53.350217099476836,
-    11.348185901330078,
-    55.04186394085969
+    7.8719764832453,
+    53.36108103936298,
+    11.312513409284533,
+    55.04581070697736
   ],
   "properties": {
     "title": "Germany, Schleswig-Holstein — 2025",
-    "description": "Field boundaries of the 2025 edition of this dataset, one GeoParquet file (`de_sh-2025.parquet`, 195,747 fields) and its PMTiles. Partition `year=2025` of the collection's hive layout.",
+    "description": "Field boundaries of the 2025 edition of this dataset, one GeoParquet file (`de_sh-2025.parquet`, 195,747 fields). Partition `year=2025` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2025-01-01T00:00:00Z",
     "end_datetime": "2025-01-01T00:00:00Z",

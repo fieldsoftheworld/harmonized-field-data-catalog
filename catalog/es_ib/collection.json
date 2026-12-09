@@ -57,7 +57,7 @@
       "interval": [
         [
           "2022-02-01T00:00:00Z",
-          "2026-05-01T00:00:00Z"
+          "2026-08-01T00:00:00Z"
         ]
       ]
     }
@@ -69,16 +69,6 @@
   },
   "table:columns": [
     {
-      "name": "crop:code",
-      "type": "string",
-      "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-    },
-    {
-      "name": "determination:datetime",
-      "type": "timestamp[ms, tz=UTC]",
-      "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
       "name": "id",
       "type": "string",
       "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
@@ -89,24 +79,19 @@
       "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
+      "name": "admin_municipality_code",
+      "type": "string",
+      "description": "Carried over from the source column `MUNICIPIO`; the publisher documents no meaning for it."
+    },
+    {
       "name": "metrics:area",
       "type": "float",
       "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     },
     {
-      "name": "collection",
+      "name": "crop:code",
       "type": "string",
-      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-    },
-    {
-      "name": "crop:name_en",
-      "type": "string",
-      "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-    },
-    {
-      "name": "admin_municipality_code",
-      "type": "string",
-      "description": "Carried over from the source column `MUNICIPIO`; the publisher documents no meaning for it."
+      "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
       "name": "crop:name",
@@ -114,24 +99,62 @@
       "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
     },
     {
+      "name": "crop:name_en",
+      "type": "string",
+      "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name_en",
+      "type": "string",
+      "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:name",
+      "type": "string",
+      "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
+      "name": "hcat:code",
+      "type": "uint32",
+      "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
+    },
+    {
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "collection",
+      "type": "string",
+      "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "determination:datetime",
+      "type": "timestamp[ms, tz=UTC]",
+      "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     }
   ],
   "table:primary_geometry": "geometry",
-  "table:row_count": 349087,
+  "table:row_count": 350127,
   "partition:scheme": "hive",
   "partition:strategy": "temporal",
   "partition:keys": [
     {
       "name": "year",
       "type": "int32",
-      "description": "Edition year of the source dataset (the converter variant). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
+      "description": "The year the boundaries represent (the season, declaration or snapshot year). Not a column in the files; DuckDB adds it with hive_partitioning=true. Expand the glob through S3 (endpoint data.source.coop, path style); plain https has no listing."
     }
   ],
   "partition:file_count": 5,
   "partition:glob": "s3://ftw/harmonized-field-data/es_ib/year=*/*.parquet",
+  "storage:schemes": {
+    "source-coop": {
+      "type": "custom-s3",
+      "platform": "https://data.source.coop",
+      "region": "us-west-2",
+      "bucket": "ftw"
+    }
+  },
   "assets": {
     "data": {
       "href": "./latest/es_ib.parquet",
@@ -141,21 +164,32 @@
       "roles": [
         "data"
       ],
-      "file:size": 139110439,
-      "file:checksum": "1220d29a7b11b8b1eca1c74fa025537024470a84e4af657f2074548e3d4a572ec9b1",
+      "file:size": 139878359,
+      "file:checksum": "12207523b00b74c55c6b737e6329dadf821b766e75ba57fdd59a9ddf3cc4be2fc082",
       "proj:code": "EPSG:4326",
       "processing:software": {
-        "fiboa-cli": "0.21.0",
-        "vecorel-cli": "0.2.16"
+        "fiboa-cli": "0.30.0+gc091e9bcde73",
+        "vecorel-cli": "0.4.4"
       }
+    },
+    "style-hcat-crops": {
+      "href": "./styles/hcat-crops.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Crops (HCAT)",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "description": "Fields coloured by harmonized crop (EuroCrops HCAT code, `hcat:code`). The 8 crops covering the most area are named, everything else is grey. Colours follow the fiboa.org crop map palette.",
+      "file:size": 1994,
+      "file:checksum": "122058c129453deb82d6170980c15cabd2ece9e9bc4ebf6118d917af9ab82f11ff32"
     },
     "style-field-size": {
       "href": "./styles/field-size.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Field size (ha)",
       "roles": [
-        "style",
-        "default"
+        "style"
       ],
       "description": "Fields shaded light to dark by area in hectares (metrics:area / 10 000). Stops at 0.1, 0.25, 0.5 ha, the nice values nearest this dataset's 20th/40th/60th/80th percentiles so each class holds a similar share of fields.",
       "file:size": 1205,
@@ -176,23 +210,23 @@
       "href": "./year=2026/es_ib-2026.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Spain Balearic Islands — latest edition (2026) (PMTiles)",
+      "description": "PMTiles vector tiles of the 2026 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`.",
       "roles": [
         "visual"
       ],
-      "file:size": 68796549,
-      "file:checksum": "1220ea52afd65530528ff93b5b8121e75e0711d07c0991f0bb46f74b8df12e77df5a",
-      "description": "PMTiles vector tiles of the 2026 edition, for rendering this collection's styles (`styles/`) in a web map. The underlying GeoParquet is the `data` asset and `partition:glob`."
+      "file:size": 70227692,
+      "file:checksum": "12205cf8c20c8bb95dd50375cd132f1f1b241595ca0145c4fcbcb77a3a41f71184da"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
       "type": "image/jpeg",
       "title": "Preview of the collection's default style.",
+      "description": "Static JPEG image rendered from the collection's default style, with no basemap.",
       "roles": [
         "thumbnail"
       ],
       "file:size": 294338,
-      "file:checksum": "12201d05c5084d98ded1793eaafd17724253413798f9d8e48811bca03430227d5775",
-      "description": "Static JPEG image rendered from the collection's default style, with no basemap."
+      "file:checksum": "12201d05c5084d98ded1793eaafd17724253413798f9d8e48811bca03430227d5775"
     }
   },
   "links": [
@@ -276,24 +310,17 @@
       "title": "Spain Balearic Islands — 2026"
     }
   ],
-  "updated": "2026-09-13T00:22:24Z",
+  "updated": "2026-12-08T21:29:56Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "es_ib": [
-      "https://vecorel.org/specification/v0.1.0/schema.yaml",
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
+      "https://fiboa.org/specification/v0.3.0/schema.yaml",
       "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
-      "https://fiboa.org/specification/v0.3.0/schema.yaml"
+      "https://vecorel.org/specification/v0.1.0/schema.yaml"
     ]
   },
-  "attribution": "Govern de les Illes Balears",
-  "storage:schemes": {
-    "source-coop": {
-      "type": "custom-s3",
-      "platform": "https://data.source.coop",
-      "region": "us-west-2",
-      "bucket": "ftw"
-    }
-  }
+  "attribution": "Govern de les Illes Balears"
 }

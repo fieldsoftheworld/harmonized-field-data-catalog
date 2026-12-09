@@ -13,7 +13,7 @@
   ],
   "id": "at",
   "title": "Field boundaries for Austria",
-  "description": "**Crop Field boundaries for Austria - INVEKOS Schläge Österreich.**\n\nThis layer includes all field uses recorded by the applicants, which serve as the basis for the funding process. A field\nis a contiguous area of a piece of land that is cultivated for a growing season with only one crop (field use type) and\nuniform management requirements or as a landscape element type in accordance with Annex 1 of the regulation of the responsible\nFederal Ministry with horizontal rules for the area of the Common Agricultural Policy (Horizontal CAP Regulation)\nStF: BGBl. II No. 100/2015 or is simply maintained in good agricultural and ecological condition in accordance with\nArt. 94 of Regulation (EU) No. 1306/2013 and is digitized in the GIS as a polygon or as a point.\n\nThis collection holds 12 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/at/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2026). Geometries are kept in the source CRS: EPSG:3035 in 2015, 2016 and 2017, a CRS without an authority code in 2018, 2019 and 2020, EPSG:31287 in 2021, 2022, 2023, 2024, 2025 and 2026. Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/at/AGENTS.md).\n\nThe 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Joint Research Centre, European Commission, converter `ec_at`), under CC-BY-4.0; attribution: European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
+  "description": "**Crop Field boundaries for Austria - INVEKOS Schläge Österreich.**\n\nThis layer includes all field uses recorded by the applicants, which serve as the basis for the funding process. A field\nis a contiguous area of a piece of land that is cultivated for a growing season with only one crop (field use type) and\nuniform management requirements or as a landscape element type in accordance with Annex 1 of the regulation of the responsible\nFederal Ministry with horizontal rules for the area of the Common Agricultural Policy (Horizontal CAP Regulation)\nStF: BGBl. II No. 100/2015 or is simply maintained in good agricultural and ecological condition in accordance with\nArt. 94 of Regulation (EU) No. 1306/2013 and is digitized in the GIS as a polygon or as a point.\n\nThis collection holds 12 editions (2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026), one GeoParquet file per year under `year=<year>/` (hive layout). Read them all at once with the partition glob `s3://ftw/harmonized-field-data/at/year=*/*.parquet` (S3 through the Source Cooperative proxy, endpoint `https://data.source.coop`; plain https cannot expand `*`); the `data` asset is a copy of the latest edition (2026). Geometries are kept in the source CRS: EPSG:3035 in 2015, 2016 and 2017, a CRS without an authority code in 2018, 2019 and 2020, EPSG:31287 in 2021, 2022, 2023, 2024, 2025 and 2026. Converted with [fiboa-cli](https://github.com/fiboa/cli) into the [fiboa](https://github.com/fiboa/specification) schema; tested queries are in the collection's [AGENTS.md](https://source.coop/ftw/harmonized-field-data/at/AGENTS.md).\n\nThe 2015, 2016 and 2017 editions, which the source above does not offer, come from Field boundaries for Austria — EuroCrops V2 (Agrarmarkt Austria, converter `ec_at`), under CC-BY-4.0; attribution: Agrarmarkt Austria; European Commission, Joint Research Centre — EuroCropsV2; their items carry those terms.\n\nBoundaries are declared: they come from farmers' subsidy applications, or from the parcel register built on those declarations.",
   "boundaries": "declared",
   "keywords": [
     "Austria",
@@ -35,14 +35,6 @@
       "url": "https://geometadatensuche.inspire.gv.at/metadatensuche/inspire/api/records/9db8a0c3-e92a-4df4-9d55-8210e326a7ed"
     },
     {
-      "name": "Joint Research Centre, European Commission",
-      "roles": [
-        "producer",
-        "licensor"
-      ],
-      "url": "https://data.jrc.ec.europa.eu/dataset/b9fb9e67-78a9-4327-9d59-39a928d812d3"
-    },
-    {
       "name": "Fields of the World",
       "url": "https://fieldsofthe.world",
       "roles": [
@@ -55,9 +47,9 @@
     "spatial": {
       "bbox": [
         [
-          9.405290334050287,
-          46.34587798618984,
-          17.232237933779267,
+          9.531354718894601,
+          46.40140149518497,
+          17.160517932934837,
           49.01793115514
         ]
       ]
@@ -164,11 +156,11 @@
       "roles": [
         "data"
       ],
-      "file:size": 851177674,
-      "file:checksum": "12200aa98ac59ef6685ced70e064bf6389b22ff357ae84fdf0676ffcc6bd2353db7b",
+      "file:size": 851187876,
+      "file:checksum": "122066bd3460ea6c750195ab909672b9c0760f0b25e00dd21fe503072e6bc98d2d6d",
       "proj:code": "EPSG:31287",
       "processing:software": {
-        "fiboa-cli": "0.30.0+g58c3ab4f9555",
+        "fiboa-cli": "0.30.0+gc091e9bcde73",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -214,8 +206,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 640028819,
-      "file:checksum": "12206ad458e46c6ce90e1fa494f2ef5729df0134e166f3893c5b38143f96a7301bbe"
+      "file:size": 640710670,
+      "file:checksum": "12200187ba4892986afbb3a9117063cf1068cc3e1add2e0ae5c65f360cd099bdf2a6"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -358,15 +350,15 @@
       "title": "Austria — 2026"
     }
   ],
-  "updated": "2026-12-06T22:35:02Z",
+  "updated": "2026-12-08T22:33:18Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "at": [
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
-      "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://fiboa.org/crop-extension/v0.2.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
+      "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml"
     ]
   }

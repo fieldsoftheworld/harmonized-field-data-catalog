@@ -99,12 +99,17 @@
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "collection",
+        "type": "string",
+        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 2949054,
     "processing:software": {
-      "fiboa-cli": "0.30.0+g58c3ab4f9555",
+      "fiboa-cli": "0.30.0+gc091e9bcde73",
       "vecorel-cli": "0.4.4"
     }
   },
@@ -118,8 +123,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 852284642,
-      "file:checksum": "1220ae1d3fa0808dc17f70d536fb7114f18d5c226dc9d63b9ecc8e2e7d2b529b5e21",
+      "file:size": 852297695,
+      "file:checksum": "1220821e0cbcdc8dde8c740bf0f3a78919eed067d1321d02668e58f48ffbca19a8cf",
       "proj:code": "EPSG:31287"
     }
   },
