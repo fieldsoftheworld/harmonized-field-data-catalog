@@ -27,6 +27,8 @@ Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/
 
 The latest edition is also available at a stable path: [cz/latest/cz.parquet](https://data.source.coop/ftw/harmonized-field-data/cz/latest/cz.parquet). All editions together through the S3 glob `s3://ftw/harmonized-field-data/cz/year=*/*.parquet` (see the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/cz/AGENTS.md) for the DuckDB setup; plain https cannot expand `*`).
 
+AgriGIS no longer serves these editions. They are the files fiboa-cli 0.21.0 and vecorel-cli 0.2.16 converted on 2026-09-12, with `hcat:name` 'parsley' corrected to HCAT's 'parsly' and, in 2019-2022, `determination:datetime` added as a column; the software and conversion dates this catalog gives for them are those of that rebuild.
+
 ## Columns
 
 | Column | Type | Description |

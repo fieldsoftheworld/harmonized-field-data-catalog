@@ -17,6 +17,7 @@ Czech field boundaries in the [fiboa](https://github.com/fiboa/specification) sc
 - **`id` is only guaranteed unique within one edition** (fiboa requires uniqueness per file; it is the source column `ZAKRES_ID`). Whether an id persists across editions is not verified here; do not join editions on it without checking.
 - **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`cz_2023.csv`) have `NULL`. All 415,300 rows of the 2026 edition carry one.
 - **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `CZ`, `crop:code_list` = `https://raw.githubusercontent.com/maja601/EuroCrops/refs/heads/main/csvs/country_mappings/cz_2023.csv` (2026 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
+- AgriGIS no longer serves these editions. They are the files fiboa-cli 0.21.0 and vecorel-cli 0.2.16 converted on 2026-09-12, with `hcat:name` 'parsley' corrected to HCAT's 'parsly' and, in 2019-2022, `determination:datetime` added as a column; the software and conversion dates this catalog gives for them are those of that rebuild.
 
 ## Tested queries
 
