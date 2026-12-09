@@ -148,7 +148,6 @@ rebuilt with it; until then they are debt, not expected differences:
 
 | Collection | Columns | Editions with them | Cause |
 |---|---|---|---|
-| `cz` | `determination:datetime` | 2023– | one value per edition in 2019–2022 |
 | `es_cb` | `metrics:area` | 2010–2014, 2016, 2020, 2023 | no area in the other layers; fiboa-cli measures a missing area since fiboa/cli#323, after these builds |
 | `hr` | `collection` | 2011–2023 | vecorel-cli 0.2.16 wrote it, 0.4 (2024) does not |
 <!-- partition-schemas:end -->
