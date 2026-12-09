@@ -28,6 +28,9 @@ newest edition of every part into one ``latest/<id>.pmtiles``. A part without
 years is converted once into ``tmp/`` and filed under the most frequent year of
 its ``determination:datetime``. The row-count check runs per part.
 
+A dataset with ``hcat_names`` gets those HCAT names in ``hcat:name`` (fix_hcat_names),
+for editions an older fiboa-cli spelled otherwise and that cannot be converted again.
+
 A dataset with ``backfill`` converts the years its own source lacks with
 another converter, filed like its own editions (``year=<Y>/<id>-<Y>.parquet``);
 that converter's metadata goes to ``converters/<converter>.json``.
@@ -259,8 +262,59 @@ def keep_collection_columns(parquet: Path) -> bool:
     return True
 
 
-def finish_edition(parquet: Path) -> None:
-    """What every staged edition passes after conversion: the shared columns, then ``fiboa validate``."""
+HCAT_CODE, HCAT_NAME = "hcat:code", "hcat:name"
+
+
+def fix_hcat_names(parquet: Path, names: dict[str, str]) -> int:
+    """Set ``hcat:name`` to ``names[hcat:code]`` where it differs; the number of rows changed.
+
+    For editions that an older fiboa-cli converted with a name HCAT spells otherwise
+    and whose source is gone, so they cannot be converted again (``hcat_names`` in
+    datasets.yaml). Rewritten row group by row group, like append_constant_columns(),
+    keeping the schema, its metadata, the compression and the row groups; a file with
+    nothing to change is not rewritten.
+    """
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+
+    source = pq.ParquetFile(parquet)
+    schema = source.schema_arrow
+    if not names or HCAT_CODE not in schema.names or HCAT_NAME not in schema.names:
+        return 0
+    codes = pa.array(list(names), pa.string())
+    fixed = pa.array(list(names.values()), pa.string())
+
+    def corrected(group):
+        code = pc.cast(group[HCAT_CODE], pa.string())
+        wanted = pc.take(fixed, pc.index_in(code, value_set=codes))
+        change = pc.and_kleene(pc.is_valid(wanted), pc.not_equal(pc.fill_null(group[HCAT_NAME], ""), wanted))
+        change = pc.fill_null(change, False)
+        name = pc.if_else(change, wanted, group[HCAT_NAME]).cast(schema.field(HCAT_NAME).type)
+        return group.set_column(group.schema.get_field_index(HCAT_NAME), schema.field(HCAT_NAME), name), pc.sum(change).as_py() or 0
+
+    groups = source.metadata.num_row_groups
+    if not sum(corrected(source.read_row_group(i, columns=[HCAT_CODE, HCAT_NAME]))[1] for i in range(groups)):
+        return 0
+    compression = source.metadata.row_group(0).column(0).compression.lower()
+    partial = parquet.with_name(parquet.name + ".partial")
+    changed = 0
+    try:
+        with pq.ParquetWriter(partial, schema, compression=compression, compression_level=compression_level(compression)) as writer:
+            for i in range(groups):
+                group, n = corrected(source.read_row_group(i))
+                changed += n
+                writer.write_table(group, row_group_size=max(group.num_rows, 1))
+        os.replace(partial, parquet)
+    finally:
+        partial.unlink(missing_ok=True)
+    print(f"{parquet.name}: hcat:name corrected in {changed:,} rows ({', '.join(f'{c} {n!r}' for c, n in names.items())})", flush=True)
+    return changed
+
+
+def finish_edition(parquet: Path, hcat_names: dict[str, str] | None = None) -> None:
+    """What every staged edition passes after conversion: HCAT names, the shared columns, then ``fiboa validate``."""
+    fix_hcat_names(parquet, hcat_names or {})
     keep_collection_columns(parquet)
     run([*FIBOA_CMD, "validate", "-n", "-1", str(parquet)])
 
@@ -273,6 +327,7 @@ def stage(
     converter_id: str | None = None,
     split_years: list[str] | None = None,
     command: str | None = None,
+    hcat_names: dict[str, str] | None = None,
 ) -> None:
     """One edition, filed as <id>-<year> also when another converter backfills it.
 
@@ -293,7 +348,7 @@ def stage(
             write_year_split(split_source(dataset_id, command), year, split_years, parquet)
         else:
             convert(command, parquet, year if has_variants else None)
-    finish_edition(parquet)
+    finish_edition(parquet, hcat_names)
 
     # only the newest edition is rendered in the browser; tiles for older
     # editions would double the storage without ever being seen
@@ -386,6 +441,8 @@ def make_pmtiles(sources: Path | list[Path], pmtiles: Path, layer: str, attribut
     """Tile one or more GeoParquet files into one layer (ogr2ogr, one after another, into tippecanoe)."""
     sources = [sources] if isinstance(sources, Path) else sources
     pmtiles.parent.mkdir(parents=True, exist_ok=True)
+    # tippecanoe refuses to overwrite a tileset, and stage() tiles again when the edition changed
+    pmtiles.unlink(missing_ok=True)
     # tippecanoe ignores $TMPDIR and spills into /tmp, which is often a small partition
     tmp = ["-t", os.environ["TMPDIR"]] if os.environ.get("TMPDIR") else []
     extra = ["--attribution", attribution] if attribution else []
@@ -537,6 +594,7 @@ def prepare(ds: Dataset, only_year: str | None, skip_convert: bool) -> list[str]
                 converter_id=ds.converter(year),
                 split_years=ds.years if ds.split_by_year else None,
                 command=ds.command(year),
+                hcat_names=ds.hcat_names,
             )
         if ds.split_by_year and not only_year:
             split_source_path(ds.id).unlink(missing_ok=True)

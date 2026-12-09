@@ -7,7 +7,7 @@ The cropfields of Czech (Plodina)
 - **Editions:** 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026 (one GeoParquet per year)
 - **Fields in the latest edition (2026):** 415,300
 - **Coordinate reference system:** EPSG:4258 (as published by the source; not reprojected)
-- **Converted with:** fiboa-cli 0.21.0, vecorel-cli 0.2.16 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/cz.py))
+- **Converted with:** fiboa-cli 0.30.0+gc091e9bcde73, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/cz.py))
 - **Data survey:** [CZ.md](https://github.com/fiboa/data-survey/blob/main/data/CZ.md)
 
 Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/harmonized-field-data/cz/collection.json), or start from the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/cz/AGENTS.md) for tested queries.
@@ -26,6 +26,8 @@ Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/
 | 2026 | 415,300 | [321.8 MB](https://data.source.coop/ftw/harmonized-field-data/cz/year=2026/cz-2026.parquet) | [143.4 MB](https://data.source.coop/ftw/harmonized-field-data/cz/year=2026/cz-2026.pmtiles) | [cz-2026.json](https://data.source.coop/ftw/harmonized-field-data/cz/year=2026/cz-2026.json) |
 
 The latest edition is also available at a stable path: [cz/latest/cz.parquet](https://data.source.coop/ftw/harmonized-field-data/cz/latest/cz.parquet). All editions together through the S3 glob `s3://ftw/harmonized-field-data/cz/year=*/*.parquet` (see the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/cz/AGENTS.md) for the DuckDB setup; plain https cannot expand `*`).
+
+AgriGIS no longer serves these editions. They are the files fiboa-cli 0.21.0 and vecorel-cli 0.2.16 converted on 2026-09-12, with `hcat:name` 'parsley' corrected to HCAT's 'parsly' and, in 2019-2022, `determination:datetime` added as a column; the software and conversion dates this catalog gives for them are those of that rebuild.
 
 ## Columns
 
@@ -63,16 +65,16 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/cz/latest/
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Czech Ministry of Agriculture (Ministr Zemědělství)](https://mze.gov.cz/public/portal/mze/farmar/LPIS) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.21.0, vecorel-cli 0.2.16:
+This catalog is a mirror: the data is produced and licensed by [Czech Ministry of Agriculture (Ministr Zemědělství)](https://mze.gov.cz/public/portal/mze/farmar/LPIS) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0+gc091e9bcde73, vecorel-cli 0.4.4:
 
-- 2019: converted 2026-09-12 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/9cbc2b4429704b73863596fa5f488d27/data>
-- 2020: converted 2026-09-12 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/c843561778b44b308485aafdbb813d76/data>
-- 2021: converted 2026-09-12 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/c662c15b70794a06937096be54c095ab/data>
-- 2022: converted 2026-09-12 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/791cd91c4f354c9085173fc267b2be4d/data>
-- 2023: converted 2026-09-12 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/d9a6e306fe534a059519fdf788da1df6/data>
-- 2024: converted 2026-09-12 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/1b315e81ce474b3b808b4940808bb106/data>
-- 2025: converted 2026-09-12 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/2cac84bb1f5245598f0334c6011ef5a6/data>
-- 2026: converted 2026-09-12 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/7bcdda9b19724faba447585683c4cfd1/data>
+- 2019: converted 2026-12-09 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/9cbc2b4429704b73863596fa5f488d27/data>
+- 2020: converted 2026-12-09 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/c843561778b44b308485aafdbb813d76/data>
+- 2021: converted 2026-12-09 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/c662c15b70794a06937096be54c095ab/data>
+- 2022: converted 2026-12-09 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/791cd91c4f354c9085173fc267b2be4d/data>
+- 2023: converted 2026-12-09 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/d9a6e306fe534a059519fdf788da1df6/data>
+- 2024: converted 2026-12-09 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/1b315e81ce474b3b808b4940808bb106/data>
+- 2025: converted 2026-12-09 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/2cac84bb1f5245598f0334c6011ef5a6/data>
+- 2026: converted 2026-12-09 from <https://agrigis.gov.cz/portal/sharing/rest/content/items/7bcdda9b19724faba447585683c4cfd1/data>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
 

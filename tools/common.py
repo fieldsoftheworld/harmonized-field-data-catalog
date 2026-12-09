@@ -128,6 +128,10 @@ class Dataset:
     # `converter:` the fiboa-cli command, when it is not the collection id (india_10k_ml
     # writes the collection in_10k_ml); the collection is still checked against `id`
     cli: str | None = None
+    # `hcat_names:` HCAT code -> the name HCAT gives it, for editions an older fiboa-cli
+    # wrote with another spelling and that can no longer be converted again (cz: their
+    # source is gone); build.py corrects hcat:name in the staged file (fix_hcat_names)
+    hcat_names: dict[str, str] = field(default_factory=dict)
 
     def converter(self, year: str) -> str:
         """The converter of an edition: the dataset's own, or the one that backfills that year."""
@@ -215,6 +219,11 @@ class Manifest:
             cli = spec.get("converter")
             if cli is not None and (not isinstance(cli, str) or parts):
                 sys.exit(f"datasets.yaml: {dataset_id} 'converter' must be a fiboa-cli command, and not with 'parts'")
+            hcat_names = spec.get("hcat_names") or {}
+            if not isinstance(hcat_names, dict) or not all(isinstance(v, str) and v for v in hcat_names.values()):
+                sys.exit(f"datasets.yaml: {dataset_id} hcat_names must map HCAT codes to names")
+            if hcat_names and "parts" in spec:
+                sys.exit(f"datasets.yaml: {dataset_id} 'hcat_names' is not applied to parts")
             boundaries = spec.get("boundaries")
             if boundaries not in BOUNDARIES:
                 sys.exit(
@@ -237,6 +246,7 @@ class Manifest:
                 title=spec.get("title"),
                 backfill=backfill,
                 cli=cli,
+                hcat_names={str(code): name for code, name in hcat_names.items()},
             )
         return cls(catalog=raw["catalog"], host=raw["host"], datasets=datasets)
 

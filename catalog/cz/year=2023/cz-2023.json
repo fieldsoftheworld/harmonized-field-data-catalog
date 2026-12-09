@@ -43,7 +43,7 @@
   ],
   "properties": {
     "title": "Czech — 2023",
-    "description": "Field boundaries of the 2023 edition of this dataset, one GeoParquet file (`cz-2023.parquet`, 397,798 fields) and its PMTiles. Partition `year=2023` of the collection's hive layout.",
+    "description": "Field boundaries of the 2023 edition of this dataset, one GeoParquet file (`cz-2023.parquet`, 397,798 fields). Partition `year=2023` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2023-08-23T00:00:00Z",
     "end_datetime": "2024-01-25T00:00:00Z",
@@ -114,8 +114,8 @@
     "table:primary_geometry": "geometry",
     "table:row_count": 397798,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+gc091e9bcde73",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "cz",
@@ -128,8 +128,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 350392661,
-      "file:checksum": "12205e74dabd133053b71792473b4daa0e05129ac504f8f814df417f70a2a9a6b7eb",
+      "file:size": 350392655,
+      "file:checksum": "1220ac491edc6a851e284303973edfe1067b51798c9fbb759fc64d7a98c13e50acd7",
       "proj:code": "EPSG:4258"
     }
   },
