@@ -441,6 +441,8 @@ def make_pmtiles(sources: Path | list[Path], pmtiles: Path, layer: str, attribut
     """Tile one or more GeoParquet files into one layer (ogr2ogr, one after another, into tippecanoe)."""
     sources = [sources] if isinstance(sources, Path) else sources
     pmtiles.parent.mkdir(parents=True, exist_ok=True)
+    # tippecanoe refuses to overwrite a tileset, and stage() tiles again when the edition changed
+    pmtiles.unlink(missing_ok=True)
     # tippecanoe ignores $TMPDIR and spills into /tmp, which is often a small partition
     tmp = ["-t", os.environ["TMPDIR"]] if os.environ.get("TMPDIR") else []
     extra = ["--attribution", attribution] if attribution else []
