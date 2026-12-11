@@ -45,7 +45,7 @@ Look at every thumbnail you generate. `thumbnail.py`'s blank-probe gate only pro
 
 ## Publishers and state
 
-Two publishers exist in the Portolan world. This repository uses the template's stateless `tools/publish.py` (size + MD5 against the bucket listing), not `portolan push` and its `versions.json`. Content-type changes need `--force`, because a listing does not carry content types. Publishing never deletes: remove stale objects in the bucket deliberately.
+Two publishers exist in the Portolan world. This repository uses the template's stateless `tools/publish.py` (size + MD5 against the bucket listing), not `portolan push` and its `versions.json`. Content-type changes need `--force`, because a listing does not carry content types. Publishing never deletes: remove stale objects in the bucket deliberately. `tools/orphans.py` lists the objects the catalog neither publishes nor links; it only reads, and what it lists includes files put next to the catalog by hand.
 
 ## Pointing back at this repository
 
