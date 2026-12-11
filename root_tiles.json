@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-08T16:37:28Z",
+  "built": "2026-12-11T14:42:56Z",
   "tylertoo": "0.7.1",
   "options": {
     "max_zoom": 14,
@@ -169,7 +169,7 @@
     {
       "collection": "de_bb",
       "file": "de_bb.parquet",
-      "rows": 181768
+      "rows": 181441
     },
     {
       "collection": "de_bb_block",
@@ -214,7 +214,7 @@
     {
       "collection": "de_nrw",
       "file": "de_nrw.parquet",
-      "rows": 743072
+      "rows": 744193
     },
     {
       "collection": "de_sax",
@@ -334,7 +334,7 @@
     {
       "collection": "es_ib",
       "file": "es_ib.parquet",
-      "rows": 349087
+      "rows": 350127
     },
     {
       "collection": "es_md",
@@ -507,7 +507,7 @@
       "rows": 2711
     }
   ],
-  "features": 166170802,
+  "features": 166172636,
   "empty_zooms": [
     0,
     1,
@@ -523,72 +523,72 @@
     {
       "zoom": 4,
       "tile_count": 18,
-      "level_feature_count": 3233,
+      "level_feature_count": 3234,
       "oversized_tiles": 0
     },
     {
       "zoom": 5,
       "tile_count": 49,
-      "level_feature_count": 117850,
+      "level_feature_count": 117846,
       "oversized_tiles": 5
     },
     {
       "zoom": 6,
       "tile_count": 168,
-      "level_feature_count": 1304545,
+      "level_feature_count": 1304551,
       "oversized_tiles": 43
     },
     {
       "zoom": 7,
       "tile_count": 573,
-      "level_feature_count": 4040373,
+      "level_feature_count": 4040414,
       "oversized_tiles": 163
     },
     {
       "zoom": 8,
       "tile_count": 1949,
-      "level_feature_count": 7581481,
-      "oversized_tiles": 430
+      "level_feature_count": 7581562,
+      "oversized_tiles": 429
     },
     {
       "zoom": 9,
       "tile_count": 6852,
-      "level_feature_count": 13073211,
+      "level_feature_count": 13073298,
       "oversized_tiles": 586
     },
     {
       "zoom": 10,
       "tile_count": 22668,
-      "level_feature_count": 21970140,
+      "level_feature_count": 21970396,
       "oversized_tiles": 463
     },
     {
       "zoom": 11,
       "tile_count": 72105,
-      "level_feature_count": 36682868,
-      "oversized_tiles": 62
+      "level_feature_count": 36683266,
+      "oversized_tiles": 64
     },
     {
       "zoom": 12,
       "tile_count": 235468,
-      "level_feature_count": 60782903,
+      "level_feature_count": 60783567,
       "oversized_tiles": 1
     },
     {
       "zoom": 13,
       "tile_count": 796844,
-      "level_feature_count": 100363595,
+      "level_feature_count": 100364680,
       "oversized_tiles": 0
     },
     {
       "zoom": 14,
-      "tile_count": 2728145,
-      "level_feature_count": 166170802,
+      "tile_count": 2728147,
+      "level_feature_count": 166172636,
       "oversized_tiles": 36
     }
   ],
-  "tiles": 3864847,
-  "oversized_tiles": 1789,
-  "file:size": 30316885241,
-  "file:checksum": "1220634d47eaa61bc51174209e6e2148a002c3c5b0e3c4fd4a5285cc6ddff43ffe65"
+  "tiles": 3864849,
+  "oversized_tiles": 1790,
+  "file:size": 30317743208,
+  "file:checksum": "12207a50e6c7b23df8f0f35b70e1e990943d28e092098b91e26f272494ba1e2f5bcb"
 }
