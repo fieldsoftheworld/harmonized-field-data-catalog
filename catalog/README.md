@@ -110,7 +110,7 @@ GROUP BY 1 ORDER BY 1;
 
 ## Map tiles of every collection
 
-[`harmonized-field-data.pmtiles`](https://data.source.coop/ftw/harmonized-field-data/harmonized-field-data.pmtiles) (26.8 GB) tiles the newest edition of 67 of the 79 collections (86 files; not yet `ai4sf_ml`, `br_ba_lem`, `br_conab`, `ca_prairies`, `de_thuenen`, `glocab`, `in_10k_ml`, `ke_ecaas`, `lacuna`, `rw_rwanda_ml`, `us_ca_scm`, `wri_trazo_ml`, `za_fusion_ml`, `zm_ecaas`, added after it was built) into one layer, `fields`: 169,368,086 features, 3,383,288 tiles from zoom 3 to 14, built 2026-10-07. Each collection's own PMTiles keep all its columns; this archive reprojects every file to lon/lat and keeps only the columns they share, so they fit one schema:
+[`harmonized-field-data.pmtiles`](https://data.source.coop/ftw/harmonized-field-data/harmonized-field-data.pmtiles) (28.2 GB) tiles the newest edition of all 79 collections (98 files) into one layer, `fields`: 166,170,802 features, 3,864,847 tiles from zoom 3 to 14, built 2026-12-08. Each collection's own PMTiles keep all its columns; this archive reprojects every file to lon/lat and keeps only the columns they share, so they fit one schema:
 
 `collection`, `id`, `metrics:area`, `crop:code`, `crop:name`, `hcat:code`, `hcat:name_en`.
 
@@ -118,24 +118,24 @@ A column a collection does not have is empty for its fields, and `collection` na
 
 Zoom 0, 1, 2 are empty: tylertoo's visibility gate drops every field at that scale.
 
-1,812 tiles exceeded tylertoo's 500 KB tile cap and dropped features to fit.
+1,789 tiles exceeded tylertoo's 500 KB tile cap and dropped features to fit.
 
 Built with [tylertoo](https://github.com/geoparquet-io/tylertoo) 0.7.1 (`max_zoom=14`, `row_group_size=50000`) by [tools/root_tiles.py](https://github.com/fieldsoftheworld/harmonized-field-data-catalog/blob/main/tools/root_tiles.py).
 
 | Zoom | Tiles | Features at this zoom |
 |---:|---:|---:|
-| 3 | 7 | 40 |
-| 4 | 14 | 2,552 |
-| 5 | 40 | 98,664 |
-| 6 | 132 | 995,181 |
-| 7 | 406 | 3,826,819 |
-| 8 | 1,333 | 7,625,837 |
-| 9 | 4,625 | 13,266,557 |
-| 10 | 16,343 | 22,345,416 |
-| 11 | 57,332 | 37,369,354 |
-| 12 | 199,997 | 61,936,879 |
-| 13 | 696,158 | 102,250,887 |
-| 14 | 2,406,901 | 169,368,086 |
+| 3 | 8 | 79 |
+| 4 | 18 | 3,233 |
+| 5 | 49 | 117,850 |
+| 6 | 168 | 1,304,545 |
+| 7 | 573 | 4,040,373 |
+| 8 | 1,949 | 7,581,481 |
+| 9 | 6,852 | 13,073,211 |
+| 10 | 22,668 | 21,970,140 |
+| 11 | 72,105 | 36,682,868 |
+| 12 | 235,468 | 60,782,903 |
+| 13 | 796,844 | 100,363,595 |
+| 14 | 2,728,145 | 166,170,802 |
 
 ## License
 

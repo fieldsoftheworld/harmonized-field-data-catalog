@@ -535,7 +535,7 @@
       "rel": "pmtiles",
       "href": "./harmonized-field-data.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Web map tiles: the newest edition of 67 collections (2026-10-07)",
+      "title": "Web map tiles: the newest edition of 79 collections (2026-12-08)",
       "pmtiles:layers": [
         "fields"
       ]
