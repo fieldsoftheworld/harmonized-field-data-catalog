@@ -65,6 +65,17 @@ DIR_PATTERN = re.compile(r"^(year=\d{4}|latest)$")
 # not in botocore's retryable set, so without this one bad part ends a batch that
 # takes hours, having already paid for the transfer of everything before it.
 UPLOAD_ATTEMPTS = 5
+PART_ATTEMPTS = 6
+
+
+def retry_part_on_520(response, attempts, **kwargs):
+    """Seconds to wait before sending the same part again, for botocore's needs-retry event.
+
+    Retrying the file instead starts it over, and a file of hundreds of parts then never lands.
+    """
+    if response is not None and response[0].status_code == 520 and attempts < PART_ATTEMPTS:
+        return min(2**attempts, 30)
+    return None
 
 
 def collect(dataset_id: str, prefix: str) -> list[Upload]:
@@ -146,6 +157,7 @@ def main() -> int:
     from boto3.s3.transfer import TransferConfig
 
     client = s3_client(config)
+    client.meta.events.register("needs-retry.s3.UploadPart", retry_part_on_520)
     # The part size is one of publish.PART_SIZES, so is_unchanged can reproduce the ETag.
     transfer = TransferConfig(multipart_threshold=UPLOAD_PART_BYTES, multipart_chunksize=UPLOAD_PART_BYTES, max_concurrency=8)
     failed = []
