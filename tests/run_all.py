@@ -18,6 +18,7 @@ TESTS = [
     "test_publish.py",
     "test_live_gate.py",
     "test_upload_data.py",
+    "test_orphans.py",
     "test_columns.py",
     "test_hcat_table.py",
     "test_stac_valid.py",
