@@ -222,6 +222,11 @@
       "name": "collection",
       "type": "string",
       "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+    },
+    {
+      "name": "determination:datetime",
+      "type": "timestamp[ms, tz=UTC]",
+      "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
     }
   ],
   "table:primary_geometry": "geometry",
@@ -254,11 +259,11 @@
       "roles": [
         "data"
       ],
-      "file:size": 238651311,
-      "file:checksum": "1220ef55ab0a209999c9f30546b48b89e2d86f1346ff28592f030f90afb52bf8213b",
+      "file:size": 238680626,
+      "file:checksum": "12201e1ebde5e257d9159a3a7a655154d535a188b03d0f1288f154732a12f1b719b2",
       "proj:code": "EPSG:3765",
       "processing:software": {
-        "fiboa-cli": "0.30.0+ga117c1ccfff8",
+        "fiboa-cli": "0.30.0+gbbcfb6d0de52",
         "vecorel-cli": "0.4.4"
       }
     },
@@ -304,8 +309,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 175631468,
-      "file:checksum": "1220cd36e0f1a21deed591fb65957e6f5bab46ee98c713ae8f46d08f2591eefb8e44"
+      "file:size": 175862301,
+      "file:checksum": "12205c1a555a2dcadc3dc0d5f5b49dce11be13c873151dfdf169ef253657e1e6b53d"
     },
     "thumbnail": {
       "href": "./thumbnail.jpg",
@@ -466,15 +471,15 @@
       "title": "Croatia — 2024"
     }
   ],
-  "updated": "2026-12-06T18:30:38Z",
+  "updated": "2026-12-13T00:03:19Z",
   "fiboa_version": "0.3.0",
   "vecorel_version": "0.1.0",
   "vecorel_extensions": {
     "hr": [
-      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
       "https://vecorel.org/administrative-division-extension/v0.1.0/schema.yaml",
       "https://vecorel.org/specification/v0.1.0/schema.yaml",
       "https://fiboa.org/specification/v0.3.0/schema.yaml",
+      "https://fiboa.org/hcat-extension/v0.3.0/schema.yaml",
       "https://fiboa.org/crop-extension/v0.2.0/schema.yaml"
     ]
   },
