@@ -56,7 +56,7 @@ exemptions = live_gate.load_exemptions()
 check("typology" in exemptions.get("be_vlg", set()), "be_vlg typology is not exempt")
 check("metrics:area" in exemptions.get("es_cb", set()), "es_cb's row in the second table is not exempt")
 check(
-    {"anc", "ot_nat_area", "collection"} <= exemptions.get("hr", set()),
+    {"natura2000_ok", "ot_nat_area"} <= exemptions.get("hr", set()),
     "hr's rows are not merged into one set",
 )
 catalog_dir = ROOT / publish.load_config()["publish_dir"]
