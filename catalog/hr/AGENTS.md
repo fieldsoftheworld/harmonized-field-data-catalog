@@ -17,7 +17,7 @@ Croatia field boundaries in the [fiboa](https://github.com/fiboa/specification) 
 - **`id` is only guaranteed unique within one edition** (fiboa requires uniqueness per file; it is the source column `id`). Whether an id persists across editions is not verified here; do not join editions on it without checking.
 - **`hcat:code` is hierarchical.** The first 4/6/8 digits are increasingly specific crop groups; compare prefixes, not equality, to aggregate (see the crop query below). Source crops without a mapping in the converter's HCAT table (`hr_2020.csv`) have `NULL`. All 1,342,528 rows of the 2024 edition carry one.
 - **Some fiboa properties are not columns.** Values constant for the whole file are stored once in the GeoParquet `collection` key-value metadata: `admin:country_code` = `HR`, `crop:code_list` = `https://raw.githubusercontent.com/maja601/EuroCrops/refs/heads/main/csvs/country_mappings/hr_2020.csv` (2024 edition). Read them with `parquet_kv_metadata()` in DuckDB or `pyarrow.parquet.ParquetFile(f).schema_arrow.metadata[b'collection']`; they differ per edition where the source does.
-- Every edition is the year-end ARKOD archive (`arkod_31_12_<year>.gpkg`), and `id` is ARKOD's own parcel identifier, unique within the edition. Later editions add attributes: 2023 and 2024 have 11 that 2011 lacks, such as `eligibility_coef`, `anc` and `rp`.
+- Every edition is the year-end ARKOD archive (`arkod_31_12_<year>.gpkg`), and `id` is ARKOD's own parcel identifier, unique within the edition. Later editions add attributes: 2023 and 2024 have 8 that 2011 lacks, such as `natura2000_ok` and `tvpv`.
 
 ## Tested queries
 

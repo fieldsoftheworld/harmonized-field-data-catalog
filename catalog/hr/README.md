@@ -38,7 +38,7 @@ Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/
 
 The latest edition is also available at a stable path: [hr/latest/hr.parquet](https://data.source.coop/ftw/harmonized-field-data/hr/latest/hr.parquet). All editions together through the S3 glob `s3://ftw/harmonized-field-data/hr/year=*/*.parquet` (see the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/hr/AGENTS.md) for the DuckDB setup; plain https cannot expand `*`).
 
-Every edition is the year-end ARKOD archive (`arkod_31_12_<year>.gpkg`), and `id` is ARKOD's own parcel identifier, unique within the edition. Later editions add attributes: 2023 and 2024 have 11 that 2011 lacks, such as `eligibility_coef`, `anc` and `rp`.
+Every edition is the year-end ARKOD archive (`arkod_31_12_<year>.gpkg`), and `id` is ARKOD's own parcel identifier, unique within the edition. Later editions add attributes: 2023 and 2024 have 8 that 2011 lacks, such as `natura2000_ok` and `tvpv`.
 
 ## Columns
 
