@@ -132,8 +132,7 @@ columns already differ.
 | `es` | `admin_municipality_code`, `admin_province_code`, `crop:name`, `cultivation_surface`, `irrigation_system` | 2025 | backfill: EuroCrops 2021–2023 has none of them |
 | `es_cb` | `admin_municipality_code` | all but 2015 | source: not in the 2015 layer |
 | `fr` | `crop:name`, `group_code`, `parcel_id` | 2017, 2019– | backfill: EuroCrops 2015, 2016 and 2018 has none of them |
-| `hr` | `eligibility_coef` | 2012– | source: empty in 2011, so vecorel-cli moved it to the metadata |
-| `hr` | `anc`, `natura2000_ok`, `rp`, `sanitary_protection_zone` | 2014– | source: empty or absent before 2014 (an empty one moved to the metadata) |
+| `hr` | `natura2000_ok`, `sanitary_protection_zone` | 2014– | source: empty or absent before 2014 |
 | `hr` | `anc_area`, `natura2000_pop`, `natura2000_povs`, `ot_nat`, `tvpv` | 2015– | source: added in 2015 |
 | `hr` | `ot_nat_area` | 2016– | source: added in 2016 |
 | `si` | `crop:name`, `crop:name_en` | 2020– | source: 2019 has crop codes only |
@@ -149,7 +148,6 @@ rebuilt with it; until then they are debt, not expected differences:
 | Collection | Columns | Editions with them | Cause |
 |---|---|---|---|
 | `es_cb` | `metrics:area` | 2010–2014, 2016, 2020, 2023 | no area in the other layers; fiboa-cli measures a missing area since fiboa/cli#323, after these builds |
-| `hr` | `collection` | 2011–2023 | vecorel-cli 0.2.16 wrote it, 0.4 (2024) does not |
 <!-- partition-schemas:end -->
 
 ## Validator workarounds

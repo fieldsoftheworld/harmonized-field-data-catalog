@@ -199,12 +199,22 @@
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "collection",
+        "type": "string",
+        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 1342528,
     "processing:software": {
-      "fiboa-cli": "0.30.0+ga117c1ccfff8",
+      "fiboa-cli": "0.30.0+gbbcfb6d0de52",
       "vecorel-cli": "0.4.4"
     }
   },
@@ -218,8 +228,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 238651311,
-      "file:checksum": "1220ef55ab0a209999c9f30546b48b89e2d86f1346ff28592f030f90afb52bf8213b",
+      "file:size": 238680626,
+      "file:checksum": "12201e1ebde5e257d9159a3a7a655154d535a188b03d0f1288f154732a12f1b719b2",
       "proj:code": "EPSG:3765"
     },
     "visual": {
@@ -230,8 +240,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 175631468,
-      "file:checksum": "1220cd36e0f1a21deed591fb65957e6f5bab46ee98c713ae8f46d08f2591eefb8e44"
+      "file:size": 175862301,
+      "file:checksum": "12205c1a555a2dcadc3dc0d5f5b49dce11be13c873151dfdf169ef253657e1e6b53d"
     }
   },
   "links": [
