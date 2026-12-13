@@ -51,7 +51,10 @@ newest first:
 3. Pre-download any source larger than ~2 GB into `cache/` with
    `tools/prefetch.sh` (vecorel-cli's own downloader gives up after 300 s and
    keeps the truncated file). Write the prefetch list BEFORE starting, and
-   check the `.out` log for FAILED lines.
+   check the `.out` log for FAILED lines. This needs fiboa-cli 0.31.0 or
+   later, which keeps a download in `cache/<hash>/<name>`, one folder per
+   source folder. A file that an older version left in `cache/<name>` is not
+   found there and is downloaded again.
 4. Build with `python tools/build.py <DATASET>` (use the pixi env's python;
    note `fi` is a pixi-shell reserved word — call the env python directly).
    Already-built years are skipped; only the newest edition gets PMTiles
@@ -93,7 +96,7 @@ source turns out to differ structurally from what the converter expects.
 
 | Trap | Symptom | Fix |
 |---|---|---|
-| vecorel 300 s download cap | conversion fails ~300 s in, empty error; truncated file stays in cache | prefetch with `tools/prefetch.sh`, delete the truncated file first |
+| vecorel 300 s download cap | conversion fails ~300 s in, empty error; truncated file stays in cache | prefetch with `tools/prefetch.sh`, delete the truncated `cache/<hash>/<name>` first (prefetch prints the path) |
 | tippecanoe fills /tmp | "Write to temporary file failed: No space left on device" after the full feature read | `export TMPDIR=<big disk>`; publish passes it via `-t` |
 | Old editions change layout | "Can not match ... to a single file", missing columns, uppercase columns | inspect the archive before converting; fix the variant target/migrate |
 | First variant = publish default | publishing without `--variant` silently builds the first dict entry | keep the newest year first in `variants`; never put test fixtures first |

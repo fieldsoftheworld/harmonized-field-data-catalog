@@ -12,8 +12,10 @@
 # converter gives in its sources/variants dict (tools/converter_meta.py shows
 # the URLs; the name rule is vecorel_cli.vecorel.util.name_from_uri).
 #
-# A file goes where vecorel-cli 0.4.5 and later (fiboa-cli 0.31.0) look for it:
+# Needs fiboa-cli 0.31.0 or later (vecorel-cli 0.4.5), which reads a file from
 # cache/<folder>/<name>, the folder being folder_hash_from_uri of the URL.
+# A file left in cache/<name> by an older version is not found and not moved:
+# its name does not say which URL it came from.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p cache
@@ -34,11 +36,11 @@ while IFS=$'\t' read -r name url; do
   folder="cache/$(folder_of "$url")"
   file="$folder/$name"
   mkdir -p "$folder"
-  if [ -s "$file" ] && [ ! -f "$file.part" ]; then echo "have    $name"; continue; fi
+  if [ -s "$file" ] && [ ! -f "$file.part" ]; then echo "have    $file"; continue; fi
   echo "$(date +%T) fetch   $name"
   ok=0
   for attempt in $(seq 1 40); do
-    if curl -sS -L -C - --http1.1 --speed-limit 10000 --speed-time 120 --connect-timeout 30 \
+    if curl -fsS -L -C - --http1.1 --speed-limit 10000 --speed-time 120 --connect-timeout 30 \
          -o "$file.part" "$url"; then ok=1; break; fi
     rc=$?
     if [ "$rc" = 33 ]; then  # server does not support byte ranges: start over
