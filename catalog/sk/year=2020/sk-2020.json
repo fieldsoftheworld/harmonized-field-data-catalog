@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          16.66564467466869,
-          47.64897097567649
+          16.83639253920221,
+          47.73435538302786
         ],
         [
-          22.58434344175084,
-          47.64897097567649
+          22.53325980230456,
+          47.73435538302786
         ],
         [
-          22.58434344175084,
-          49.69905694370585
+          22.53325980230456,
+          49.59901417869067
         ],
         [
-          16.66564467466869,
-          49.69905694370585
+          16.83639253920221,
+          49.59901417869067
         ],
         [
-          16.66564467466869,
-          47.64897097567649
+          16.83639253920221,
+          47.73435538302786
         ]
       ]
     ]
   },
   "bbox": [
-    16.66564467466869,
-    47.64897097567649,
-    22.58434344175084,
-    49.69905694370585
+    16.83639253920221,
+    47.73435538302786,
+    22.53325980230456,
+    49.59901417869067
   ],
   "properties": {
     "title": "Slovakia — 2020",
-    "description": "Field boundaries of the 2020 edition of this dataset, one GeoParquet file (`sk-2020.parquet`, 249,393 fields) and its PMTiles. Partition `year=2020` of the collection's hive layout.",
+    "description": "Field boundaries of the 2020 edition of this dataset, one GeoParquet file (`sk-2020.parquet`, 249,393 fields). Partition `year=2020` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2020-01-01T00:00:00Z",
     "end_datetime": "2020-01-01T00:00:00Z",
@@ -51,29 +51,34 @@
     "proj:code": "EPSG:5514",
     "table:columns": [
       {
-        "name": "id",
-        "type": "string",
-        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "hcat:name",
-        "type": "string",
-        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-      },
-      {
-        "name": "hcat:code",
-        "type": "uint32",
-        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-      },
-      {
-        "name": "municipality",
-        "type": "string",
-        "description": "Municipality (source column `LOKALITA_N`, per the fiboa data survey)"
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "block_id",
         "type": "string",
         "description": "code KD (source column `KODKD`, per the fiboa data survey)"
+      },
+      {
+        "name": "crop:name",
+        "type": "string",
+        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "crop:code",
+        "type": "string",
+        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "crop_group",
+        "type": "string",
+        "description": "Crop Group (source column `KULTURA_NA`, per the fiboa data survey)"
+      },
+      {
+        "name": "municipality",
+        "type": "string",
+        "description": "Municipality (source column `LOKALITA_N`, per the fiboa data survey)"
       },
       {
         "name": "metrics:area",
@@ -86,19 +91,24 @@
         "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
-        "name": "geometry",
-        "type": "binary",
-        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "name": "hcat:name",
+        "type": "string",
+        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
-        "name": "crop:name",
-        "type": "string",
-        "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+        "name": "hcat:code",
+        "type": "uint32",
+        "description": "The 10-digit HCAT code indicating the hierarchy of the crop. The first 4, 6, 8 digits select increasingly specific crop groups. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
-        "name": "crop_group",
+        "name": "id",
         "type": "string",
-        "description": "Crop Group (source column `KULTURA_NA`, per the fiboa data survey)"
+        "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "bbox",
+        "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+        "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "collection",
@@ -106,16 +116,16 @@
         "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "bbox",
-        "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
-        "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 249393,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+g902290bdd2d3",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "sk",
@@ -128,8 +138,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 268192452,
-      "file:checksum": "122013a93f88c34147cc83f5053fb3f58b4752e5263ce68f3fdb4be0eae4e375141a",
+      "file:size": 268285698,
+      "file:checksum": "12206f0de09f69ad118b8bd7104ef131f095da801d3caf68af927a02d47b06f988c7",
       "proj:code": "EPSG:5514"
     }
   },
