@@ -179,7 +179,7 @@ datasets:
     boundaries: declared
     year_source: Campaign year of the source dataset ("Hranice užívania <year>" on data.slovensko.sk).
     keywords: [Slovakia, LPIS, crop fields]
-    notes: "The portal also publishes the 2016 and 2017 campaigns, but as 7-Zip archives, which the conversion pipeline cannot extract."
+    notes: "The portal also publishes the 2016 and 2017 campaigns, but as 7-Zip archives, which the conversion pipeline cannot extract. Parcels with no declared crop have crop:name and crop:code 'None' and hcat not_known_and_other; crop_group is empty for them."
   es_md:
     year: 2026
     boundaries: declared
