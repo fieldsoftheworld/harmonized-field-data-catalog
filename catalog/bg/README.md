@@ -12,7 +12,7 @@ where the Physical_Blocks layers of the same service also carry forest, urban an
 - **Editions:** 2021, 2022, 2023, 2024, 2025 (one GeoParquet per year)
 - **Fields in the latest edition (2025):** 226,592
 - **Coordinate reference system:** EPSG:32635 (as published by the source; not reprojected)
-- **Converted with:** fiboa-cli 0.30.0+g902290bdd2d3, vecorel-cli 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/bg.py))
+- **Converted with:** fiboa-cli 0.21.0 and 0.30.0+g902290bdd2d3, vecorel-cli 0.2.16 and 0.4.4 ([converter](https://github.com/fiboa/cli/blob/main/fiboa_cli/datasets/bg.py))
 - **Data survey:** [BG.md](https://github.com/fiboa/data-survey/blob/main/data/BG.md)
 
 Browse this collection in the [data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/ftw/harmonized-field-data/bg/collection.json), or start from the [AGENTS.md](https://source.coop/ftw/harmonized-field-data/bg/AGENTS.md) for tested queries.
@@ -65,13 +65,13 @@ FROM read_parquet('https://data.source.coop/ftw/harmonized-field-data/bg/latest/
 
 ## Provenance
 
-This catalog is a mirror: the data is produced and licensed by [Ministry of Agriculture and Food](https://www.mzh.government.bg) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with fiboa-cli 0.30.0+g902290bdd2d3, vecorel-cli 0.4.4:
+This catalog is a mirror: the data is produced and licensed by [Ministry of Agriculture and Food](https://www.mzh.government.bg) and republished here as cloud-native GeoParquet and PMTiles by Fields of the World. Each edition was downloaded from the source and converted with the software named below:
 
-- 2021: converted 2026-12-22 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Arable_Land_2021&format_options=CHARSET:UTF-8>
-- 2022: converted 2026-12-22 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Arable_Land_2022&format_options=CHARSET:UTF-8>
-- 2023: converted 2026-12-22 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Arable_Land_2023&format_options=CHARSET:UTF-8>
-- 2024: converted 2026-12-22 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Arable_Land_2024&format_options=CHARSET:UTF-8>
-- 2025: converted 2026-12-22 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Arable_Land_2025&format_options=CHARSET:UTF-8>
+- 2021: converted 2026-09-13 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Agricultural_Land_2021&format_options=CHARSET:UTF-8>
+- 2022: converted 2026-09-13 with fiboa-cli 0.21.0, vecorel-cli 0.2.16 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Agricultural_Land_2022&format_options=CHARSET:UTF-8>
+- 2023: converted 2026-12-22 with fiboa-cli 0.30.0+g902290bdd2d3, vecorel-cli 0.4.4 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Arable_Land_2023&format_options=CHARSET:UTF-8>
+- 2024: converted 2026-12-22 with fiboa-cli 0.30.0+g902290bdd2d3, vecorel-cli 0.4.4 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Arable_Land_2024&format_options=CHARSET:UTF-8>
+- 2025: converted 2026-12-22 with fiboa-cli 0.30.0+g902290bdd2d3, vecorel-cli 0.4.4 from <http://inspire.mzh.government.bg:8080/geoserver/ows?request=GetFeature&service=WFS&version=2.0.0&outputFormat=SHAPE-ZIP&typeNames=VectorData:Arable_Land_2025&format_options=CHARSET:UTF-8>
 
 The conversion is deterministic and lives in [fiboa-cli](https://github.com/fiboa/cli); changes to how a column is mapped are made there, not in this catalog.
 
