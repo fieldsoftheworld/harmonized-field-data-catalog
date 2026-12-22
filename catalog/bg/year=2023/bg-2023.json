@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          22.251858348934864,
-          41.19000571450218
+          22.36440239155762,
+          41.26560101558391
         ],
         [
-          28.623274317871346,
-          41.19000571450218
+          28.603250437198295,
+          41.26560101558391
         ],
         [
-          28.623274317871346,
-          44.28019892448989
+          28.603250437198295,
+          44.209731434083686
         ],
         [
-          22.251858348934864,
-          44.28019892448989
+          22.36440239155762,
+          44.209731434083686
         ],
         [
-          22.251858348934864,
-          41.19000571450218
+          22.36440239155762,
+          41.26560101558391
         ]
       ]
     ]
   },
   "bbox": [
-    22.251858348934864,
-    41.19000571450218,
-    28.623274317871346,
-    44.28019892448989
+    22.36440239155762,
+    41.26560101558391,
+    28.603250437198295,
+    44.209731434083686
   ],
   "properties": {
     "title": "Bulgaria — 2023",
-    "description": "Field boundaries of the 2023 edition of this dataset, one GeoParquet file (`bg-2023.parquet`, 163,944 fields) and its PMTiles. Partition `year=2023` of the collection's hive layout.",
+    "description": "Field boundaries of the 2023 edition of this dataset, one GeoParquet file (`bg-2023.parquet`, 163,944 fields). Partition `year=2023` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2023-01-01T00:00:00Z",
     "end_datetime": "2023-01-01T00:00:00Z",
@@ -51,19 +51,9 @@
     "proj:code": "EPSG:32635",
     "table:columns": [
       {
-        "name": "metrics:area",
-        "type": "float",
-        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
         "name": "geometry",
         "type": "binary",
         "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "crop:name_en",
-        "type": "string",
-        "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
         "name": "block_id",
@@ -71,9 +61,9 @@
         "description": "Field identifier (source column `PHBIDENT`, per the fiboa data survey)"
       },
       {
-        "name": "collection",
+        "name": "crop:code",
         "type": "string",
-        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
         "name": "crop:name",
@@ -81,26 +71,41 @@
         "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
+        "name": "crop:name_en",
+        "type": "string",
+        "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
         "name": "id",
         "type": "string",
         "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "crop:code",
-        "type": "string",
-        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-      },
-      {
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "collection",
+        "type": "string",
+        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 163944,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+g902290bdd2d3",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "bg",
@@ -113,8 +118,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 139559145,
-      "file:checksum": "122077dccf8c341a6a6713d2e145edfe703cbbe190710d515c0ac52a16d32e412402",
+      "file:size": 139401261,
+      "file:checksum": "122043c6d02ded00af58766e459fddd0cc5ebb4f1259e8bf73125cc27cb9e1ebd380",
       "proj:code": "EPSG:32635"
     }
   },

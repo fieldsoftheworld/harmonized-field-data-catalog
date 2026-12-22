@@ -13,33 +13,33 @@
     "coordinates": [
       [
         [
-          22.228457975719593,
-          41.18912545573329
+          22.367123715183133,
+          41.26560101558391
         ],
         [
-          28.623322801359432,
-          41.18912545573329
+          28.603298251110942,
+          41.26560101558391
         ],
         [
-          28.623322801359432,
-          44.28019823533473
+          28.603298251110942,
+          44.209731434083686
         ],
         [
-          22.228457975719593,
-          44.28019823533473
+          22.367123715183133,
+          44.209731434083686
         ],
         [
-          22.228457975719593,
-          41.18912545573329
+          22.367123715183133,
+          41.26560101558391
         ]
       ]
     ]
   },
   "bbox": [
-    22.228457975719593,
-    41.18912545573329,
-    28.623322801359432,
-    44.28019823533473
+    22.367123715183133,
+    41.26560101558391,
+    28.603298251110942,
+    44.209731434083686
   ],
   "properties": {
     "title": "Bulgaria — 2025",
@@ -51,14 +51,29 @@
     "proj:code": "EPSG:32635",
     "table:columns": [
       {
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "block_id",
+        "type": "string",
+        "description": "Field identifier (source column `PHBIDENT`, per the fiboa data survey)"
+      },
+      {
+        "name": "crop:code",
+        "type": "string",
+        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
         "name": "crop:name",
         "type": "string",
         "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
-        "name": "collection",
+        "name": "crop:name_en",
         "type": "string",
-        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
         "name": "metrics:area",
@@ -71,36 +86,26 @@
         "description": "An identifier for the field. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
-        "name": "crop:name_en",
-        "type": "string",
-        "description": "Crop name in English. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-      },
-      {
-        "name": "crop:code",
-        "type": "string",
-        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
-      },
-      {
-        "name": "geometry",
-        "type": "binary",
-        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "block_id",
-        "type": "string",
-        "description": "Field identifier (source column `PHBIDENT`, per the fiboa data survey)"
-      },
-      {
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "collection",
+        "type": "string",
+        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 226592,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+g902290bdd2d3",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "bg",
@@ -113,8 +118,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 183251006,
-      "file:checksum": "1220a8eecf1750d0a3dcc594505cd071d603213b2d47d2d9737d3190aa2e96a12d3f",
+      "file:size": 183272453,
+      "file:checksum": "12204f9087d3503818bea2e845a98f248410f2939c606bda689b09eae2a63f96f764",
       "proj:code": "EPSG:32635"
     },
     "visual": {
@@ -125,8 +130,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 69357274,
-      "file:checksum": "122050f112a8ea4896dbdf346136bb476201eb87823a116d27277c3ea4a4a5a8f3d9"
+      "file:size": 69546991,
+      "file:checksum": "1220536319a6d26f0607bca9c3e0d047ac367079d08ad4c1ef6465179caa5d134f27"
     }
   },
   "links": [

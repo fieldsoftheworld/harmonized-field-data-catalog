@@ -13,37 +13,37 @@
     "coordinates": [
       [
         [
-          16.665670955595292,
-          47.6490115427272
+          16.83639253920221,
+          47.73438006013152
         ],
         [
-          22.584263808270286,
-          47.6490115427272
+          22.533179286735862,
+          47.73438006013152
         ],
         [
-          22.584263808270286,
-          49.69889491654514
+          22.533179286735862,
+          49.598864117491935
         ],
         [
-          16.665670955595292,
-          49.69889491654514
+          16.83639253920221,
+          49.598864117491935
         ],
         [
-          16.665670955595292,
-          47.6490115427272
+          16.83639253920221,
+          47.73438006013152
         ]
       ]
     ]
   },
   "bbox": [
-    16.665670955595292,
-    47.6490115427272,
-    22.584263808270286,
-    49.69889491654514
+    16.83639253920221,
+    47.73438006013152,
+    22.533179286735862,
+    49.598864117491935
   ],
   "properties": {
     "title": "Slovakia — 2024",
-    "description": "Field boundaries of the 2024 edition of this dataset, one GeoParquet file (`sk-2024.parquet`, 275,049 fields) and its PMTiles. Partition `year=2024` of the collection's hive layout.",
+    "description": "Field boundaries of the 2024 edition of this dataset, one GeoParquet file (`sk-2024.parquet`, 275,049 fields). Partition `year=2024` of the collection's hive layout.",
     "datetime": null,
     "start_datetime": "2024-01-01T00:00:00Z",
     "end_datetime": "2024-01-01T00:00:00Z",
@@ -51,19 +51,9 @@
     "proj:code": "EPSG:5514",
     "table:columns": [
       {
-        "name": "metrics:area",
-        "type": "float",
-        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "hcat:name",
-        "type": "string",
-        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
-      },
-      {
-        "name": "crop_group",
-        "type": "string",
-        "description": "Crop Group (source column `KULTURA_NA`, per the fiboa data survey)"
+        "name": "geometry",
+        "type": "binary",
+        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "block_id",
@@ -76,9 +66,24 @@
         "description": "Crop name in the original language. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
       },
       {
-        "name": "collection",
+        "name": "crop:code",
         "type": "string",
-        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+        "description": "The crop code, from the code list of the source. ([spec](https://github.com/fiboa/crop-extension/blob/main/README.md))"
+      },
+      {
+        "name": "crop_group",
+        "type": "string",
+        "description": "Crop Group (source column `KULTURA_NA`, per the fiboa data survey)"
+      },
+      {
+        "name": "municipality",
+        "type": "string",
+        "description": "Municipality (source column `LOKALITA_N`, per the fiboa data survey)"
+      },
+      {
+        "name": "metrics:area",
+        "type": "float",
+        "description": "Area of the field, in square meters (m²). Must be > 0 and <= 1,000,000,000. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       },
       {
         "name": "hcat:name_en",
@@ -86,14 +91,9 @@
         "description": "The original crop name translated into English. ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
-        "name": "geometry",
-        "type": "binary",
-        "description": "A geometry that reflects the footprint of the field, usually a Polygon. Stored in the source CRS (see `proj:code`), not reprojected. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
-      },
-      {
-        "name": "municipality",
+        "name": "hcat:name",
         "type": "string",
-        "description": "Municipality (source column `LOKALITA_N`, per the fiboa data survey)"
+        "description": "The machine-readable HCAT name of the crop (Hierarchical Crop and Agriculture Taxonomy, EuroCrops). ([spec](https://github.com/fiboa/hcat-extension/blob/main/README.md))"
       },
       {
         "name": "hcat:code",
@@ -109,13 +109,23 @@
         "name": "bbox",
         "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
         "description": "The bounding box of the field. Per-feature covering column (GeoParquet 1.1), in the source CRS. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "collection",
+        "type": "string",
+        "description": "The identifier of the collection. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
+      },
+      {
+        "name": "determination:datetime",
+        "type": "timestamp[ms, tz=UTC]",
+        "description": "The last timestamp at which the field did exist and was observed. ([spec](https://github.com/fiboa/specification/blob/main/core/README.md))"
       }
     ],
     "table:primary_geometry": "geometry",
     "table:row_count": 275049,
     "processing:software": {
-      "fiboa-cli": "0.21.0",
-      "vecorel-cli": "0.2.16"
+      "fiboa-cli": "0.30.0+g902290bdd2d3",
+      "vecorel-cli": "0.4.4"
     }
   },
   "collection": "sk",
@@ -128,8 +138,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 343214602,
-      "file:checksum": "1220c6f0881de4c148c7a801eb45a53f57dd99b3cb0d2a3f2721960028440971ad1c",
+      "file:size": 343363143,
+      "file:checksum": "122094ff7d2f91365236059ef1e7d845381e0036e5b656839b15acf2e834ace2d1e5",
       "proj:code": "EPSG:5514"
     }
   },
