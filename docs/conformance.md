@@ -147,6 +147,7 @@ rebuilt with it; until then they are debt, not expected differences:
 
 | Collection | Columns | Editions with them | Cause |
 |---|---|---|---|
+| `bg` | `determination:datetime` | 2023– | 2021 and 2022 are kept as first built (the service has since dropped blocks from them); vecorel-cli moved their single date into the metadata |
 | `es_cb` | `metrics:area` | 2010–2014, 2016, 2020, 2023 | no area in the other layers; fiboa-cli measures a missing area since fiboa/cli#323, after these builds |
 <!-- partition-schemas:end -->
 
